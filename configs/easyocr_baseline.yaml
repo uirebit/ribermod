@@ -1,0 +1,24 @@
+# EasyOCR + rule-based normalization + regex extractor.
+# Same extractor as baseline.yaml, so we isolate the effect of switching
+# the OCR engine. Requires:
+#   pip install easyocr
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: easyocr
+    config:
+      languages: ["en"]
+      gpu: false
+      line_merge_tolerance: 0.5
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: regex_extractor
+    config: {}
