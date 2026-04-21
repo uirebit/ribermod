@@ -1,22 +1,12 @@
 #!/usr/bin/env python
-"""Quick batch evaluation: run baseline on first N docs and compare to ground truth.
+"""Quick batch evaluation: run pipeline on first N docs and compare to ground truth.
 
 Usage:
-    python3 scripts/quick_eval.py                        # first 10 docs of test
-    python3 scripts/quick_eval.py --limit 20
-    python3 scripts/quick_eval.py --split test --limit 50
-    python3 scripts/quick_eval.py --show-mismatches      # print full diffs after table
-
-Uses tolerant matching per field:
-* date: exact (1 digit wrong = fail)
-* total: numeric tolerance 0.01
-* company: fuzzy Levenshtein tolerance 0.15 (~15% chars)
-* address: fuzzy Levenshtein tolerance 0.20 (~20% chars)
-
-Produces:
-* per-document comparison (with truncation for readability)
-* per-document *detailed* diff for mismatches (full strings, no truncation)
-* aggregate precision/recall/F1 per field
+    python3 scripts/quick_eval.py                                          # first 10
+    python3 scripts/quick_eval.py --limit 50
+    python3 scripts/quick_eval.py --config configs/easyocr_baseline.yaml
+    python3 scripts/quick_eval.py --save-intermediate data/intermediate    # persist JSONs
+    python3 scripts/quick_eval.py --show-mismatches                        # full diffs
 """
 
 from __future__ import annotations
@@ -24,10 +14,8 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import sys
 from pathlib import Path
 
-# Silence structlog noise
 logging.disable(logging.CRITICAL)
 
 from ribermod.config.pipeline_config import PipelineConfig
@@ -35,7 +23,6 @@ from ribermod.metrics.semantic_metrics import fuzzy_match, normalized_match, num
 from ribermod.orchestrator import PipelineOrchestrator
 
 
-# Per-field matcher policy for SROIE
 def _company_match(p, g):
     return fuzzy_match(p, g, tolerance=0.15)
 
@@ -64,6 +51,13 @@ def main() -> int:
     parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument(
+        "--save-intermediate",
+        type=Path,
+        default=None,
+        help="If set, persist all stage JSONs under this directory. "
+             "Uses a fixed run_id derived from config and limit so docs share a folder.",
+    )
+    parser.add_argument(
         "--show-mismatches",
         action="store_true",
         help="After the table, print full-length diff for all mismatches.",
@@ -79,12 +73,20 @@ def main() -> int:
         return 1
 
     cfg = PipelineConfig.from_yaml(args.config)
-    orch = PipelineOrchestrator(config=cfg, intermediate_dir=None)
+
+    run_id = f"{args.config.stem}_{args.split}_{args.limit}"
+    orch = PipelineOrchestrator(
+        config=cfg,
+        intermediate_dir=args.save_intermediate,
+        run_id=run_id,
+    )
+    if args.save_intermediate:
+        print(f"persisting intermediates under {args.save_intermediate / run_id}/\n")
 
     counts = {f: {"tp": 0, "fp": 0, "fn": 0} for f in ["company", "address", "date", "total"]}
-    mismatches = []  # list of (doc, field, pred, gold)
+    mismatches = []
 
-    print(f"\n{'doc':<6} | {'field':<8} | {'extracted':<42} | {'ground truth':<42} | {'':2}")
+    print(f"{'doc':<6} | {'field':<8} | {'extracted':<42} | {'ground truth':<42} | {'':2}")
     print("-" * 112)
 
     for img_path in images:
@@ -131,7 +133,6 @@ def main() -> int:
             )
         print()
 
-    # Aggregate
     print("\n=== Aggregate metrics ===")
     print(f"{'field':<10} | {'TP':>4} {'FP':>4} {'FN':>4} | {'P':>6} {'R':>6} {'F1':>6}")
     print("-" * 60)
@@ -146,7 +147,6 @@ def main() -> int:
         print(f"{field:<10} | {tp:>4} {fp:>4} {fn:>4} | {p:>6.3f} {r:>6.3f} {f1:>6.3f}")
     print(f"\nMacro F1: {sum(f1_list) / len(f1_list):.3f}")
 
-    # Detailed mismatches
     if args.show_mismatches and mismatches:
         print("\n\n=== Mismatches in full (no truncation) ===")
         for doc, field, pred, gold in mismatches:
