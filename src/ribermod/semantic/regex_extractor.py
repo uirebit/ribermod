@@ -1,4 +1,4 @@
-"""Regex-based semantic field extractor (v0.3.0).
+"""Regex-based semantic field extractor (v0.3.1).
 
 Changes over v0.2.1:
 * Bug A: total extraction now prefers the *last* matching line among those
@@ -10,6 +10,11 @@ Changes over v0.2.1:
 * Bug C: company line is truncated at the first inline terminator
   (Tel:, Fax:, Email:, ROC NO, GST), which happens when OCR merges
   header lines.
+
+Changes in v0.3.1:
+* Bug D: expanded list of lines whose "TOTAL" keyword does NOT refer to the
+  final ticket total (GST totals, item counts, discounts, "total includes
+  6% GST", etc.). Fixes regression on McDonald's-style receipts.
 """
 
 from __future__ import annotations
@@ -107,10 +112,10 @@ _HEADER_SEARCH_LINES = 10
 
 
 class RegexExtractor(SemanticAnalyzer):
-    """Anchor-based regex extractor with bugfixes A+B+C."""
+    """Anchor-based regex extractor with bugfixes A+B+C+D."""
 
     name = "regex_extractor"
-    version = "0.3.0"
+    version = "0.3.1"
 
     def __init__(self, config: dict[str, Any] | None = None) -> None:
         super().__init__(config=config)
@@ -126,14 +131,28 @@ class RegexExtractor(SemanticAnalyzer):
                 )
         return ExtractedField(value=None, confidence=0.0, extraction_method="regex")
 
+    # Lines whose "TOTAL" keyword refers to something other than the final
+    # ticket total: subtotals, GST/tax totals, item counts, discounts, etc.
+    # Order by specificity; checked as substring match against the uppercased line.
+    _TOTAL_EXCLUSIONS = (
+        "SUB TOTAL", "SUBTOTAL", "SUB-TOTAL",
+        "TOTAL INCLUD", "INCLUDED IN TOTAL",  # "total includes X% GST" = IVA, no total
+        "TOTAL GST", "TOTAL TAX",             # IVA/impuesto
+        "TOTAL EXCL", "TOTAL EXCLUSIVE",      # total excluyendo GST (no es el pagado)
+        "TOTAL DISC",                         # descuento total
+        "TOTAL QTY", "TOTAL QUANTITY",        # número de items
+        "TOTAL ITEM",                         # idem
+    )
+
     def _extract_total(self, text: str) -> ExtractedField:
-        """BUG A FIX: prefer later lines within equal priority, ignore zero totals."""
+        """BUG A FIX: prefer later lines within equal priority, ignore zero totals.
+        BUG D FIX: skip lines whose TOTAL keyword refers to GST/subtotal/qty/etc."""
         priorities = {"GRAND TOTAL": 3, "TOTAL AMOUNT": 3, "AMOUNT DUE": 2, "TOTAL": 1}
         best_value: str | None = None
         best_priority = -1
         for line in reversed(text.splitlines()):
             upper = line.upper()
-            if "SUB" in upper and "TOTAL" in upper:
+            if any(excl in upper for excl in self._TOTAL_EXCLUSIONS):
                 continue
             for kw, prio in priorities.items():
                 if kw in upper:
