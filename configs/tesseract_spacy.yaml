@@ -1,0 +1,29 @@
+# Tesseract OCR + rule-based normalization + spaCy NER extractor.
+# Same OCR engine as baseline.yaml, so we isolate the effect of switching
+# the semantic extractor (regex -> NER).
+#
+# Requires:
+#   pip install spacy
+#   python -m spacy download en_core_web_sm
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 6
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: spacy_ner
+    config:
+      model: en_core_web_sm
+      header_lines: 10
