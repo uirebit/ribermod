@@ -1,14 +1,15 @@
-"""Regex-based semantic field extractor (v0.2.1, anchor-based with skip list).
+"""Regex-based semantic field extractor (v0.3.0).
 
-Changes over v0.1.0:
-* Company name is found by pattern signature (SDN BHD, ENTERPRISE, TRADING,
-  etc.) rather than "first line", robust to pre-headers.
-* Address extraction anchors on the company line and accumulates lines until
-  a genuine terminator (Tel, Email, TAX INVOICE...).
-* Known ancillary lines between company and address (ROC NO, GST NO, CO.REG)
-  are *skipped*, not treated as terminators.
-* Total extraction prefers GRAND TOTAL / TOTAL AMOUNT over plain TOTAL, and
-  explicitly skips SUB-TOTAL lines.
+Changes over v0.2.1:
+* Bug A: total extraction now prefers the *last* matching line among those
+  with equal priority (the real total is always near the bottom of a
+  receipt), and ignores non-positive totals.
+* Bug B: company/address anchor search stops at customer-header lines
+  ("Bill To:", "Invoice To:", "Received From:", "Ship To:"); fallback to
+  the first substantial line when no signature is found in that window.
+* Bug C: company line is truncated at the first inline terminator
+  (Tel:, Fax:, Email:, ROC NO, GST), which happens when OCR merges
+  header lines.
 """
 
 from __future__ import annotations
@@ -53,7 +54,6 @@ _COMPANY_SIGNATURES = re.compile(
     re.IGNORECASE,
 )
 
-# Lines that signal the address block has ended.
 _ADDRESS_TERMINATORS = re.compile(
     r"^\s*("
     r"TEL\.?[:\s]|"
@@ -72,8 +72,24 @@ _ADDRESS_TERMINATORS = re.compile(
     re.IGNORECASE,
 )
 
-# Lines to *skip* (not include in address, but not a terminator either):
-# registration numbers, GST IDs, company subtitles.
+_INLINE_TERMINATOR = re.compile(
+    r"\s+(TEL\.?[:\s]|FAX\.?[:\s]|PHONE[:\s]|EMAIL[:\s]|E-MAIL[:\s]|"
+    r"ROC\s*NO|GST\s*(?:ID|NO)|CO\.?\s*REG|REG\.?\s*NO)",
+    re.IGNORECASE,
+)
+
+_CUSTOMER_HEADER = re.compile(
+    r"^\s*("
+    r"BILL\s+TO|"
+    r"INVOICE\s+TO|"
+    r"RECEIVED\s+FROM|"
+    r"SHIP\s+TO|"
+    r"SOLD\s+TO|"
+    r"DELIVER\s+TO"
+    r")\b",
+    re.IGNORECASE,
+)
+
 _ADDRESS_SKIPS = re.compile(
     r"^\s*("
     r"ROC\s*NO|"
@@ -85,17 +101,16 @@ _ADDRESS_SKIPS = re.compile(
     re.IGNORECASE,
 )
 
-# Lines that look like pure noise from the OCR of a logo/stamp.
 _LIKELY_OCR_NOISE = re.compile(r"^[\s\W]{3,}$|^[a-zA-Z\s]{0,4}\s*Copy\s*[\W]*$", re.IGNORECASE)
 
 _HEADER_SEARCH_LINES = 10
 
 
 class RegexExtractor(SemanticAnalyzer):
-    """Anchor-based regex extractor. Robust to receipt pre-headers."""
+    """Anchor-based regex extractor with bugfixes A+B+C."""
 
     name = "regex_extractor"
-    version = "0.2.1"
+    version = "0.3.0"
 
     def __init__(self, config: dict[str, Any] | None = None) -> None:
         super().__init__(config=config)
@@ -112,25 +127,35 @@ class RegexExtractor(SemanticAnalyzer):
         return ExtractedField(value=None, confidence=0.0, extraction_method="regex")
 
     def _extract_total(self, text: str) -> ExtractedField:
+        """BUG A FIX: prefer later lines within equal priority, ignore zero totals."""
+        priorities = {"GRAND TOTAL": 3, "TOTAL AMOUNT": 3, "AMOUNT DUE": 2, "TOTAL": 1}
         best_value: str | None = None
         best_priority = -1
-        priorities = {"GRAND TOTAL": 3, "TOTAL AMOUNT": 3, "AMOUNT DUE": 2, "TOTAL": 1}
-        for line in text.splitlines():
+        for line in reversed(text.splitlines()):
             upper = line.upper()
             if "SUB" in upper and "TOTAL" in upper:
                 continue
             for kw, prio in priorities.items():
                 if kw in upper:
                     matches = _MONEY_PATTERN.findall(line)
-                    if matches and prio > best_priority:
-                        best_value = matches[-1]
+                    if not matches:
+                        break
+                    candidate = None
+                    for m in reversed(matches):
+                        try:
+                            if float(m.replace(",", ".")) > 0:
+                                candidate = m
+                                break
+                        except ValueError:
+                            continue
+                    if candidate is not None and prio > best_priority:
+                        best_value = candidate
                         best_priority = prio
                     break
         if best_value is not None:
-            normalized = best_value.replace(",", ".")
             try:
                 return ExtractedField(
-                    value=float(normalized),
+                    value=float(best_value.replace(",", ".")),
                     confidence=0.75,
                     extraction_method="heuristic",
                 )
@@ -141,16 +166,24 @@ class RegexExtractor(SemanticAnalyzer):
         return ExtractedField(value=None, confidence=0.0, extraction_method="heuristic")
 
     def _find_company_line_index(self, lines: list[str]) -> int | None:
+        """BUG B FIX: stop anchor search at customer-header line."""
+        boundary = _HEADER_SEARCH_LINES
+        for idx, line in enumerate(lines[:_HEADER_SEARCH_LINES]):
+            if _CUSTOMER_HEADER.match(line.strip()):
+                boundary = idx
+                break
+
         scanned = 0
-        for idx, line in enumerate(lines):
+        for idx, line in enumerate(lines[:boundary]):
             if not line.strip():
                 continue
-            if scanned >= _HEADER_SEARCH_LINES:
-                break
             scanned += 1
+            if scanned > _HEADER_SEARCH_LINES:
+                break
             if _COMPANY_SIGNATURES.search(line):
                 return idx
-        for idx, line in enumerate(lines[:_HEADER_SEARCH_LINES]):
+
+        for idx, line in enumerate(lines[:boundary]):
             stripped = line.strip()
             if not stripped or _LIKELY_OCR_NOISE.match(stripped):
                 continue
@@ -168,7 +201,16 @@ class RegexExtractor(SemanticAnalyzer):
             )
             return empty, empty
 
-        company_value = lines[anchor].strip()
+        raw_company_line = lines[anchor].strip()
+
+        # BUG C fix: truncate at first inline terminator
+        inline_match = _INLINE_TERMINATOR.search(raw_company_line)
+        if inline_match:
+            company_value = raw_company_line[: inline_match.start()].strip()
+        else:
+            company_value = raw_company_line
+        company_value = company_value.rstrip(" ;:,.-_")
+
         had_signature = bool(_COMPANY_SIGNATURES.search(company_value))
         company = ExtractedField(
             value=company_value,
@@ -183,19 +225,25 @@ class RegexExtractor(SemanticAnalyzer):
                 if address_lines:
                     break
                 continue
+            if _CUSTOMER_HEADER.match(stripped):
+                break
             if _ADDRESS_SKIPS.match(stripped):
                 continue
             if _ADDRESS_TERMINATORS.match(stripped):
                 break
             if _LIKELY_OCR_NOISE.match(stripped):
                 continue
+            inline = _INLINE_TERMINATOR.search(stripped)
+            if inline:
+                stripped = stripped[: inline.start()].strip()
+                if stripped:
+                    address_lines.append(stripped)
+                break
             address_lines.append(stripped)
             if len(address_lines) >= 6:
                 break
 
         if address_lines:
-            # strip trailing commas from each line before joining to avoid
-            # duplicate commas ("BAYU 4," + ", " + "BANDAR" -> "BAYU 4,, BANDAR")
             cleaned = [ln.rstrip(",").strip() for ln in address_lines]
             address = ExtractedField(
                 value=", ".join(cleaned),
