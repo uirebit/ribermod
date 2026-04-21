@@ -1,0 +1,29 @@
+# EasyOCR + rule-based normalization + spaCy NER extractor.
+# Fourth and final cell of the ablation grid: combines the
+# deep-learning OCR engine with the NER-based semantic extractor.
+#
+# Requires:
+#   pip install easyocr spacy
+#   python -m spacy download en_core_web_sm
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: easyocr
+    config:
+      languages: ["en"]
+      gpu: false
+      line_merge_tolerance: 0.5
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: spacy_ner
+    config:
+      model: en_core_web_sm
+      header_lines: 10
