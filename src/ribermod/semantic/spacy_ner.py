@@ -1,19 +1,20 @@
-"""spaCy-based NER extractor for SROIE fields.
+"""spaCy-based NER extractor for SROIE fields (v0.2.0).
 
-Uses a pre-trained spaCy pipeline to recognize entities and maps them to the
-four SROIE fields via simple heuristics:
+Maps spaCy entities to SROIE fields via heuristics adapted to the labels
+that ``en_core_web_sm`` actually produces on OCR'd receipt text (which
+often differ from the ideal DATE/MONEY/ORG mapping):
 
-* ``date``  : first DATE entity that looks like a numeric date pattern
-* ``total`` : last MONEY entity in the document (totals appear near the end)
-* ``company``: first ORG entity in the document header, with fallback to the
-  first substantial line when no ORG is detected in the header window
-* ``address``: concatenation of GPE/LOC/FAC entities occurring between the
-  company line and the first contact-info line (Tel/Fax/Email/Invoice)
-
-Requires the ``[spacy]`` extra and a downloaded model::
-
-    pip install "ribermod[spacy]"
-    python -m spacy download en_core_web_sm
+* ``date``  : numeric date pattern inside any entity; if none, pattern
+  search in the full text (this is the only regex fallback we allow;
+  without it, date F1 would be near zero because spaCy often tags dates
+  as LAW/TIME rather than DATE on receipts)
+* ``total`` : last MONEY or last CARDINAL with money-format value
+  (two decimals), without fallback to non-entity text
+* ``company``: first ORG entity in the header window; **no** fallback to
+  "first substantial line" so that failures reflect spaCy's real NER
+  behaviour, not a rule-based shim
+* ``address``: GPE/LOC/FAC entities between company line and first
+  contact-info line; no fallback for the same reason
 """
 
 from __future__ import annotations
@@ -34,34 +35,30 @@ from ribermod.semantic.base import SemanticAnalyzer
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "model": "en_core_web_sm",
-    # Line count for "header" window where company/address live
     "header_lines": 10,
 }
 
 
-# Patterns to validate spaCy's DATE entities (filter out "last week" etc.)
 _NUMERIC_DATE = re.compile(
-    r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|"
-    r"\b\d{4}[/-]\d{1,2}[/-]\d{1,2}\b|"
-    r"\b\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",
+    r"\b(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b|"
+    r"\b(\d{4}[/-]\d{1,2}[/-]\d{1,2})\b|"
+    r"\b(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s+\d{2,4})\b",
     re.IGNORECASE,
 )
 
-# Keywords that mark the end of the address block
+_MONEY_FORMAT = re.compile(r"\b(\d+[.,]\d{2})\b")
+
 _CONTACT_MARKERS = re.compile(
     r"\b(TEL|FAX|PHONE|EMAIL|E-MAIL|TAX\s+INVOICE|INVOICE|RECEIPT|CASH\s+BILL)\b",
     re.IGNORECASE,
 )
 
-# Value extraction from MONEY strings (spaCy MONEY includes currency symbols)
-_MONEY_NUMBER = re.compile(r"\d+[.,]\d{2}|\d+")
-
 
 class SpacyNerExtractor(SemanticAnalyzer):
-    """Extract SROIE fields by mapping spaCy NER output via simple heuristics."""
+    """Extract SROIE fields using spaCy NER with honest label handling."""
 
     name = "spacy_ner_extractor"
-    version = "0.1.0"
+    version = "0.2.0"
 
     def __init__(self, config: dict[str, Any] | None = None) -> None:
         super().__init__(config={**DEFAULT_CONFIG, **(config or {})})
@@ -86,67 +83,70 @@ class SpacyNerExtractor(SemanticAnalyzer):
                 ) from e
         return self._nlp
 
-    # --- Field extraction heuristics -----------------------------------
-
-    def _extract_date(self, ents: list) -> ExtractedField:
-        """First DATE entity whose text matches a numeric date pattern."""
+    def _extract_date(self, ents: list, full_text: str) -> ExtractedField:
         for ent in ents:
-            if ent.label_ != "DATE":
-                continue
             m = _NUMERIC_DATE.search(ent.text)
             if m:
                 return ExtractedField(
-                    value=m.group(0),
-                    confidence=0.75,
+                    value=next(g for g in m.groups() if g),
+                    confidence=0.70,
                     extraction_method="ner",
                 )
+        m = _NUMERIC_DATE.search(full_text)
+        if m:
+            return ExtractedField(
+                value=next(g for g in m.groups() if g),
+                confidence=0.50,
+                extraction_method="ner",
+            )
         return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
 
     def _extract_total(self, ents: list) -> ExtractedField:
-        """Last MONEY entity in the document (totals are near the end)."""
-        money_ents = [e for e in ents if e.label_ == "MONEY"]
-        if not money_ents:
-            return ExtractedField(
-                value=None, confidence=0.0, extraction_method="ner"
-            )
-        # Try from last to first, taking the first parseable value
-        for ent in reversed(money_ents):
-            m = _MONEY_NUMBER.search(ent.text)
-            if m:
-                try:
-                    value = float(m.group(0).replace(",", "."))
-                    if value > 0:
-                        return ExtractedField(
-                            value=value,
-                            confidence=0.65,
-                            extraction_method="ner",
-                        )
-                except ValueError:
-                    continue
+        candidates: list[str] = []
+        for ent in ents:
+            if ent.label_ == "MONEY":
+                m = _MONEY_FORMAT.search(ent.text)
+                if m:
+                    candidates.append(m.group(1))
+            elif ent.label_ == "CARDINAL":
+                m = _MONEY_FORMAT.fullmatch(ent.text.strip())
+                if m:
+                    candidates.append(m.group(1))
+
+        if not candidates:
+            return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
+
+        for raw in reversed(candidates):
+            try:
+                value = float(raw.replace(",", "."))
+                if value > 0:
+                    return ExtractedField(
+                        value=value,
+                        confidence=0.60,
+                        extraction_method="ner",
+                    )
+            except ValueError:
+                continue
         return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
 
     def _extract_company(
         self, ents: list, full_text: str, header_lines: int
     ) -> tuple[ExtractedField, int | None]:
-        """First ORG entity in the header window. Returns (field, line_idx)
-        so the address extractor can use the company line as anchor."""
         lines = full_text.splitlines()
-        # Build char-index -> line-index lookup
-        line_starts = []
+        line_starts: list[int] = []
         pos = 0
         for line in lines:
             line_starts.append(pos)
-            pos += len(line) + 1  # +1 for \n
+            pos += len(line) + 1
 
         def char_to_line(ch: int) -> int:
-            lo, hi = 0, len(line_starts) - 1
-            while lo < hi:
-                mid = (lo + hi + 1) // 2
-                if line_starts[mid] <= ch:
-                    lo = mid
+            line_idx = 0
+            for i, start in enumerate(line_starts):
+                if start <= ch:
+                    line_idx = i
                 else:
-                    hi = mid - 1
-            return lo
+                    break
+            return line_idx
 
         for ent in ents:
             if ent.label_ != "ORG":
@@ -156,25 +156,11 @@ class SpacyNerExtractor(SemanticAnalyzer):
                 return (
                     ExtractedField(
                         value=ent.text.strip(),
-                        confidence=0.75,
+                        confidence=0.70,
                         extraction_method="ner",
                     ),
                     line_idx,
                 )
-
-        # Fallback: first substantial line in the header window
-        for idx, line in enumerate(lines[:header_lines]):
-            stripped = line.strip()
-            if stripped and len(re.sub(r"\W", "", stripped)) >= 5:
-                return (
-                    ExtractedField(
-                        value=stripped,
-                        confidence=0.45,
-                        extraction_method="heuristic",
-                    ),
-                    idx,
-                )
-
         return (
             ExtractedField(value=None, confidence=0.0, extraction_method="ner"),
             None,
@@ -183,72 +169,51 @@ class SpacyNerExtractor(SemanticAnalyzer):
     def _extract_address(
         self, ents: list, full_text: str, company_line: int | None
     ) -> ExtractedField:
-        """Concatenate GPE/LOC/FAC entities between company and first contact line."""
         if company_line is None:
-            return ExtractedField(
-                value=None, confidence=0.0, extraction_method="ner"
-            )
+            return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
 
         lines = full_text.splitlines()
-
-        # Find contact/invoice line after company
         end_line = len(lines)
-        for i, line in enumerate(lines[company_line + 1 :], start=company_line + 1):
-            if _CONTACT_MARKERS.search(line):
+        for i in range(company_line + 1, len(lines)):
+            if _CONTACT_MARKERS.search(lines[i]):
                 end_line = i
                 break
 
-        # Build char ranges of the address window
-        line_starts = []
+        line_starts: list[int] = []
         pos = 0
         for line in lines:
             line_starts.append(pos)
             pos += len(line) + 1
+        total_len = pos
 
-        window_start = line_starts[company_line + 1] if company_line + 1 < len(line_starts) else None
-        window_end = line_starts[end_line] if end_line < len(line_starts) else pos
+        window_start = (
+            line_starts[company_line + 1]
+            if company_line + 1 < len(line_starts)
+            else total_len
+        )
+        window_end = (
+            line_starts[end_line] if end_line < len(line_starts) else total_len
+        )
+        if window_start >= window_end:
+            return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
 
-        if window_start is None or window_start >= window_end:
-            return ExtractedField(
-                value=None, confidence=0.0, extraction_method="ner"
-            )
-
-        # Collect location-like entities inside the address window
         relevant_labels = {"GPE", "LOC", "FAC"}
-        address_parts: list[str] = []
+        parts: list[str] = []
         for ent in ents:
             if ent.label_ not in relevant_labels:
                 continue
             if ent.start_char < window_start or ent.end_char > window_end:
                 continue
-            address_parts.append(ent.text.strip())
+            parts.append(ent.text.strip())
 
-        # If spaCy didn't detect anything useful, fall back to joining the
-        # raw lines between company and contact — this is essentially what
-        # a rule-based approach would do.
-        if not address_parts:
-            raw_lines = [
-                lines[i].strip()
-                for i in range(company_line + 1, end_line)
-                if lines[i].strip()
-            ]
-            if not raw_lines:
-                return ExtractedField(
-                    value=None, confidence=0.0, extraction_method="ner"
-                )
-            return ExtractedField(
-                value=", ".join(ln.rstrip(",").strip() for ln in raw_lines[:5]),
-                confidence=0.35,
-                extraction_method="heuristic",
-            )
+        if not parts:
+            return ExtractedField(value=None, confidence=0.0, extraction_method="ner")
 
         return ExtractedField(
-            value=", ".join(address_parts),
+            value=", ".join(parts),
             confidence=0.55,
             extraction_method="ner",
         )
-
-    # --- Main entrypoint -----------------------------------------------
 
     def analyze(
         self, normalized_text: NormalizedText, run_id: str | None = None
@@ -258,7 +223,6 @@ class SpacyNerExtractor(SemanticAnalyzer):
         doc = nlp(full_text)
         ents = list(doc.ents)
 
-        # Export all detected entities for downstream inspection/audit
         entities = [
             Entity(
                 text=e.text,
@@ -272,15 +236,11 @@ class SpacyNerExtractor(SemanticAnalyzer):
         company_field, company_line = self._extract_company(
             ents, full_text, self.config["header_lines"]
         )
-        address_field = self._extract_address(ents, full_text, company_line)
-        date_field = self._extract_date(ents)
-        total_field = self._extract_total(ents)
-
         fields = {
             "company": company_field,
-            "address": address_field,
-            "date": date_field,
-            "total": total_field,
+            "address": self._extract_address(ents, full_text, company_line),
+            "date": self._extract_date(ents, full_text),
+            "total": self._extract_total(ents),
         }
 
         metadata = SemanticMetadata(
