@@ -1,0 +1,24 @@
+# Ablation: disable normalization transformations.
+# All normalization flags off -- the normalizer only groups words into lines
+# but applies no corrections. Measures the contribution of text cleaning.
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 6
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: false
+      currency_normalize: false
+
+  semantic:
+    type: regex_extractor
+    config: {}

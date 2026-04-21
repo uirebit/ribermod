@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ribermod.io/schemas/ingested_document.schema.json",
+  "title": "IngestedDocument",
+  "description": "Document prepared for OCR after the ingestion stage",
+  "type": "object",
+  "required": ["document_id", "source_path", "source_format", "pages", "metadata"],
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Unique identifier of the document in the dataset (e.g. X00016469612)"
+    },
+    "source_path": {
+      "type": "string",
+      "description": "Absolute path to the original file"
+    },
+    "source_format": {
+      "type": "string",
+      "enum": ["jpg", "jpeg", "png", "pdf", "tiff", "tif"]
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/Page" }
+    },
+    "metadata": { "$ref": "#/definitions/IngestionMetadata" }
+  },
+  "definitions": {
+    "Page": {
+      "type": "object",
+      "required": ["page_number", "image_path", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "page_number": { "type": "integer", "minimum": 1 },
+        "image_path": {
+          "type": "string",
+          "description": "Path to the image ready for OCR (possibly preprocessed)"
+        },
+        "width": { "type": "integer", "minimum": 1, "description": "Width in pixels" },
+        "height": { "type": "integer", "minimum": 1, "description": "Height in pixels" },
+        "has_text_layer": {
+          "type": "boolean",
+          "default": false,
+          "description": "True if the PDF had an extractable text layer (triggers OCR bypass routing)"
+        },
+        "extracted_text_native": {
+          "type": ["string", "null"],
+          "description": "If has_text_layer is true, text extracted directly without OCR"
+        }
+      }
+    },
+    "IngestionMetadata": {
+      "type": "object",
+      "required": ["ingester_name", "ingester_version", "ingested_at"],
+      "additionalProperties": false,
+      "properties": {
+        "ingester_name": { "type": "string" },
+        "ingester_version": { "type": "string" },
+        "ingested_at": { "type": "string", "format": "date-time" },
+        "preprocessing_applied": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Operations applied (e.g. ['deskew', 'binarize', 'resize'])"
+        },
+        "run_id": {
+          "type": ["string", "null"],
+          "description": "Optional pipeline run identifier for traceability"
+        }
+      }
+    }
+  }
+}

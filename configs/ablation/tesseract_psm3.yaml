@@ -1,0 +1,23 @@
+# Ablation: Tesseract with the default PSM (automatic page segmentation).
+# Compared against baseline (PSM 6), this measures the effect of choosing
+# a segmentation mode appropriate to receipts.
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 3  # Fully automatic page segmentation (default)
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: regex_extractor
+    config: {}

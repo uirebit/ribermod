@@ -1,0 +1,24 @@
+# Baseline pipeline: Tesseract + rule-based normalization + regex extraction.
+# Lowest-dependency configuration; the expected floor for all experiments.
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3  # Default LSTM + legacy engine
+      psm: 6  # Single uniform block of text (good for receipts)
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+      currency_normalize: false
+      low_confidence_threshold: 0.50
+
+  semantic:
+    type: regex_extractor
+    config: {}

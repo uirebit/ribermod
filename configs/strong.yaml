@@ -1,0 +1,25 @@
+# Stronger pipeline: EasyOCR + rule-based normalization + spaCy NER.
+# Requires the [easyocr] and [spacy] extras plus an en_core_web_sm model:
+#   pip install "ribermod[easyocr,spacy]"
+#   python -m spacy download en_core_web_sm
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: easyocr
+    config:
+      languages: ["en"]
+      gpu: false
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+      currency_normalize: true
+
+  semantic:
+    type: spacy_ner
+    config:
+      model: en_core_web_sm

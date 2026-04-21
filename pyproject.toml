@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ribermod"
+version = "0.1.0"
+description = "Modular pipeline for extraction and analysis of unstructured documentation via OCR and NLP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Tiberiu Andrei David"},
+]
+keywords = ["ocr", "nlp", "document-processing", "pipeline", "sroie"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "jsonschema>=4.20.0",
+    "click>=8.1.0",
+    "structlog>=24.1.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+# OCR engines -- installed on demand to keep the core light
+tesseract = ["pytesseract>=0.3.10"]
+easyocr = ["easyocr>=1.7.0", "torch>=2.0.0"]
+paddleocr = ["paddleocr>=2.7.0", "paddlepaddle>=2.5.0"]
+
+# NLP
+spacy = ["spacy>=3.7.0"]
+transformers = ["transformers>=4.38.0", "torch>=2.0.0"]
+
+# PDF handling
+pdf = ["pdfplumber>=0.10.0", "pypdf>=4.0.0", "pdf2image>=1.17.0"]
+
+# Metrics
+metrics = ["python-Levenshtein>=0.23.0", "jiwer>=3.0.0", "scikit-learn>=1.4.0"]
+
+# Dev
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+# Todo
+all = [
+    "ribermod[tesseract,easyocr,spacy,pdf,metrics,dev]",
+]
+
+[project.scripts]
+ribermod = "ribermod.cli:main"
+
+[project.urls]
+Repository = "https://github.com/tiberiudavid/ribermod"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ribermod"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = ["E501"]  # line-too-long (handled by formatter)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]  # allow assert False in tests
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false  # relaxed for early development
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["src"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--cov=ribermod",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+source = ["src/ribermod"]
+omit = ["*/tests/*"]
