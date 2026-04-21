@@ -2,14 +2,21 @@
 """Quick batch evaluation: run baseline on first N docs and compare to ground truth.
 
 Usage:
-    python scripts/quick_eval.py                        # first 10 docs of test
-    python scripts/quick_eval.py --limit 20
-    python scripts/quick_eval.py --split test --limit 50
+    python3 scripts/quick_eval.py                        # first 10 docs of test
+    python3 scripts/quick_eval.py --limit 20
+    python3 scripts/quick_eval.py --split test --limit 50
+    python3 scripts/quick_eval.py --show-mismatches      # print full diffs after table
 
-Produces a compact per-document comparison and aggregate precision/recall/F1
-per field. Intended for fast feedback during development, not for final
-reporting -- the full ablation script will eventually live in
-scripts/run_ablation_study.py.
+Uses tolerant matching per field:
+* date: exact (1 digit wrong = fail)
+* total: numeric tolerance 0.01
+* company: fuzzy Levenshtein tolerance 0.15 (~15% chars)
+* address: fuzzy Levenshtein tolerance 0.20 (~20% chars)
+
+Produces:
+* per-document comparison (with truncation for readability)
+* per-document *detailed* diff for mismatches (full strings, no truncation)
+* aggregate precision/recall/F1 per field
 """
 
 from __future__ import annotations
@@ -20,29 +27,34 @@ import logging
 import sys
 from pathlib import Path
 
-# Silence structlog noise in this script
+# Silence structlog noise
 logging.disable(logging.CRITICAL)
 
 from ribermod.config.pipeline_config import PipelineConfig
+from ribermod.metrics.semantic_metrics import fuzzy_match, normalized_match, numeric_match
 from ribermod.orchestrator import PipelineOrchestrator
 
 
-def numeric_match(a, b) -> bool:
-    if a is None or b is None:
-        return a is None and b is None
-    try:
-        return abs(float(str(a).replace(",", ".")) - float(str(b).replace(",", "."))) <= 0.01
-    except (ValueError, TypeError):
-        return False
+# Per-field matcher policy for SROIE
+def _company_match(p, g):
+    return fuzzy_match(p, g, tolerance=0.15)
 
 
-def normalized_match(a, b) -> bool:
-    import re
-    if a is None or b is None:
-        return a is None and b is None
-    p = re.sub(r"\s+", " ", str(a)).strip().lower()
-    g = re.sub(r"\s+", " ", str(b)).strip().lower()
-    return p == g
+def _address_match(p, g):
+    return fuzzy_match(p, g, tolerance=0.20)
+
+
+MATCHERS = {
+    "company": _company_match,
+    "address": _address_match,
+    "date": normalized_match,
+    "total": numeric_match,
+}
+
+
+def _trunc(s, n=40):
+    s = str(s) if s is not None else "(none)"
+    return s[:n] + ("…" if len(s) > n else "")
 
 
 def main() -> int:
@@ -51,6 +63,11 @@ def main() -> int:
     parser.add_argument("--data-root", type=Path, default=Path("data/sroie"))
     parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument(
+        "--show-mismatches",
+        action="store_true",
+        help="After the table, print full-length diff for all mismatches.",
+    )
     args = parser.parse_args()
 
     img_dir = args.data_root / args.split / "img"
@@ -64,11 +81,11 @@ def main() -> int:
     cfg = PipelineConfig.from_yaml(args.config)
     orch = PipelineOrchestrator(config=cfg, intermediate_dir=None)
 
-    counts = {f: {"tp": 0, "fp": 0, "fn": 0, "match_type": None}
-              for f in ["company", "address", "date", "total"]}
+    counts = {f: {"tp": 0, "fp": 0, "fn": 0} for f in ["company", "address", "date", "total"]}
+    mismatches = []  # list of (doc, field, pred, gold)
 
-    print(f"\n{'doc':<6} | {'field':<8} | {'extracted':<40} | {'ground truth':<40} | {'':1}")
-    print("-" * 110)
+    print(f"\n{'doc':<6} | {'field':<8} | {'extracted':<42} | {'ground truth':<42} | {'':2}")
+    print("-" * 112)
 
     for img_path in images:
         doc_id = img_path.stem
@@ -87,26 +104,31 @@ def main() -> int:
         for field in ["company", "address", "date", "total"]:
             pred = result.extracted_fields[field].value
             gold = gt.get(field)
-
-            if field == "total":
-                match = numeric_match(pred, gold)
-            else:
-                match = normalized_match(pred, gold)
+            match_fn = MATCHERS[field]
 
             if gold is None and pred is None:
                 mark = "—"
             elif gold is None and pred is not None:
-                mark = "FP"; counts[field]["fp"] += 1
+                mark = "FP"
+                counts[field]["fp"] += 1
+                mismatches.append((doc_id, field, pred, gold))
             elif gold is not None and pred is None:
-                mark = "FN"; counts[field]["fn"] += 1
-            elif match:
-                mark = "✓"; counts[field]["tp"] += 1
+                mark = "FN"
+                counts[field]["fn"] += 1
+                mismatches.append((doc_id, field, pred, gold))
+            elif match_fn(pred, gold):
+                mark = "✓"
+                counts[field]["tp"] += 1
             else:
-                mark = "✗"; counts[field]["fp"] += 1; counts[field]["fn"] += 1
+                mark = "✗"
+                counts[field]["fp"] += 1
+                counts[field]["fn"] += 1
+                mismatches.append((doc_id, field, pred, gold))
 
-            p_str = str(pred) if pred is not None else "(none)"
-            g_str = str(gold) if gold is not None else "(none)"
-            print(f"{doc_id:<6} | {field:<8} | {p_str[:40]:<40} | {g_str[:40]:<40} | {mark}")
+            print(
+                f"{doc_id:<6} | {field:<8} | {_trunc(pred):<42} "
+                f"| {_trunc(gold):<42} | {mark}"
+            )
         print()
 
     # Aggregate
@@ -123,6 +145,15 @@ def main() -> int:
         f1_list.append(f1)
         print(f"{field:<10} | {tp:>4} {fp:>4} {fn:>4} | {p:>6.3f} {r:>6.3f} {f1:>6.3f}")
     print(f"\nMacro F1: {sum(f1_list) / len(f1_list):.3f}")
+
+    # Detailed mismatches
+    if args.show_mismatches and mismatches:
+        print("\n\n=== Mismatches in full (no truncation) ===")
+        for doc, field, pred, gold in mismatches:
+            print(f"\n{doc} / {field}")
+            print(f"  predicted: {pred!r}")
+            print(f"  gold:      {gold!r}")
+
     return 0
 
 

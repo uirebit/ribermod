@@ -8,7 +8,8 @@ For each field we compute:
 
 From these we derive precision, recall and F1 per field, and a macro-average
 across all fields. Matching is done with configurable strategies to handle
-benign OCR differences (whitespace, case, currency symbols).
+benign OCR differences (whitespace, case, currency symbols, character-level
+errors).
 """
 
 from __future__ import annotations
@@ -16,6 +17,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from typing import Any, Callable
+
+from ribermod.metrics.ocr_metrics import _levenshtein
 
 
 def exact_match(predicted: Any, ground_truth: Any) -> bool:
@@ -31,9 +34,9 @@ _WS = re.compile(r"\s+")
 def normalized_match(predicted: Any, ground_truth: Any) -> bool:
     """Case-insensitive, whitespace-collapsed match.
 
-    Recommended default for SROIE text fields (company, address), where OCR
-    errors often introduce extra spaces or casing differences that a human
-    evaluator would consider equivalent.
+    Recommended default for short string fields where OCR errors are not
+    expected (e.g. ``date``). For longer fields with OCR noise (company,
+    address) prefer :func:`fuzzy_match`.
     """
     if predicted is None or ground_truth is None:
         return predicted is None and ground_truth is None
@@ -58,6 +61,53 @@ def numeric_match(
     except (ValueError, TypeError):
         return False
     return abs(p - g) <= tolerance
+
+
+# Characters we strip before fuzzy comparison -- purely cosmetic differences
+# that should never count as edits.
+_FUZZY_STRIP = re.compile(r"[^\w\s]")
+
+
+def fuzzy_match(
+    predicted: Any,
+    ground_truth: Any,
+    tolerance: float = 0.15,
+) -> bool:
+    """Normalized-Levenshtein fuzzy match for noisy long strings.
+
+    Computes::
+
+        distance = levenshtein(a, b) / max(len(a), len(b))
+
+    where both strings are first lowercased, whitespace-collapsed, and
+    stripped of punctuation. Returns True if ``distance <= tolerance``.
+
+    Default tolerance ``0.15`` means up to ~15% character-level edits are
+    tolerated. Tune upward for longer, noisier fields (``0.20`` for
+    address), downward for cleaner short fields (``0.05`` for IDs).
+
+    Handles ``None`` symmetrically: ``fuzzy_match(None, None) == True``.
+    """
+    if predicted is None or ground_truth is None:
+        return predicted is None and ground_truth is None
+
+    def canon(s: str) -> str:
+        s = _WS.sub(" ", s).strip().lower()
+        s = _FUZZY_STRIP.sub(" ", s)
+        s = _WS.sub(" ", s).strip()
+        return s
+
+    p = canon(str(predicted))
+    g = canon(str(ground_truth))
+
+    if not p and not g:
+        return True
+    longer = max(len(p), len(g))
+    if longer == 0:
+        return True  # both empty after canonicalization
+
+    distance = _levenshtein(p, g) / longer
+    return distance <= tolerance
 
 
 @dataclass(frozen=True)
@@ -116,6 +166,13 @@ def evaluate_field(
         ground truth" (the field is absent in that document).
     match_fn
         Comparison function. Defaults to case-/whitespace-insensitive match.
+        For noisy long fields, pass ``fuzzy_match`` or a lambda wrapping it
+        with a custom tolerance::
+
+            evaluate_field(
+                "address", preds, golds,
+                match_fn=lambda p, g: fuzzy_match(p, g, tolerance=0.20),
+            )
     """
     if len(predictions) != len(ground_truth):
         raise ValueError(
