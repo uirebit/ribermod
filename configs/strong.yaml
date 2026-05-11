@@ -1,7 +1,8 @@
-# Stronger pipeline: EasyOCR + rule-based normalization + spaCy NER.
-# Requires the [easyocr] and [spacy] extras plus an en_core_web_sm model:
-#   pip install "ribermod[easyocr,spacy]"
-#   python -m spacy download en_core_web_sm
+# "Best combination" pipeline: EasyOCR (deep-learning OCR) + full rule-based
+# normalization (whitespace + OCR artefact fixes + currency homogenization) +
+# the regex/heuristic extractor, which on SROIE outperforms the off-the-shelf
+# NER extractors. Requires the [easyocr] extra.
+#   pip install "ribermod[easyocr]"
 pipeline:
   ingestion:
     type: image_ingester
@@ -12,14 +13,15 @@ pipeline:
     config:
       languages: ["en"]
       gpu: false
+      line_merge_tolerance: 0.5
 
   normalization:
     type: rule_based
     config:
       whitespace_fix: true
+      ocr_artifact_fix: true
       currency_normalize: true
 
   semantic:
-    type: spacy_ner
-    config:
-      model: en_core_web_sm
+    type: regex_extractor
+    config: {}

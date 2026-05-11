@@ -102,5 +102,45 @@ def test_avg_confidence_is_computed() -> None:
 
 def test_metadata_records_normalizer_identity() -> None:
     normalized = RuleBasedNormalizer().normalize(_make_ocr_output([]))
-    assert normalized.metadata.normalizer_name == "rule_based_normalizer"
-    assert normalized.metadata.normalizer_version == "0.1.0"
+    assert normalized.metadata.normalizer_name == RuleBasedNormalizer.name
+    assert normalized.metadata.normalizer_version == RuleBasedNormalizer.version
+
+
+def test_currency_normalize_canonicalizes_money() -> None:
+    n = RuleBasedNormalizer(config={"currency_normalize": True})
+    out, corr = n._normalize_text("TOTAL RM 1,234.50")
+    assert out == "TOTAL 1234.50"
+    assert "currency_normalize" in corr
+    out2, corr2 = n._normalize_text("Item 12,50")
+    assert out2 == "Item 12.50"
+    assert "currency_normalize" in corr2
+
+
+def test_currency_normalize_off_by_default() -> None:
+    n = RuleBasedNormalizer()
+    out, corr = n._normalize_text("TOTAL RM 1,234.50")
+    assert out == "TOTAL RM 1,234.50"
+    assert "currency_normalize" not in corr
+
+
+def test_currency_normalize_leaves_comma_dates_alone() -> None:
+    n = RuleBasedNormalizer(config={"currency_normalize": True})
+    out, corr = n._normalize_text("DATE 01,04,2019")
+    assert out == "DATE 01,04,2019"
+    assert "currency_normalize" not in corr
+
+
+def test_ocr_artifact_fix_only_touches_numeric_tokens() -> None:
+    n = RuleBasedNormalizer(config={"ocr_artifact_fix": True})
+    out, corr = n._normalize_text("DATE O3-l2-2Ol9 *** COPY *** ROC 538358-H")
+    assert "03-12-2019" in out  # O->0, l->1 inside the numeric token
+    assert "COPY" in out  # no digit -> untouched
+    assert "538358-H" in out  # 'H' not confusable -> token left as is
+    assert "ocr_artifact_fix" in corr
+
+
+def test_ocr_artifact_fix_off_by_default() -> None:
+    n = RuleBasedNormalizer()
+    out, corr = n._normalize_text("O3-l2-2Ol9")
+    assert out == "O3-l2-2Ol9"
+    assert "ocr_artifact_fix" not in corr

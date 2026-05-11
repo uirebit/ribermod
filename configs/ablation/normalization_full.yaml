@@ -1,0 +1,26 @@
+# Ablation: all rule-based normalization transformations enabled.
+# Compared against baseline.yaml (whitespace only) and no_normalization.yaml
+# (nothing), this measures the contribution of the OCR-artefact fixes and the
+# currency homogenization on top of plain whitespace cleanup.
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 6
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+      ocr_artifact_fix: true
+      currency_normalize: true
+
+  semantic:
+    type: regex_extractor
+    config: {}
