@@ -63,6 +63,67 @@ def numeric_match(
     return abs(p - g) <= tolerance
 
 
+_MONTHS: dict[str, int] = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+_DATE_NUMERIC = re.compile(r"^\s*(\d{1,4})[/\-.](\d{1,2})[/\-.](\d{1,4})\s*$")
+_DATE_TEXT = re.compile(r"^\s*(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{2,4})\s*$")
+
+
+def _expand_year(y: int) -> int:
+    """Map a 2-digit year to a 4-digit one (00-69 -> 20xx, 70-99 -> 19xx)."""
+    if y >= 100:
+        return y
+    return y + 2000 if y < 70 else y + 1900
+
+
+def _parse_date(value: str) -> tuple[int, int, int] | None:
+    """Parse a date string into a ``(year, month, day)`` tuple, or ``None``.
+
+    Handles the formats that occur in SROIE: ``DD/MM/YYYY``, ``DD-MM-YYYY``,
+    ``DD.MM.YYYY`` (and 2-digit-year variants), ``YYYY-MM-DD``, and
+    ``DD Mon YYYY``. The numeric form is read day-first (the SROIE / European
+    convention) unless the first component is unambiguously a 4-digit year.
+    """
+    m = _DATE_NUMERIC.match(value)
+    if m:
+        a, b, c = (int(g) for g in m.groups())
+        if len(m.group(1)) == 4:  # YYYY-MM-DD
+            year, month, day = a, b, c
+        else:  # DD-MM-YY[YY]
+            day, month, year = a, b, _expand_year(c)
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            return (year, month, day)
+        return None
+    m = _DATE_TEXT.match(value)
+    if m:
+        day = int(m.group(1))
+        month = _MONTHS.get(m.group(2).lower()[:3])
+        year = _expand_year(int(m.group(3)))
+        if month is not None and 1 <= day <= 31:
+            return (year, month, day)
+    return None
+
+
+def date_match(predicted: Any, ground_truth: Any) -> bool:
+    """Match two dates by calendar value, tolerating format differences.
+
+    ``"1/4/2019"``, ``"01-04-2019"`` and ``"01 Apr 2019"`` all compare equal.
+    When either side cannot be parsed as a date, falls back to
+    :func:`normalized_match` so a string-equal pair still counts even in an
+    unrecognized format. Handles ``None`` symmetrically.
+    """
+    if predicted is None or ground_truth is None:
+        return predicted is None and ground_truth is None
+    pp = _parse_date(str(predicted))
+    gg = _parse_date(str(ground_truth))
+    if pp is not None and gg is not None:
+        return pp == gg
+    return normalized_match(predicted, ground_truth)
+
+
 # Characters we strip before fuzzy comparison -- purely cosmetic differences
 # that should never count as edits.
 _FUZZY_STRIP = re.compile(r"[^\w\s]")

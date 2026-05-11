@@ -73,8 +73,8 @@ def test_returns_none_when_total_not_present() -> None:
 
 def test_metadata_is_populated() -> None:
     result = RegexExtractor().analyze(_normalized("X"))
-    assert result.metadata.analyzer_name == "regex_extractor"
-    assert result.metadata.analyzer_version == "0.1.0"
+    assert result.metadata.analyzer_name == RegexExtractor.name
+    assert result.metadata.analyzer_version == RegexExtractor.version
 
 
 def test_all_four_sroie_fields_are_always_present() -> None:

@@ -8,6 +8,7 @@ import pytest
 
 from ribermod.metrics.semantic_metrics import (
     FieldScore,
+    date_match,
     evaluate_field,
     exact_match,
     macro_f1,
@@ -41,6 +42,30 @@ def test_numeric_match_separators_and_tolerance() -> None:
 def test_numeric_match_with_none() -> None:
     assert numeric_match(None, None)
     assert not numeric_match(None, 0)
+
+
+def test_date_match_equivalent_formats() -> None:
+    assert date_match("1/4/2019", "01-04-2019")
+    assert date_match("01 Apr 2019", "01/04/2019")
+    assert date_match("2019-04-01", "01/04/2019")
+    assert date_match("01.04.19", "01/04/2019")
+
+
+def test_date_match_distinguishes_real_differences() -> None:
+    assert not date_match("01/04/2019", "02/04/2019")
+    assert not date_match("01/04/2019", "01/05/2019")
+
+
+def test_date_match_falls_back_to_normalized_when_unparseable() -> None:
+    # Neither side parses as a date -> string comparison still applies.
+    assert date_match("Q1 2019", "q1 2019")
+    assert not date_match("Q1 2019", "Q2 2019")
+
+
+def test_date_match_with_none() -> None:
+    assert date_match(None, None)
+    assert not date_match(None, "01/04/2019")
+    assert not date_match("01/04/2019", None)
 
 
 def test_evaluate_field_all_correct() -> None:
