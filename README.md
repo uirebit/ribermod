@@ -45,17 +45,21 @@ brew install tesseract
 ## Quick start
 
 ```bash
-# Download SROIE dataset
-python scripts/download_sroie.py
+# Get the SROIE dataset into the expected layout (data/sroie/{train,test}/{img,key,box})
+python scripts/hf_to_sroie_layout.py --dest data/sroie --download
+# (or: python scripts/download_sroie.py --source /path/to/local/sroie)
 
 # Run the baseline pipeline on a single document
-ribermod run --config configs/baseline.yaml --input data/sroie/test/X00016469612.jpg
+ribermod run --config configs/baseline.yaml --input data/sroie/test/img/0000.jpg
 
-# Run full evaluation on SROIE test split
-ribermod evaluate --config configs/baseline.yaml --split test
+# Quick batch evaluation on the first N documents (per-field table + macro F1)
+python scripts/quick_eval.py --config configs/baseline.yaml --limit 50
 
-# Run the ablation study
-python scripts/run_ablation_study.py --output results/runs/ablation_2026_04_21/
+# Full ablation study: CER/WER + per-field precision/recall/F1, per config, into a CSV
+python scripts/run_ablation_study.py \
+    --configs configs/baseline.yaml configs/ablation/*.yaml \
+    --split test \
+    --output-dir results/runs/ablation_2026_04_21/
 ```
 
 ## Repository structure

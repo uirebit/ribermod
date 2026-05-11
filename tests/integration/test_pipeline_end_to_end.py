@@ -103,17 +103,13 @@ def test_pipeline_end_to_end_writes_all_intermediates(
     sample_image: Path,
     baseline_config: PipelineConfig,
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # Replace build_ocr so we don't need a real Tesseract binary
-    monkeypatch.setattr(baseline_config, "__class__", type(baseline_config))
-
     orch = PipelineOrchestrator(
         config=baseline_config,
         intermediate_dir=tmp_path / "intermediate",
         run_id="run-int-001",
     )
-    # Swap the OCR engine for the fake one
+    # Swap the OCR engine for the fake one so we don't need a real Tesseract binary
     orch.ocr_engine = FakeOcrEngine()
 
     result = orch.run(sample_image)

@@ -89,9 +89,9 @@ Adding a new implementation to the registry is the only change needed to make it
 Two metric families live under `src/ribermod/metrics/`:
 
 - **OCR metrics** (`ocr_metrics.py`): CER and WER, computed via Levenshtein distance; per-document and per-corpus.
-- **Semantic metrics** (`semantic_metrics.py`): precision / recall / F1 per field, with configurable matching (`exact`, `normalized`, `numeric`). `macro_f1` aggregates across fields without weighting.
+- **Semantic metrics** (`semantic_metrics.py`): precision / recall / F1 per field, with configurable matching (`exact_match`, `normalized_match`, `numeric_match`, `fuzzy_match` for noisy long strings, `date_match` for format-tolerant date comparison). `macro_f1` aggregates across fields without weighting.
 
-The ablation study (`scripts/run_ablation_study.py`) runs the full grid of configurations and produces a consolidated CSV summary.
+The ablation study (`scripts/run_ablation_study.py`) runs every passed configuration over the SROIE split, scores each one (corpus CER/WER against `box/` ground truth; per-field precision/recall/F1 against `key/` ground truth), and writes a per-config JSON summary plus a consolidated `ablation_results.csv`.
 
 ## 7. Extending the pipeline
 
