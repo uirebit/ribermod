@@ -1,0 +1,2165 @@
+{
+  "run_id": "no_normalization_20260511_171452",
+  "config": "configs/ablation/no_normalization.yaml",
+  "config_name": "no_normalization",
+  "split_root": "data/sroie/test",
+  "total_documents": 100,
+  "successful": 100,
+  "failed": 0,
+  "ingestion_success_rate": 1.0,
+  "failures": [],
+  "ocr_metrics": {
+    "cer": 0.43309113165204566,
+    "wer": 0.6580547112462006,
+    "cer_aligned": 0.322477245067622,
+    "wer_aligned": 0.5295905596281065,
+    "documents_scored": 100,
+    "regions_scored": 5482,
+    "cer_norm": 0.47706407620721586,
+    "wer_norm": 0.6920257464688003,
+    "cer_norm_delta": 0.0439729445551702,
+    "wer_norm_delta": 0.0339710352225997
+  },
+  "field_scores": [
+    {
+      "field": "company",
+      "tp": 44,
+      "fp": 55,
+      "fn": 56,
+      "precision": 0.4444444444444444,
+      "recall": 0.44,
+      "f1": 0.4422110552763819
+    },
+    {
+      "field": "address",
+      "tp": 31,
+      "fp": 67,
+      "fn": 69,
+      "precision": 0.3163265306122449,
+      "recall": 0.31,
+      "f1": 0.31313131313131315
+    },
+    {
+      "field": "date",
+      "tp": 79,
+      "fp": 10,
+      "fn": 21,
+      "precision": 0.8876404494382022,
+      "recall": 0.79,
+      "f1": 0.8359788359788359
+    },
+    {
+      "field": "total",
+      "tp": 52,
+      "fp": 33,
+      "fn": 48,
+      "precision": 0.611764705882353,
+      "recall": 0.52,
+      "f1": 0.5621621621621622
+    }
+  ],
+  "macro_f1": 0.5383708416371733,
+  "per_document": [
+    {
+      "document_id": "0000",
+      "cer": 0.4457831325301205,
+      "wer": 0.5945945945945946,
+      "cer_aligned": 0.4190938511326861,
+      "wer_aligned": 0.5585585585585585,
+      "cer_norm": 0.4457831325301205,
+      "wer_norm": 0.5945945945945946,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "OJC MARKETING SDN BHD",
+        "address": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, 81750 MASAI, JOHOR",
+        "date": "15/01/2019",
+        "total": 193.0
+      }
+    },
+    {
+      "document_id": "0001",
+      "cer": 0.4548611111111111,
+      "wer": 0.574468085106383,
+      "cer_aligned": 0.4197761194029851,
+      "wer_aligned": 0.5531914893617021,
+      "cer_norm": 0.7274305555555556,
+      "wer_norm": 0.8936170212765957,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "OJC MARKETING SDN BHD",
+        "address": "NO 2 & 4, JALAN BAYU 4, Cash Bill Description Qty’ Price Amount, BANDAR SERI ALAM, “faivoice Wo\" PEGI OSB 000000111 1 170,00 170,00, KINGS SAFETY POO4, SHOES KWD 805, “Gey T Total Tem Biscount! G60, Total Amount: 170.00",
+        "date": "02/01/2019",
+        "total": 170.0
+      }
+    },
+    {
+      "document_id": "0002",
+      "cer": 0.32297447280799113,
+      "wer": 0.6333333333333333,
+      "cer_aligned": 0.269183922046285,
+      "wer_aligned": 0.5466666666666666,
+      "cer_norm": 0.32297447280799113,
+      "wer_norm": 0.6333333333333333,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "GOGIANT ENGINEERING (i) SDN BHD",
+        "address": "Recelat# CS00082258, ‘Salesperson Date. 09/02/2078",
+        "date": "09/02/2078",
+        "total": 436.2
+      }
+    },
+    {
+      "document_id": "0003",
+      "cer": 0.2754491017964072,
+      "wer": 0.4444444444444444,
+      "cer_aligned": 0.22489082969432314,
+      "wer_aligned": 0.37777777777777777,
+      "cer_norm": 0.2754491017964072,
+      "wer_norm": 0.4444444444444444,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "ALSERKAM ENTERPRISE",
+        "address": null,
+        "date": "01/02/2018",
+        "total": 4.9
+      }
+    },
+    {
+      "document_id": "0004",
+      "cer": 0.6024691358024692,
+      "wer": 0.8106060606060606,
+      "cer_aligned": 0.5019607843137255,
+      "wer_aligned": 0.6666666666666666,
+      "cer_norm": 0.6024691358024692,
+      "wer_norm": 0.8106060606060606,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Gerbang Alaf Restaurants Sdn Bhd",
+        "address": "(65351-M), formerly known as, Golden Arches Restaurants Sdn Bhd, Licensee of McDonald's, Level 6, Bangunan TH, Damansara Uptown3, No.3, Jalan $S21/39,47406 Petaling Jaya",
+        "date": "18/01/2018",
+        "total": 38.9
+      }
+    },
+    {
+      "document_id": "0005",
+      "cer": 0.3419354838709677,
+      "wer": 0.5909090909090909,
+      "cer_aligned": 0.2998236331569665,
+      "wer_aligned": 0.5272727272727272,
+      "cer_norm": 0.3419354838709677,
+      "wer_norm": 0.5909090909090909,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "SIN LIANHAP SDN BHD",
+        "address": "LOT 13, JALAN, SIN LIANHAP SDN GHD, LOT 13, JALAN IPGH, KG BATU 30 , ULU YAM LAMA |, 44300 BTG KALI, SELANGOR.",
+        "date": "06/08/2018",
+        "total": 7.3
+      }
+    },
+    {
+      "document_id": "0006",
+      "cer": 0.5343137254901961,
+      "wer": 0.6666666666666666,
+      "cer_aligned": 0.48063380281690143,
+      "wer_aligned": 0.6481481481481481,
+      "cer_norm": 0.5343137254901961,
+      "wer_norm": 0.6666666666666666,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NETWORK SDN. BHD",
+        "address": "47, JALAN MERANTI 1, SEK. 3, BANDAR UTAMA BATANG KALI, 44300 BATANG KALI, SELANGOR.",
+        "date": "29/01/2018",
+        "total": 6.35
+      }
+    },
+    {
+      "document_id": "0007",
+      "cer": 0.4624277456647399,
+      "wer": 0.6277372262773723,
+      "cer_aligned": 0.44654088050314467,
+      "wer_aligned": 0.6058394160583942,
+      "cer_norm": 0.4624277456647399,
+      "wer_norm": 0.6277372262773723,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NE/WORK SDN. BHD",
+        "address": "47, JALAN MERANTI 1, SEK. 3, ‘ BANDAR UTAMA BATANG KALI, 44300 BATANG KALI, SELANGOR.",
+        "date": "31/12/2017",
+        "total": 7.95
+      }
+    },
+    {
+      "document_id": "0008",
+      "cer": 0.5714285714285714,
+      "wer": 0.8271604938271605,
+      "cer_aligned": 0.3700234192037471,
+      "wer_aligned": 0.5679012345679012,
+      "cer_norm": 0.5714285714285714,
+      "wer_norm": 0.8271604938271605,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "SWC ENTERPRISE SDN BHD",
+        "address": "Se (1125830-V), a No. 5-7, Jalan Mahagoni 7/1, :, \\ Sekysen 4, Bandar Utama, 44300, Batang Kali, Selangor., ‘",
+        "date": "06/01/2018",
+        "total": 8.0
+      }
+    },
+    {
+      "document_id": "0009",
+      "cer": 0.29732225300092335,
+      "wer": 0.47596153846153844,
+      "cer_aligned": 0.21909547738693466,
+      "wer_aligned": 0.4375,
+      "cer_norm": 0.29732225300092335,
+      "wer_norm": 0.47596153846153844,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIGHTROOM GALLERY SDN BHD",
+        "address": "No: 28, JALAN ASTANA 1C, BANDAR SUKIT RAJA, 41050, KLANG SELANGOR D, E, MALAYSIA",
+        "date": "20/11/2017",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0010",
+      "cer": 0.4154103852596315,
+      "wer": 0.8333333333333334,
+      "cer_aligned": 0.40535714285714286,
+      "wer_aligned": 0.8333333333333334,
+      "cer_norm": 0.4154103852596315,
+      "wer_norm": 0.8333333333333334,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "99 SPEED HART SVB (G19537-1)",
+        "address": "LOT Hele 281i, JALAN ANSSA, TANAN BERKELEY, 4150 KLANG, SELANGOR, tr (S13-SETIA ALAN 2, lige GAT 1D. NO: GOGIGITS77i2",
+        "date": null,
+        "total": 169.76
+      }
+    },
+    {
+      "document_id": "0011",
+      "cer": 0.20441988950276244,
+      "wer": 0.46551724137931033,
+      "cer_aligned": 0.2066869300911854,
+      "wer_aligned": 0.46551724137931033,
+      "cer_norm": 0.20441988950276244,
+      "wer_norm": 0.46551724137931033,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "CORPORATION S/B",
+        "address": "Riverwalk Village, Batu 3, Jalan Ipoh, 51200 KL.",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0012",
+      "cer": 0.296875,
+      "wer": 0.4444444444444444,
+      "cer_aligned": 0.22,
+      "wer_aligned": 0.42028985507246375,
+      "cer_norm": 0.296875,
+      "wer_norm": 0.4444444444444444,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIGHTROOM GALLERY SDN BHD",
+        "address": "No: 28, JALAN ASTANA 1C, BANDAR SUKIT RAJA, 41050, KLANG SELANGOR D, E, MALAYSIA",
+        "date": "20/11/2017",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0013",
+      "cer": 0.555008210180624,
+      "wer": 0.7899159663865546,
+      "cer_aligned": 0.3114754098360656,
+      "wer_aligned": 0.4789915966386555,
+      "cer_norm": 0.555008210180624,
+      "wer_norm": 0.7899159663865546,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Old Town Kopitiam Sdn Bhd (716269-X)",
+        "address": "Sri Rampai",
+        "date": "22 Mar 18",
+        "total": 30.25
+      }
+    },
+    {
+      "document_id": "0014",
+      "cer": 0.2821969696969697,
+      "wer": 0.3883495145631068,
+      "cer_aligned": 0.2184873949579832,
+      "wer_aligned": 0.33980582524271846,
+      "cer_norm": 0.2821969696969697,
+      "wer_norm": 0.3883495145631068,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UROKO JAPANESE CUISINE SDN BHD",
+        "address": "22A-1, JALAN 17/54, SECTION 17, 46400 PETALING JAYA, SELANGOR., 03-7932 1023/0191, Bill No : O1H-25029",
+        "date": "20/03/2018",
+        "total": 53.0
+      }
+    },
+    {
+      "document_id": "0015",
+      "cer": 0.6794258373205742,
+      "wer": 0.9490445859872612,
+      "cer_aligned": 0.24074074074074073,
+      "wer_aligned": 0.47770700636942676,
+      "cer_norm": 0.6949760765550239,
+      "wer_norm": 0.9554140127388535,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "OS RSS SR a a 1 ES SSP LSS a a I ma om a FI {c0’ 7M) fp",
+        "address": "a NO. 53, JALAN Nes BATANG BERSUNTAT, TEO HENG STATIONERY. & BOOKS LANGOR DARULEHSANWASY, TER: 03-32%) 9872 a9 1388 4g oe, fee SIMPLIFIED TAX INVOICE. 4, “ep ae, CASH A)",
+        "date": "27/01/2018",
+        "total": 1.55
+      }
+    },
+    {
+      "document_id": "0016",
+      "cer": 0.49074074074074076,
+      "wer": 0.8290598290598291,
+      "cer_aligned": 0.3758503401360544,
+      "wer_aligned": 0.6068376068376068,
+      "cer_norm": 0.49074074074074076,
+      "wer_norm": 0.8290598290598291,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "Try. da?",
+        "address": "TATIENERY, i, : NO. 88; JALASLBESAR; 45600 BATANG ut) 2, / SELANGOREHARUL EHSAN ge !, i",
+        "date": "18/03/2018",
+        "total": 127.2
+      }
+    },
+    {
+      "document_id": "0017",
+      "cer": 0.4855769230769231,
+      "wer": 0.7711864406779662,
+      "cer_aligned": 0.23623445825932504,
+      "wer_aligned": 0.4322033898305085,
+      "cer_norm": 0.4855769230769231,
+      "wer_norm": 0.7711864406779662,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "(001451 637-M) Ye",
+        "address": "NO. §3, JALAN BESAR, 45600 BATANG-BE TAL, SELANGOR DARUL EHSAN ™ \\\\",
+        "date": "29/01/2018",
+        "total": 0.06
+      }
+    },
+    {
+      "document_id": "0018",
+      "cer": 0.6572104018912529,
+      "wer": 1.3066666666666666,
+      "cer_aligned": 0.44501278772378516,
+      "wer_aligned": 0.8133333333333334,
+      "cer_norm": 0.6572104018912529,
+      "wer_norm": 1.3066666666666666,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "SWC ENTERPRISE SDN BAD",
+        "address": "( P25830-¥ ), @& 10, Jalan [jok Permai dy, Pusat Niaga Ijok Permai, 48000 Ijok, Selanger., TAS (MALE, (GST ID Ne, : 002017808384 )",
+        "date": "92/01/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0019",
+      "cer": 0.3422174840085288,
+      "wer": 0.5149700598802395,
+      "cer_aligned": 0.25090036014405764,
+      "wer_aligned": 0.4550898203592814,
+      "cer_norm": 0.5223880597014925,
+      "wer_norm": 0.6347305389221557,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "F&P PHARMACY JALAN BS 10/6 TAMAN BUKIT SERDANG, Cashier FaP Time. 16.46.00",
+        "address": "(002309592-P) SEKSYEN 10, 43400 SERI KEMBANGAN, Salesperson. Rei, NO.26, GROUND FLOOR, SELANGOR DARUL EHSAN (GST) (GST)",
+        "date": "02/03/2018",
+        "total": 4.22
+      }
+    },
+    {
+      "document_id": "0020",
+      "cer": 0.46551724137931033,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.44095940959409596,
+      "wer_aligned": 0.6373626373626373,
+      "cer_norm": 0.46551724137931033,
+      "wer_norm": 0.6813186813186813,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+        "address": "07 Mar 2018 18:22, (867388-U), 42, Jatan Tampoi 7/4,Kawasan Perindustian, “Tampol 81200 Johor Bahru Johor",
+        "date": "07 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0021",
+      "cer": 0.4517241379310345,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.43357933579335795,
+      "wer_aligned": 0.6483516483516484,
+      "cer_norm": 0.4517241379310345,
+      "wer_norm": 0.6813186813186813,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+        "address": "49Mar 2018 18:35, (887388-U), 42, Jalan Tampoi 7/4,Kawasan Perindustrian, Tampoi.81200 Johor Bahru, Johor",
+        "date": null,
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0022",
+      "cer": 0.2913907284768212,
+      "wer": 0.5533980582524272,
+      "cer_aligned": 0.1930783242258652,
+      "wer_aligned": 0.47572815533980584,
+      "cer_norm": 0.8708609271523179,
+      "wer_norm": 1.0194174757281553,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Aasns’ . (CO. NO, JM0195368~D) (GST NO. 000150511618) . 1 YeGETABLES 16.00 ZRL CABHIER",
+        "address": "{ TAXINV:001-1541798 03/03/18 1 TELUR / TELUR NASIN 2.40 IRL ST Suamary Amount (RH) Tax(RM), PASAR MINI JIW SENG Cashier + CASHIER | VEGETABLES 1.80 ZRL aR (eG) 13.60 QT?, 379, JALAN PERMAS SATU, 1 GL_STEWED PORK 2566 6.80 SR ER. (804) 20.20 0.00, BANDAR BARU PERNAS JAYA 7 BOTAN TKAN SARDIN 4286 6.80 SR Thank you, . 61750 PLENTONG, JOHOR. item Count 5 Please come again .",
+        "date": "03/03/18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0023",
+      "cer": 0.5621468926553672,
+      "wer": 0.782258064516129,
+      "cer_aligned": 0.5063492063492063,
+      "wer_aligned": 0.7338709677419355,
+      "cer_norm": 0.5621468926553672,
+      "wer_norm": 0.782258064516129,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Hoc step",
+        "address": "A856!, YHM Aeon Tebrau City, 3117, Second Floor, Aeon Tebrau City, 1, dalan Desa Tebrau, Taman Sesa Tebrau",
+        "date": "11/03/2018",
+        "total": 49.7
+      }
+    },
+    {
+      "document_id": "0024",
+      "cer": 0.39385474860335196,
+      "wer": 0.6363636363636364,
+      "cer_aligned": 0.36889332003988035,
+      "wer_aligned": 0.5614973262032086,
+      "cer_norm": 0.39385474860335196,
+      "wer_norm": 0.6363636363636364,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTAURANT",
+        "address": "TONY ROMA'S AEON TEBRAU CITY, GRAND COMPANIONS SDN BHD (285560-H), LOT G112, AEON MALL TEBRAU CITY, NG 1 JALAN DESA TEBRAU, 81100 JOHOR BAHRU",
+        "date": "03 Mar 19",
+        "total": 269.4
+      }
+    },
+    {
+      "document_id": "0025",
+      "cer": 0.43478260869565216,
+      "wer": 0.7325581395348837,
+      "cer_aligned": 0.41154562383612664,
+      "wer_aligned": 0.6627906976744186,
+      "cer_norm": 0.43478260869565216,
+      "wer_norm": 0.7325581395348837,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+        "address": "26 Mar 2018 18:14, (867388-U), ‘ 42, Jalan Tampoi 7/4,Kawasan Perindustrian, . ‘Tampol,81200 Johor Bahru, Johor",
+        "date": "26 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0026",
+      "cer": 0.48833819241982507,
+      "wer": 0.7350427350427351,
+      "cer_aligned": 0.3451043338683788,
+      "wer_aligned": 0.6068376068376068,
+      "cer_norm": 0.48833819241982507,
+      "wer_norm": 0.7350427350427351,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "YONG TAT HARDWARE TRADING",
+        "address": "(JM0292487-D), NO 4JALAN PERUIRANAN 10, TAMAN AIR BIRU, 81700 PASIR GUDANG, JOHOR, =",
+        "date": "13/03/2018",
+        "total": 72.0
+      }
+    },
+    {
+      "document_id": "0027",
+      "cer": 0.5827814569536424,
+      "wer": 0.84,
+      "cer_aligned": 0.5060532687651331,
+      "wer_aligned": 0.7466666666666667,
+      "cer_norm": 0.5827814569536424,
+      "wer_norm": 0.84,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Triple Six Point Enterprise 666",
+        "address": "No 14816 Jalan Permas 4/3 Bandar Baru Permas Jayt",
+        "date": "22-03-2018",
+        "total": 22.6
+      }
+    },
+    {
+      "document_id": "0028",
+      "cer": 0.4392361111111111,
+      "wer": 0.6477272727272727,
+      "cer_aligned": 0.395910780669145,
+      "wer_aligned": 0.5681818181818182,
+      "cer_norm": 0.9392361111111112,
+      "wer_norm": 1.0113636363636365,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD $5.50 1 $5.50 Total Amount: $8.50 (Price Inclusive Of GST)",
+        "address": "25 Mar 2018 18:26 GST @6%: $0.48 Thank You & Come Again!, (867388-U) Nett Total: $8.50 Like and Follow Us on Facebook!, 12, Jalan Tampoi 7/4,Kawasan Petindustian Payment Mode Amount Facebook.com/BarWangRice, ‘Tampoi,81200 Johor Bahru,Johor CASH $8.50 XN",
+        "date": "25 Mar 2018",
+        "total": 8.5
+      }
+    },
+    {
+      "document_id": "0029",
+      "cer": 0.4547169811320755,
+      "wer": 0.7195121951219512,
+      "cer_aligned": 0.4334677419354839,
+      "wer_aligned": 0.6585365853658537,
+      "cer_norm": 0.4547169811320755,
+      "wer_norm": 0.7195121951219512,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+        "address": "20 Mar 2018 17:55, (867388-U), 42, Jalan Tampoi 7/4,Kawasan Perindustan, “Fampol,81200 Johor Bahru, Johor, TAXINVOICE",
+        "date": "20 Mar 2018",
+        "total": 6.6
+      }
+    },
+    {
+      "document_id": "0030",
+      "cer": 0.3391003460207612,
+      "wer": 0.5892857142857143,
+      "cer_aligned": 0.22568093385214008,
+      "wer_aligned": 0.5178571428571429,
+      "cer_norm": 0.754325259515571,
+      "wer_norm": 0.9285714285714286,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "AOBi26 CONTENTO (sn0761170-4) : 245.90 (any — RA 11.80 THANK YOU",
+        "address": "15, JALAN PERNAS. 10/7, PERHAS Bubble HT FORWARD TO YOUR NEXT VISIT, 81750 HASAT JOHOR Ix 4.90 AK 4.90 Wy, 20/03/18 17:19 d00000H001429 Yau HT, 11.00 Gimcke’) MH 1.00, ADD ON, by 3-90 AH 3.90",
+        "date": "20/03/18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0031",
+      "cer": 0.3202170963364993,
+      "wer": 0.452991452991453,
+      "cer_aligned": 0.2988338192419825,
+      "wer_aligned": 0.42735042735042733,
+      "cer_norm": 0.3202170963364993,
+      "wer_norm": 0.452991452991453,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "BENS INDEPENDENT GROCER SDN. BHD",
+        "address": "(913144-A), Lot 6, Jalan Batai, Plaza Batai, Damansara Heights, 50490, Kuala Lumpur, T: 03-2093 7358 | F: 03-2093 7359, (GST",
+        "date": "09/03/18",
+        "total": 133.7
+      }
+    },
+    {
+      "document_id": "0032",
+      "cer": 0.3433799784714747,
+      "wer": 0.5337837837837838,
+      "cer_aligned": 0.3283236994219653,
+      "wer_aligned": 0.5135135135135135,
+      "cer_norm": 0.3433799784714747,
+      "wer_norm": 0.5337837837837838,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "BENS INDEPENDENT GROCER SDN. BHD",
+        "address": "(913144-A), Lot 6, Jalan Batai, Plaza Batai, Damansara Heights, . 50490, Kuala Lumpur, T: 03-2093 7358 | F: 03-2093 7359, . (GST",
+        "date": "08/03/18",
+        "total": 81.0
+      }
+    },
+    {
+      "document_id": "0033",
+      "cer": 0.31435643564356436,
+      "wer": 0.6029411764705882,
+      "cer_aligned": 0.2638522427440633,
+      "wer_aligned": 0.4852941176470588,
+      "cer_norm": 0.31435643564356436,
+      "wer_norm": 0.6029411764705882,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "99 SPEED MART S/B (519537-X)",
+        "address": "LOT P.7. 2811, JALAN ANGSA, | TAMAN BERKELEY, 41150 KLANG, SELANGOR, : 1572-TMN BET PANDAN",
+        "date": "10-03-18",
+        "total": 5.35
+      }
+    },
+    {
+      "document_id": "0034",
+      "cer": 0.23934837092731828,
+      "wer": 0.38461538461538464,
+      "cer_aligned": 0.20516304347826086,
+      "wer_aligned": 0.35384615384615387,
+      "cer_norm": 0.23934837092731828,
+      "wer_norm": 0.38461538461538464,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "STAR GROCER SDN BHD (1171881-W)",
+        "address": "No 4, Desa Pandan, Off kampong Pandan, 55100 Kuala Lumpur, (GST",
+        "date": "25/03/18",
+        "total": 66.15
+      }
+    },
+    {
+      "document_id": "0035",
+      "cer": 0.33478893740902477,
+      "wer": 0.5327868852459017,
+      "cer_aligned": 0.30128205128205127,
+      "wer_aligned": 0.5,
+      "cer_norm": 0.33478893740902477,
+      "wer_norm": 0.5327868852459017,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "| SDN BHD",
+        "address": "| BR No.: (124526-H), NO 19-G8&19-1&19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMA\\, 016-5498845, 09/03/2018 4:21:23PM, TRN: CROO08252",
+        "date": "09/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0036",
+      "cer": 0.48854961832061067,
+      "wer": 0.6956521739130435,
+      "cer_aligned": 0.2676348547717842,
+      "wer_aligned": 0.45652173913043476,
+      "cer_norm": 0.7213740458015268,
+      "wer_norm": 0.8478260869565217,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SDN BHD 016-5498845, QTY UOM UNITAmt Exc. Amt Inc. GST",
+        "address": "BR No.: (124525-H) Price Tax Tax Code, GB CR-CORN, | 1 WALK 0.90 0.90 0.90 ZRL, *Total Qty: 1.00 0.90, Total Includes GST 0% 0.80, Customer's Payment",
+        "date": "14/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0037",
+      "cer": 0.7482876712328768,
+      "wer": 1.017391304347826,
+      "cer_aligned": 0.4277456647398844,
+      "wer_aligned": 0.8260869565217391,
+      "cer_norm": 0.7482876712328768,
+      "wer_norm": 1.017391304347826,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTAURANT JIAWE!",
+        "address": "JIAWE! HOUSE, 002693074-K, 13, JLN 1ASIK UTAMA &, MEDAN NIAGA DAMA! SG BES!, 57000 KL, | \"INVOICE",
+        "date": "23/2/2018",
+        "total": 110.0
+      }
+    },
+    {
+      "document_id": "0038",
+      "cer": 0.4030131826741996,
+      "wer": 0.6595744680851063,
+      "cer_aligned": 0.2842535787321063,
+      "wer_aligned": 0.5106382978723404,
+      "cer_norm": 0.4030131826741996,
+      "wer_norm": 0.6595744680851063,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SDN BHD",
+        "address": "BR No.: (124525-H), NO 10-G&19-4&19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI, 016-5498845, | .",
+        "date": "30/01/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0039",
+      "cer": 0.4616822429906542,
+      "wer": 0.6421052631578947,
+      "cer_aligned": 0.2616632860040568,
+      "wer_aligned": 0.45263157894736844,
+      "cer_norm": 0.4616822429906542,
+      "wer_norm": 0.6421052631578947,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SDN BHD",
+        "address": "BR No.: (124525-H), NO 19-G&19-1819-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI, 016-5498845, 14/02/2018 5:37:44PM",
+        "date": "14/02/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0040",
+      "cer": 0.3284193284193284,
+      "wer": 0.5355450236966824,
+      "cer_aligned": 0.3031634446397188,
+      "wer_aligned": 0.5165876777251185,
+      "cer_norm": 0.4381654381654382,
+      "wer_norm": 0.6018957345971564,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "(Co. No. 113825-W) No 8, Jalan 7/118B, Desa Tun Razak ainaa Trans: 309782",
+        "address": "(GST Ree No. 001492992000) 56000 Kuala Lumpur, Malaysia Member Card Not 20020082622 19, CHERAS LEISURE MALL Card Expiry: 31/08/20",
+        "date": "31/08/20",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0041",
+      "cer": 0.665359477124183,
+      "wer": 1.110236220472441,
+      "cer_aligned": 0.4064245810055866,
+      "wer_aligned": 0.6535433070866141,
+      "cer_norm": 0.665359477124183,
+      "wer_norm": 1.110236220472441,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "(Co. No, 113825-W)",
+        "address": "(GST",
+        "date": "20/08/17",
+        "total": 5.05
+      }
+    },
+    {
+      "document_id": "0042",
+      "cer": 0.33396946564885494,
+      "wer": 0.7441860465116279,
+      "cer_aligned": 0.2964509394572025,
+      "wer_aligned": 0.6744186046511628,
+      "cer_norm": 0.33396946564885494,
+      "wer_norm": 0.7441860465116279,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "EVERGREEN LIGHT SDM BHD",
+        "address": "{EI7ESH-U i, Mia,?-4, JALAN PUTER 7/14, f, BANDAR PUTER], 47100 PUCHONG, EELANGOR, TELA: 03-£06097185, {HG 1D GET: G00sb9R5se77 }",
+        "date": null,
+        "total": 56.0
+      }
+    },
+    {
+      "document_id": "0043",
+      "cer": 0.4571917808219178,
+      "wer": 0.616822429906542,
+      "cer_aligned": 0.4373831775700935,
+      "wer_aligned": 0.5887850467289719,
+      "cer_norm": 0.4571917808219178,
+      "wer_norm": 0.616822429906542,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "‘HON HWA HARDWARE TRADING |",
+        "address": "Company Reg, No, : 001055194 x, NO 37, JALAN MANIS 7, TAMAN SEGAR, 56100 CHERAS, KUALA LUMPUR., +603-9130 2672",
+        "date": "26/04/2017",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0044",
+      "cer": 0.36717428087986465,
+      "wer": 0.48598130841121495,
+      "cer_aligned": 0.34501845018450183,
+      "wer_aligned": 0.48598130841121495,
+      "cer_norm": 0.6463620981387479,
+      "wer_norm": 0.719626168224299,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "HON HWA HARDWARE TRADING NO 37, JALAN MANIS 7, TAMAN SEGAR, §6100 CHERAS, KUALA LUMPUR. +603-91 30 2672 CB#: 69379 1102/2017 9:35:48 AM item Discount 0.00",
+        "address": "Company",
+        "date": null,
+        "total": 19.6
+      }
+    },
+    {
+      "document_id": "0045",
+      "cer": 0.46619217081850534,
+      "wer": 0.6730769230769231,
+      "cer_aligned": 0.4494163424124514,
+      "wer_aligned": 0.6346153846153846,
+      "cer_norm": 0.46619217081850534,
+      "wer_norm": 0.6730769230769231,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "HON HWA HARDWARE TRADING",
+        "address": "Company",
+        "date": null,
+        "total": 8.0
+      }
+    },
+    {
+      "document_id": "0046",
+      "cer": 0.3045977011494253,
+      "wer": 0.6588235294117647,
+      "cer_aligned": 0.29350104821802936,
+      "wer_aligned": 0.6705882352941176,
+      "cer_norm": 0.3045977011494253,
+      "wer_norm": 0.6588235294117647,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "EVERGREEN LIGHT SDN BHD",
+        "address": "(ER7ESS-Li}, M03.7-1, JALAN PUTER} 7/44, BANDA PUTER, 47700 PUCHONG, GELANGOR, TEUFAX: 03-80609719, (NO.ID GET: 000389353472 }",
+        "date": null,
+        "total": 26.0
+      }
+    },
+    {
+      "document_id": "0047",
+      "cer": 0.4024640657084189,
+      "wer": 0.5054347826086957,
+      "cer_aligned": 0.3877094972067039,
+      "wer_aligned": 0.5,
+      "cer_norm": 0.4024640657084189,
+      "wer_norm": 0.5054347826086957,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "VIVOPAC MARKETING SDN BHD (1070687-M)",
+        "address": "14 JALAN MANIS 4 TAMAN SEGAR 56100 KL",
+        "date": "17/01/2017",
+        "total": 46.65
+      }
+    },
+    {
+      "document_id": "0048",
+      "cer": 0.42444444444444446,
+      "wer": 0.5527950310559007,
+      "cer_aligned": 0.41536614645858344,
+      "wer_aligned": 0.5527950310559007,
+      "cer_norm": 0.42444444444444446,
+      "wer_norm": 0.5527950310559007,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "VIVOPAC MARKETING SDN BHD (1070687-M)",
+        "address": "14 JALAN MANIS 4 TAMAN SEGAR 56100 KL",
+        "date": "13/09/2017",
+        "total": 52.45
+      }
+    },
+    {
+      "document_id": "0049",
+      "cer": 0.2625,
+      "wer": 0.5813953488372093,
+      "cer_aligned": 0.23228346456692914,
+      "wer_aligned": 0.5697674418604651,
+      "cer_norm": 0.39464285714285713,
+      "wer_norm": 0.6744186046511628,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "FY ESGLE ENTERPRISE TAMAN PERINDURTRIAN RUETT SERDANG, TAX INVOICE",
+        "address": "NRE ga-¥ TELE 3-09433143 FAY: (-R9423143 RECEIPT #2 CBQ0031283 BATE: 07/12/2017, HO. 42, JALAN PRS 14/11, GAT ND: OA14azig4724 SALESPERSON TIME: 14218200",
+        "date": "07/12/2017",
+        "total": 0.57
+      }
+    },
+    {
+      "document_id": "0050",
+      "cer": 0.1440677966101695,
+      "wer": 0.3854166666666667,
+      "cer_aligned": 0.05204460966542751,
+      "wer_aligned": 0.2604166666666667,
+      "cer_norm": 0.1440677966101695,
+      "wer_norm": 0.3854166666666667,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "MODERN DEPOT SON BHD",
+        "address": "950345-T, NO.19, PTI8605, JALAN JAMBU MELAKA 2, JINJANG SELATAN, KEPONG.",
+        "date": "04/12/2016",
+        "total": 8.49
+      }
+    },
+    {
+      "document_id": "0051",
+      "cer": 0.5592203898050975,
+      "wer": 0.7982456140350878,
+      "cer_aligned": 0.49108589951377635,
+      "wer_aligned": 0.6929824561403509,
+      "cer_norm": 0.5592203898050975,
+      "wer_norm": 0.7982456140350878,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CHOP YEW LIAN",
+        "address": "Company No ; 000200101-A, LOT PT 5121, Per. Klang, Sek. 27, 40000 Shah Alam, Selangor, Site ; 1164, Telephone : 03-51911239, >?>2>>> Pre-Authori sation <<<<<",
+        "date": "23/03/17",
+        "total": 30.0
+      }
+    },
+    {
+      "document_id": "0052",
+      "cer": 0.22326454033771106,
+      "wer": 0.47126436781609193,
+      "cer_aligned": 0.19797979797979798,
+      "wer_aligned": 0.4482758620689655,
+      "cer_norm": 0.22326454033771106,
+      "wer_norm": 0.47126436781609193,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "AEQN CO. (M) BHD (126926-H)",
+        "address": "+ 3RD FLR, AEON TAMAN MALURT SC, JLN JEJAKA, TAMAN MALURT, CHERAS, 55100 KUALA LUMPUR, SHOPPING HOURS, MON-SUN: 1000 HRS ~ 2200 HRS, VaLueG CUSTOMER: 1130307913",
+        "date": "14/03/2018",
+        "total": 0.7
+      }
+    },
+    {
+      "document_id": "0053",
+      "cer": 0.298932384341637,
+      "wer": 0.71875,
+      "cer_aligned": 0.25096525096525096,
+      "wer_aligned": 0.625,
+      "cer_norm": 0.298932384341637,
+      "wer_norm": 0.71875,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ECONSAVE CASH & CARRY (FE) 8/3 (330311-¥)",
+        "address": "Lot G01, KL Festival City, No. 67 JIn Ibu Kota Tn Danau Kata, KL",
+        "date": "22/03/18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0054",
+      "cer": 0.3985890652557319,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.4,
+      "wer_aligned": 0.6813186813186813,
+      "cer_norm": 0.3985890652557319,
+      "wer_norm": 0.6923076923076923,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "(Co. No. 113825-W)",
+        "address": "(GST",
+        "date": "14/03/18",
+        "total": 9.0
+      }
+    },
+    {
+      "document_id": "0055",
+      "cer": 0.7054735013032146,
+      "wer": 0.9144385026737968,
+      "cer_aligned": 0.6831050228310502,
+      "wer_aligned": 0.839572192513369,
+      "cer_norm": 0.7054735013032146,
+      "wer_norm": 0.9144385026737968,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PREMIO STATIONERY SDN BHD",
+        "address": "(Co. No.: 123769-W), No 57, Jalan SS 3/29, 47300 Petaling Jaya, Selangor. |, 03-7874 8605, Scexessesacececcesmel lh Poel INV ONG Eo ccpecssass",
+        "date": "20/03/2018",
+        "total": 43.4
+      }
+    },
+    {
+      "document_id": "0056",
+      "cer": 0.41923076923076924,
+      "wer": 0.7222222222222222,
+      "cer_aligned": 0.3068893528183716,
+      "wer_aligned": 0.5777777777777777,
+      "cer_norm": 0.41923076923076924,
+      "wer_norm": 0.7222222222222222,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE TRADING",
+        "address": "No 7, Simpang Off Batu Village, | Jalan {pon Batu 5, 51200 Kuala Lumpur., MALAYSIA",
+        "date": "08/02/2018",
+        "total": 10.56
+      }
+    },
+    {
+      "document_id": "0057",
+      "cer": 0.42549019607843136,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.3283582089552239,
+      "wer_aligned": 0.5934065934065934,
+      "cer_norm": 0.42549019607843136,
+      "wer_norm": 0.6923076923076923,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE TRADING",
+        "address": "No 7, Simpdng Off Batu Village, Jalan Ipoh Batu 5, 57200 Kuala Lumpur, MALAYSIA",
+        "date": "02/02/2018",
+        "total": 7.0
+      }
+    },
+    {
+      "document_id": "0058",
+      "cer": 0.2703962703962704,
+      "wer": 0.4024390243902439,
+      "cer_aligned": 0.19383825417201542,
+      "wer_aligned": 0.3475609756097561,
+      "cer_norm": 0.2703962703962704,
+      "wer_norm": 0.4024390243902439,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LA STATIONERY SDN BHD (640899-P)",
+        "address": "NO.8, JALAN 46/26, TAMAN SRI RAMPAI, 53300 KUALA LUMPUR.",
+        "date": "09/02/2018",
+        "total": 56.8
+      }
+    },
+    {
+      "document_id": "0059",
+      "cer": 1.0244444444444445,
+      "wer": 1.6103896103896105,
+      "cer_aligned": 1.0398009950248757,
+      "wer_aligned": 1.4935064935064934,
+      "cer_norm": 1.0644444444444445,
+      "wer_norm": 1.6233766233766234,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": ") \\ > { i ¢ KOH SENG HARDWARE ecasnn vitAt A | impuD",
+        "address": "4\\6 < ; 15026465-F Si200 KUALA LUAPUR., . un O70. SATIOTMA Tr} ne HENAN LO CAV. NIL LOENATLO, NU. YAY, HAI Lif",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0060",
+      "cer": 0.4491362763915547,
+      "wer": 0.7474747474747475,
+      "cer_aligned": 0.33125,
+      "wer_aligned": 0.6060606060606061,
+      "cer_norm": 0.4491362763915547,
+      "wer_norm": 0.7474747474747475,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE FRADING",
+        "address": "No 7, Simpang Off Batu Village, Jalan Ipoh Batu 5. 51200 Kuala Lumour, MALAYSIA, Tei &",
+        "date": "09/02/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0061",
+      "cer": 0.1320754716981132,
+      "wer": 0.2875,
+      "cer_aligned": 0.04176334106728538,
+      "wer_aligned": 0.2,
+      "cer_norm": 0.1320754716981132,
+      "wer_norm": 0.2875,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "KOH SENG HARDWARE",
+        "address": "1502665-P, NO. 939, BATU LINA, JALAN IPOH, 51200 KUALA LUAPUR.",
+        "date": "04/12/2017",
+        "total": 48.0
+      }
+    },
+    {
+      "document_id": "0062",
+      "cer": 0.2689075630252101,
+      "wer": 0.38392857142857145,
+      "cer_aligned": 0.17190388170055454,
+      "wer_aligned": 0.2857142857142857,
+      "cer_norm": 0.2689075630252101,
+      "wer_norm": 0.38392857142857145,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Super Terminal Sdn Bhd",
+        "address": "(1150024-H)",
+        "date": "20/01/2018",
+        "total": 132.5
+      }
+    },
+    {
+      "document_id": "0063",
+      "cer": 0.5240875912408759,
+      "wer": 0.671875,
+      "cer_aligned": 0.2922077922077922,
+      "wer_aligned": 0.4296875,
+      "cer_norm": 0.5240875912408759,
+      "wer_norm": 0.671875,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SYARIKAT PERNIAGAAN GIN KEE",
+        "address": "(81109-A) |, NO 290, JALAN AIR PANAS., SETAPAK, 53200, KUALA LUMPUR.",
+        "date": "04/01/2018",
+        "total": 5.67
+      }
+    },
+    {
+      "document_id": "0064",
+      "cer": 0.4967213114754098,
+      "wer": 0.6635514018691588,
+      "cer_aligned": 0.26763110307414106,
+      "wer_aligned": 0.4205607476635514,
+      "cer_norm": 0.4967213114754098,
+      "wer_norm": 0.6635514018691588,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SYARIKAT PERNIAGAAN GIN KEE",
+        "address": "(81109-A), NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR.",
+        "date": "25/01/2018",
+        "total": 10.8
+      }
+    },
+    {
+      "document_id": "0065",
+      "cer": 0.44419642857142855,
+      "wer": 0.6728395061728395,
+      "cer_aligned": 0.29699248120300753,
+      "wer_aligned": 0.5246913580246914,
+      "cer_norm": 0.8772321428571429,
+      "wer_norm": 1.0061728395061729,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "BEYOND BROTHERS HARDWARE 1765 1 5.00 §.30 6.36 SR PAPAN CAT",
+        "address": "(872981-V) 3801 1 8.00 8.43 &4& SR, LOT 1-0-2, JLM 4/60, TUPAI ROLLER 7\" :SET), DIAMOND SQUARE, 4184 | 37.00 39 22 3922 SR, OFF JLN GOMBAK MAXILITE 7'L 14138, 53000 KUALA LUMPUR 4630 1 800 15 &4e SR",
+        "date": null,
+        "total": 67.85
+      }
+    },
+    {
+      "document_id": "0066",
+      "cer": 0.533625730994152,
+      "wer": 0.6612903225806451,
+      "cer_aligned": 0.28292682926829266,
+      "wer_aligned": 0.4032258064516129,
+      "cer_norm": 0.533625730994152,
+      "wer_norm": 0.6612903225806451,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "2, (2,019) re, \\ ‘",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE, (81109-A), NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR",
+        "date": "03/01/2018",
+        "total": 4.08
+      }
+    },
+    {
+      "document_id": "0067",
+      "cer": 0.5054773082942097,
+      "wer": 0.6434782608695652,
+      "cer_aligned": 0.3055555555555556,
+      "wer_aligned": 0.4434782608695652,
+      "cer_norm": 0.5054773082942097,
+      "wer_norm": 0.6434782608695652,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "| 3\\ 8 Ol O}F",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE, | (81109-A) |, NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR.",
+        "date": "30/12/2017",
+        "total": 5.04
+      }
+    },
+    {
+      "document_id": "0068",
+      "cer": 0.4930662557781202,
+      "wer": 0.6694915254237288,
+      "cer_aligned": 0.27303754266211605,
+      "wer_aligned": 0.4745762711864407,
+      "cer_norm": 0.4930662557781202,
+      "wer_norm": 0.6694915254237288,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Z\\ROL Ole... 6",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE, (81109-A), NO 290, JALAN AIR PANAS, | SETAPAK, 53200, KUALA LUMPUR., |",
+        "date": "03/01/2018",
+        "total": 5.34
+      }
+    },
+    {
+      "document_id": "0069",
+      "cer": 0.5183946488294314,
+      "wer": 0.6388888888888888,
+      "cer_aligned": 0.2828096118299446,
+      "wer_aligned": 0.42592592592592593,
+      "cer_norm": 0.6070234113712375,
+      "wer_norm": 0.7129629629629629,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ZIRO1 OIF. NO 290, JALAN AIR PANAS",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE SETAPAK, (81109-A) 53200, KUALA LUMPUR.",
+        "date": "29/12/2017",
+        "total": 0.6
+      }
+    },
+    {
+      "document_id": "0070",
+      "cer": 0.4333868378812199,
+      "wer": 0.7657657657657657,
+      "cer_aligned": 0.29590017825311943,
+      "wer_aligned": 0.5405405405405406,
+      "cer_norm": 0.4333868378812199,
+      "wer_norm": 0.7657657657657657,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "2 \\eP ol OlF Fa",
+        "address": "| SYARIKAT PERNIAGAAN GIN KEE, (81109-A) |, | NO 290, JALAN AIR PANAS, | SETAPAK, | 53200, KUALA LUMPUR.",
+        "date": "16/01/2018",
+        "total": 0.63
+      }
+    },
+    {
+      "document_id": "0071",
+      "cer": 0.3685092127303183,
+      "wer": 0.5514018691588785,
+      "cer_aligned": 0.26851851851851855,
+      "wer_aligned": 0.4392523364485981,
+      "cer_norm": 0.3685092127303183,
+      "wer_norm": 0.5514018691588785,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "2 \\R0O2PIG | - |",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE, (81109-A), NO 290, JALAN AIR PANAS, SETAPAK, §3200, KUALA LUMPUR.",
+        "date": "01/02/2018",
+        "total": 2.04
+      }
+    },
+    {
+      "document_id": "0072",
+      "cer": 0.5552447552447553,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.24031007751937986,
+      "wer_aligned": 0.36923076923076925,
+      "cer_norm": 0.6251748251748251,
+      "wer_norm": 0.7307692307692307,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "3 1PpOd0IG , .. & NO 290, JALAN AIR PANAS",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE SETAPAK, (81109-A) 53200, KUALA LUMPUR.",
+        "date": "31/01/2018",
+        "total": 5.76
+      }
+    },
+    {
+      "document_id": "0073",
+      "cer": 0.43154246100519933,
+      "wer": 0.8333333333333334,
+      "cer_aligned": 0.3076923076923077,
+      "wer_aligned": 0.6888888888888889,
+      "cer_norm": 0.5181975736568457,
+      "wer_norm": 0.9,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Z\\e 02010. 7.’ . NO 290, JALAN AIR PANAS",
+        "address": "SYARIKAT PERNIAGAAN GIN KEE SETAPAK, (81109-A) 53200, KUALA LUMPUR.",
+        "date": "27/01/2018",
+        "total": 1.26
+      }
+    },
+    {
+      "document_id": "0074",
+      "cer": 0.4538087520259319,
+      "wer": 0.7155963302752294,
+      "cer_aligned": 0.31227436823104693,
+      "wer_aligned": 0.5688073394495413,
+      "cer_norm": 0.4538087520259319,
+      "wer_norm": 0.7155963302752294,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Pap Mast.2",
+        "address": "Zpeorore wo, SYARIKAT PERNIAGAAN GIN KEE, (81109-A) |, NO 290, JALAN AIR PANAS, |, SETAPAK, 63200, KUALA LUMPUR. |",
+        "date": "02/02/2018",
+        "total": 5.33
+      }
+    },
+    {
+      "document_id": "0075",
+      "cer": 0.0821529745042493,
+      "wer": 0.24615384615384617,
+      "cer_aligned": 0.043478260869565216,
+      "wer_aligned": 0.2153846153846154,
+      "cer_norm": 0.0821529745042493,
+      "wer_norm": 0.24615384615384617,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3180203",
+        "address": "> WESTERN EASTERN, STATIONERY SON. BHD, “|",
+        "date": "26-02-2018",
+        "total": 7.42
+      }
+    },
+    {
+      "document_id": "0076",
+      "cer": 0.13411078717201166,
+      "wer": 0.3225806451612903,
+      "cer_aligned": 0.050793650793650794,
+      "wer_aligned": 0.25806451612903225,
+      "cer_norm": 0.13411078717201166,
+      "wer_norm": 0.3225806451612903,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3180203",
+        "address": "> WESTERN EASTERN, STATIONERY SON. BHD, “|",
+        "date": "26-02-2018",
+        "total": 7.42
+      }
+    },
+    {
+      "document_id": "0077",
+      "cer": 0.4024024024024024,
+      "wer": 0.6410256410256411,
+      "cer_aligned": 0.214168039538715,
+      "wer_aligned": 0.37606837606837606,
+      "cer_norm": 0.4024024024024024,
+      "wer_norm": 0.6410256410256411,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "KEDAI BUKU NEW ACHEIVERS",
+        "address": "t (CO NO, SA0345444-K), NO. 12 & 14, JALAN JINJANG 27/54, TAMAN ALAM MEGAH, SEKSYEN 27, 7 40400 SHAH ALAM, SELANGOR D. E.",
+        "date": "26/12/2017",
+        "total": 2.16
+      }
+    },
+    {
+      "document_id": "0078",
+      "cer": 0.38088445078459343,
+      "wer": 0.6722689075630253,
+      "cer_aligned": 0.26572327044025157,
+      "wer_aligned": 0.5630252100840336,
+      "cer_norm": 0.38088445078459343,
+      "wer_norm": 0.6722689075630253,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ASO ELECTRICAL TRADING SDN BHD",
+        "address": "1000131-k, NO 31G, JALAN SEPADUC 25/C, SECTION 26, TAMAN INDUSTRIES, AXIS 40400 SHAH ALAM, SELANGOR",
+        "date": "13/10/2017",
+        "total": 89.26
+      }
+    },
+    {
+      "document_id": "0079",
+      "cer": 0.6838942307692307,
+      "wer": 1.054054054054054,
+      "cer_aligned": 0.1848404255319149,
+      "wer_aligned": 0.35135135135135137,
+      "cer_norm": 0.6838942307692307,
+      "wer_norm": 1.054054054054054,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "“vy hee",
+        "address": "(EDAIBUKU NEW ACHEIVERS =, re. (CO NO. SA0345444-K) E, | NO. 12 & 14, JALAN JINJANG 27/54 EY, |__TAMANALAM MEGAH, SEKSYEN 27 ee, | 40400 SHAH ALAM, SELANGOR D. E. °° eu, |”",
+        "date": "15/09/2017",
+        "total": 2.72
+      }
+    },
+    {
+      "document_id": "0080",
+      "cer": 0.18878504672897195,
+      "wer": 0.3181818181818182,
+      "cer_aligned": 0.05785123966942149,
+      "wer_aligned": 0.22727272727272727,
+      "cer_norm": 0.18878504672897195,
+      "wer_norm": 0.3181818181818182,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TS TOOLS HARDWARE & RACHIRERT SOR DED",
+        "address": "1151414-P, 59, JALAN BANDAR SATU, PIISAT BANDAR PUCHONG, 47160, PUCHONG, SELANGOR",
+        "date": "21/03/2018",
+        "total": 0.42
+      }
+    },
+    {
+      "document_id": "0081",
+      "cer": 0.6533333333333333,
+      "wer": 0.8247422680412371,
+      "cer_aligned": 0.375,
+      "wer_aligned": 0.5567010309278351,
+      "cer_norm": 0.6533333333333333,
+      "wer_norm": 0.8247422680412371,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG",
+        "address": "002043319-W, | No.2, Jalan Temenggung 19/9, | Seksyen 9, Bandar Mahkota Cheras, | 43200 Cheras, Selangor, |, | Tax Invoice",
+        "date": "17-03-2018",
+        "total": 9.6
+      }
+    },
+    {
+      "document_id": "0082",
+      "cer": 0.41254752851711024,
+      "wer": 0.6,
+      "cer_aligned": 0.38477801268498946,
+      "wer_aligned": 0.5789473684210527,
+      "cer_norm": 0.41254752851711024,
+      "wer_norm": 0.6,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG",
+        "address": "002043319-W, No.2, Jalan Temenggung 19/9, Seksyen 9, Bandar Mahkota Cheras, 43200 Cheras, Selangor",
+        "date": "23-03-2018",
+        "total": 6.7
+      }
+    },
+    {
+      "document_id": "0083",
+      "cer": 0.4394904458598726,
+      "wer": 0.6625,
+      "cer_aligned": 0.39953271028037385,
+      "wer_aligned": 0.625,
+      "cer_norm": 0.8237791932059448,
+      "wer_norm": 0.95,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG INV No.: 1064260 Cashier: Thandar 2 x 2.20 4.40 SR 2 x 0,20 0.40 SR Me",
+        "address": "002043319-W Date +: 21-03-2018 11:42:20 Take Away Total QTY: 4, No.2, Jalan Temenggung 19/9, Description Qty  U.price Total TAX Total (Excluding GST): 4,54, Seksyen 9, Bandar Mahkota Cheras, Cham (B) GST payable (6%); 0.26, 43200 Cheras, Selangor Total (Inclusive of GST): 4,80, | GST",
+        "date": "21-03-2018",
+        "total": 4.8
+      }
+    },
+    {
+      "document_id": "0084",
+      "cer": 0.42655935613682094,
+      "wer": 0.6136363636363636,
+      "cer_aligned": 0.3897550111358575,
+      "wer_aligned": 0.5681818181818182,
+      "cer_norm": 0.42655935613682094,
+      "wer_norm": 0.6136363636363636,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG",
+        "address": "002043319-W, No.2, Jalan Temenggung 19/9, Seksyen 9, Bandar Mahkota Cheras, 43200 Cheras, Selangor",
+        "date": "10-03-2018",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0085",
+      "cer": 0.4127659574468085,
+      "wer": 0.5875,
+      "cer_aligned": 0.3747072599531616,
+      "wer_aligned": 0.5375,
+      "cer_norm": 0.4127659574468085,
+      "wer_norm": 0.5875,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG",
+        "address": "002043319-W, No.2, Jalan Temenggung 19/9, Seksyen 9, Bandar Mahkota Cheras, 43200 Cheras, Selangor",
+        "date": "07-03-2018",
+        "total": 4.8
+      }
+    },
+    {
+      "document_id": "0086",
+      "cer": 0.4356287425149701,
+      "wer": 0.6728971962616822,
+      "cer_aligned": 0.2605177993527508,
+      "wer_aligned": 0.5046728971962616,
+      "cer_norm": 0.4356287425149701,
+      "wer_norm": 0.6728971962616822,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3-1708032",
+        "address": "KAISON FURNISHING SDN BHO, Lot No. L3-012, Level 3, ‘, — ~  MyTOHN Shopping Centre, |, No. 6, Jalan Cochrane, |, Seksyen 90, 55100 Kuala Lumpur.",
+        "date": "25-03-18",
+        "total": 18.7
+      }
+    },
+    {
+      "document_id": "0087",
+      "cer": 0.5361305361305362,
+      "wer": 0.9142857142857143,
+      "cer_aligned": 0.42039800995024873,
+      "wer_aligned": 0.8428571428571429,
+      "cer_norm": 0.5361305361305362,
+      "wer_norm": 0.9142857142857143,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "$9 SPEED MAPT $/B (S19537-2)",
+        "address": "LOT PT. ZetL, JALAN ANESA, THRON BERVELEY, 41150 KLANG, SELANGOR, 130 JEN KENANGA",
+        "date": null,
+        "total": 10.4
+      }
+    },
+    {
+      "document_id": "0088",
+      "cer": 0.1537313432835821,
+      "wer": 0.3893805309734513,
+      "cer_aligned": 0.09286898839137644,
+      "wer_aligned": 0.336283185840708,
+      "cer_norm": 0.1537313432835821,
+      "wer_norm": 0.3893805309734513,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "SIMPLIFIED TAX INVOICE",
+        "address": "AA PHARMACY, 1188095-H |, NO.47, JALAN 3/36, BUKIT’ SRT _BINTANS, KEPONG 52100, KUALA LUMPUR",
+        "date": "29/01/2018",
+        "total": 46.2
+      }
+    },
+    {
+      "document_id": "0089",
+      "cer": 0.27797202797202797,
+      "wer": 0.42,
+      "cer_aligned": 0.14971209213051823,
+      "wer_aligned": 0.29,
+      "cer_norm": 0.27797202797202797,
+      "wer_norm": 0.42,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "ROCKU YAKINIKU",
+        "address": "CPI ROCKU SCN. BHD. (1096317-P), LOT F355/356/357, FIRST FLOOR, RAINFOREST ,1 UTAMA SHOPPING CENTRE, LEBUH BANDAR UTAMA, 47800 PETALING JAYA, 19/02/2018 17:43 1001 A063975",
+        "date": "19/02/2018",
+        "total": 181.55
+      }
+    },
+    {
+      "document_id": "0090",
+      "cer": 0.5705521472392638,
+      "wer": 0.8017241379310345,
+      "cer_aligned": 0.4396694214876033,
+      "wer_aligned": 0.7155172413793104,
+      "cer_norm": 0.5705521472392638,
+      "wer_norm": 0.8017241379310345,
+      "field_correct": {
+        "company": false,
+        "address": true,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ALI BABA INTERNATIONAL SDN BHD(955950-H)",
+        "address": "Publika Shopping Gallery, | Lot 26-27,Level G2,Jin Dutamas 1, | Solaris Dutamas 50480 KL",
+        "date": "19-02-2018",
+        "total": 23.79
+      }
+    },
+    {
+      "document_id": "0091",
+      "cer": 0.9962476547842402,
+      "wer": 1.0,
+      "cer_aligned": 1.0,
+      "wer_aligned": 1.0,
+      "cer_norm": 0.9962476547842402,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0092",
+      "cer": 0.4262589928057554,
+      "wer": 0.6634615384615384,
+      "cer_aligned": 0.25680933852140075,
+      "wer_aligned": 0.47115384615384615,
+      "cer_norm": 0.4262589928057554,
+      "wer_norm": 0.6634615384615384,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "POTTERS GARDEN SDN BHD",
+        "address": "(1153774-D), Batu 11. Sg Buloh, 47000 Selangor.",
+        "date": "04/01/2018",
+        "total": 539.8
+      }
+    },
+    {
+      "document_id": "0093",
+      "cer": 0.45454545454545453,
+      "wer": 0.6504065040650406,
+      "cer_aligned": 0.2980769230769231,
+      "wer_aligned": 0.4878048780487805,
+      "cer_norm": 0.45454545454545453,
+      "wer_norm": 0.6504065040650406,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "HENG KEE DELIGHTS BAK KUT TEH",
+        "address": "NO31, JALAN 3/62A, BANDAR MENJALARA, KEPONG. 52100 KUALA LUMPUR, H/P : 016-6555553",
+        "date": "04/01/2018",
+        "total": 42.0
+      }
+    },
+    {
+      "document_id": "0094",
+      "cer": 0.5737931034482758,
+      "wer": 0.9565217391304348,
+      "cer_aligned": 0.2227204783258595,
+      "wer_aligned": 0.5072463768115942,
+      "cer_norm": 0.8082758620689655,
+      "wer_norm": 1.1376811594202898,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "| — $2100 KEPONG.RL i T}UAMOOSK ANOXICAP SOONG CAPSU",
+        "address": "| GREEN LANE PHARMACY SIN BHD |",
+        "date": "1/8/2018",
+        "total": 34.8
+      }
+    },
+    {
+      "document_id": "0095",
+      "cer": 0.34464285714285714,
+      "wer": 0.616822429906542,
+      "cer_aligned": 0.11641221374045801,
+      "wer_aligned": 0.40186915887850466,
+      "cer_norm": 0.34464285714285714,
+      "wer_norm": 0.616822429906542,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "MR. O.1.¥.(KUCHAT) SDN BHD",
+        "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR, (GST ID No :000473792512), (TESCO MENJALARA KEPONG,HQ), - TAX INVOICE -",
+        "date": "19-03-18",
+        "total": 11.9
+      }
+    },
+    {
+      "document_id": "0096",
+      "cer": 0.5372050816696915,
+      "wer": 0.8023255813953488,
+      "cer_aligned": 0.44315992292870904,
+      "wer_aligned": 0.6627906976744186,
+      "cer_norm": 0.5372050816696915,
+      "wer_norm": 0.8023255813953488,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "~ Gerbang Alaf Restaurants Sdn Bhd",
+        "address": "(65351-M), formerly known as, Golden Arches Restaurants Sdn Bhd, Licensee of McDonald's, Level 6, Bangunan TH, Damansara Uptown3, No.3, Jalan $$21/39,47409 Petaling Jaya",
+        "date": "11/03/2018",
+        "total": 8.5
+      }
+    },
+    {
+      "document_id": "0097",
+      "cer": 0.530758226037196,
+      "wer": 0.6290322580645161,
+      "cer_aligned": 0.21990369181380418,
+      "wer_aligned": 0.3064516129032258,
+      "cer_norm": 0.530758226037196,
+      "wer_norm": 0.6290322580645161,
+      "field_correct": {
+        "company": true,
+        "address": true,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "SAINT HEART PASTRY",
+        "address": "(001980264-H), | 29,JLN SJ 17, | TMN SELAYANG JAYA, 68100 BATU CAVES, SELANGOR",
+        "date": "26/03/2018",
+        "total": 0.46
+      }
+    },
+    {
+      "document_id": "0098",
+      "cer": 0.3379501385041551,
+      "wer": 0.4496124031007752,
+      "cer_aligned": 0.24427480916030533,
+      "wer_aligned": 0.3798449612403101,
+      "cer_norm": 0.7534626038781164,
+      "wer_norm": 0.813953488372093,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "OO ——___________TAXINVOICE SUC] ALAM JAYA TRANSPORT NO 1 JALAN AMAN 2 TAMAN DESA 43800 DENGKIL SELANGOR 017-6057770 Doc No. - CS00011014 Date: 21/03/2018 ST) (GST) otal Qty: | © ~~ 68967 ~",
+        "address": "é x Bill To: Cashier : USER Time: 09:31:00 Item Qty S/Price S/Price Amount Tax Total Sales (Excluding GST) : 65.00, KEDAI PAPAN YEW CHUAN Salesperson ; Ref.: 101870 1 65.00 68.90 68.90 SR Discount ; 0.00, (0005583085-Kk) PASIR HALUS (D) Total GST : 3.90, LOT 276 JALAN BANTING Rounding : 0.00, 43800 DENGKIL, SELANGOR. Total Sales (Inclusive of GST) : 68.90",
+        "date": "21/03/2018",
+        "total": 3.9
+      }
+    },
+    {
+      "document_id": "0099",
+      "cer": 0.3433652530779754,
+      "wer": 0.49624060150375937,
+      "cer_aligned": 0.2575301204819277,
+      "wer_aligned": 0.39097744360902253,
+      "cer_norm": 0.3433652530779754,
+      "wer_norm": 0.49624060150375937,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "KEDAI PAPAN YEW CHUAN",
+        "address": "(0005583085-K), | LOT 276 JALAN BANTING, 43800 DENGKIL, SELANGOR.",
+        "date": "1/03/2078",
+        "total": 8.16
+      }
+    }
+  ],
+  "finished_at": "2026-05-11T17:17:52.726482+00:00"
+}

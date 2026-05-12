@@ -1,0 +1,2165 @@
+{
+  "run_id": "tesseract_psm3_20260511_172053",
+  "config": "configs/ablation/tesseract_psm3.yaml",
+  "config_name": "tesseract_psm3",
+  "split_root": "data/sroie/test",
+  "total_documents": 100,
+  "successful": 100,
+  "failed": 0,
+  "ingestion_success_rate": 1.0,
+  "failures": [],
+  "ocr_metrics": {
+    "cer": 0.45352395599566864,
+    "wer": 0.6349007688181656,
+    "cer_aligned": 0.34601210168155094,
+    "wer_aligned": 0.5472018594671911,
+    "documents_scored": 100,
+    "regions_scored": 5482,
+    "cer_norm": 0.8041932800803503,
+    "wer_norm": 0.9196316824602181,
+    "cer_norm_delta": 0.35066932408468166,
+    "wer_norm_delta": 0.2847309136420525
+  },
+  "field_scores": [
+    {
+      "field": "company",
+      "tp": 2,
+      "fp": 97,
+      "fn": 98,
+      "precision": 0.020202020202020204,
+      "recall": 0.02,
+      "f1": 0.020100502512562814
+    },
+    {
+      "field": "address",
+      "tp": 0,
+      "fp": 97,
+      "fn": 100,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "field": "date",
+      "tp": 79,
+      "fp": 7,
+      "fn": 21,
+      "precision": 0.9186046511627907,
+      "recall": 0.79,
+      "f1": 0.8494623655913979
+    },
+    {
+      "field": "total",
+      "tp": 49,
+      "fp": 26,
+      "fn": 51,
+      "precision": 0.6533333333333333,
+      "recall": 0.49,
+      "f1": 0.5599999999999999
+    }
+  ],
+  "macro_f1": 0.3573907170259901,
+  "per_document": [
+    {
+      "document_id": "0000",
+      "cer": 0.48493975903614456,
+      "wer": 0.5855855855855856,
+      "cer_aligned": 0.5,
+      "wer_aligned": 0.5945945945945946,
+      "cer_norm": 0.8268072289156626,
+      "wer_norm": 0.9459459459459459,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "OJC MARKETING SDN BHD Date 2 15/01/2019 11:05:16 AM Total Inclusive GST: 9000000000004 318 ***4*Thank You. Please Come Again.****",
+        "address": "NO 2 & 4, JALAN BAYU 4, Sales Persor : FATIN, BANDAR SERI ALAM, Bill To : THE PEAK QUARRY WORKS, 81750 MASAI, JOHOR Address",
+        "date": "15/01/2019",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0001",
+      "cer": 0.4670138888888889,
+      "wer": 0.5531914893617021,
+      "cer_aligned": 0.457089552238806,
+      "wer_aligned": 0.5425531914893617,
+      "cer_norm": 0.8315972222222222,
+      "wer_norm": 0.9042553191489362,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "tan chay yee OJC MARKETING SDN BHD Cash Bill “Yavoice No \"\"y PEGIV-1030531 _Description — Qty__~Price t Total Amount: 170.00 VISA CARD 170.00 Approval Code:123 t70. WO Goods Sold Are Not Returnable & Refundable",
+        "address": "NO 2 & 4, JALAN BAYU 4, Cashier: RHYS TAN KINGS SAFETY Pood, BANDAR SERI ALAM, Sales Persor : FATIN SHOES KWD 805, 81750 MASAI, JOHOR",
+        "date": "02/01/2019",
+        "total": 170.0
+      }
+    },
+    {
+      "document_id": "0002",
+      "cer": 0.3873473917869034,
+      "wer": 0.6733333333333333,
+      "cer_aligned": 0.3447015834348356,
+      "wer_aligned": 0.6333333333333333,
+      "cer_norm": 0.7158712541620422,
+      "wer_norm": 0.9066666666666666,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "PERNIAGAAN ZHENG HU! SIMPLIFIED TAX INVOICE Salesperson; Date. 09/02/2078, “eres WO 5 350 HBC 2084 $804 30 380 © 11400 GST SUMMARY 417,50 GOONS SOLD ARE NOT RETURNABLE",
+        "address": "JMO325955-V Cashier: USER Time: 08:32:00 SR’ CERAMIC CAP SR: SISTEEL 1/2\" STREET ELBOW THANK YOU., NO.8@ JALAN PERMAS 9/6 ~ (RM) (RM 1760 GA 4 85.00 86.00, BANDAR BARU PERMAS JAYA Item Ot RSP unt SR: 24MM STARWELD RED HEAD TUNGSTEN ROD, 81780 JOHOR BAHRU 3496” GA 3 0D 99.0e",
+        "date": "09/02/2078",
+        "total": 438.2
+      }
+    },
+    {
+      "document_id": "0003",
+      "cer": 0.437125748502994,
+      "wer": 0.6222222222222222,
+      "cer_aligned": 0.2336244541484716,
+      "wer_aligned": 0.43333333333333335,
+      "cer_norm": 0.8243512974051896,
+      "wer_norm": 0.9555555555555556,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ALSERKAM ENTERPRISE KM 458.4 BKT LANJAN UTARA",
+        "address": "L/RAYA UTARA SELATAN,SG BULOH TAX INVOICE",
+        "date": "01/02/2018",
+        "total": 0.1
+      }
+    },
+    {
+      "document_id": "0004",
+      "cer": 0.6037037037037037,
+      "wer": 0.7803030303030303,
+      "cer_aligned": 0.49673202614379086,
+      "wer_aligned": 0.6590909090909091,
+      "cer_norm": 0.928395061728395,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "B psez. Gerbang Alaf Restaurants Sdn Bhd MFY Side 1 INV# _.141900016842 QTY ITEM TOTAL y love to hear your feedback! Visit www.mcdfeedback .com.my to share your experience Thank You and Please Come Again",
+        "address": "190 (65351-M) ORD #90 -REG #19- 18/01/2018 17:09:21 2 M SpicyDeluxe 25.40 OR ustomer Service Hotline : 03-2726-5600, formerly known as 2 M Coke Download My McD Feedback from, Golden Arches Restaurants Sdn Bhd 2 M Fries Google Play/App Store, Licensee of McDonald's 1M GrilChicBgr 12.50, Level 6, Bangunan TH, Damansara Uptown3 1M Coke, No.3, Jalan $S21/39,47406 Petaling Jaya 1M Fries",
+        "date": "18/01/2018",
+        "total": 38.9
+      }
+    },
+    {
+      "document_id": "0005",
+      "cer": 0.34516129032258064,
+      "wer": 0.6,
+      "cer_aligned": 0.30687830687830686,
+      "wer_aligned": 0.5727272727272728,
+      "cer_norm": 0.8467741935483871,
+      "wer_norm": 0.9545454545454546,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "SIN LIANHAP SDN GHD SIN LIANHAP SDN BHD TAX INVOICE tounding Adjustment : 0.00 Payment : 7.30 Total item(s): 2 GST Summary /°/Amaint Tas = PLEASE COME AGAIN **",
+        "address": "LOT 13, JALAN LOT 13, JALAN IPGH, CASH CUSTOMER Change Due : 0.00 SR @6 6.88 oA, XG BATU 20 , ULU YAM LAMA Invoice No. : + H0003939, 44300 BTG KALI, SELANGOR, Date: 2 06/08/2018",
+        "date": "06/08/2018",
+        "total": 7.3
+      }
+    },
+    {
+      "document_id": "0006",
+      "cer": 0.4852941176470588,
+      "wer": 0.6666666666666666,
+      "cer_aligned": 0.4507042253521127,
+      "wer_aligned": 0.6296296296296297,
+      "cer_norm": 0.7712418300653595,
+      "wer_norm": 0.8425925925925926,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NETWORK SDN. BHD. 44300 BATANG KALI, SELANGOR. No. : BTG-052332 Total Amt incl. GST @ 6%: 6.36 PaleChenge: S88 Goods sold are not refundable nor exchangeble. —",
+        "address": "47, JALAN MERANTI 1, SEK. 3",
+        "date": "29/01/2018",
+        "total": 6.36
+      }
+    },
+    {
+      "document_id": "0007",
+      "cer": 0.41040462427745666,
+      "wer": 0.583941605839416,
+      "cer_aligned": 0.37264150943396224,
+      "wer_aligned": 0.5693430656934306,
+      "cer_norm": 0.819364161849711,
+      "wer_norm": 0.8905109489051095,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NE/WORK SDN. BHD. 44300 BATANG KALI, SELANGOR. Tax Invoice No. : BTG-050036 Qty” RM Tax” 154 PVC CONNE: TOR @ 1.8000 1 1.91 sR 3\" X 3\" 2862A1PVCNUTBOX@ 1 0.53 sk Total Amt Incl GST @ 6% 7.95 {GST Summary Amount THANK YOU",
+        "address": "47, JALAN MERANTI 1, SEK. 3",
+        "date": "31/12/2017",
+        "total": 7.95
+      }
+    },
+    {
+      "document_id": "0008",
+      "cer": 0.5497835497835498,
+      "wer": 0.7037037037037037,
+      "cer_aligned": 0.351288056206089,
+      "wer_aligned": 0.5185185185185185,
+      "cer_norm": 0.8398268398268398,
+      "wer_norm": 0.9135802469135802,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "SWC ENTERPRISE SDN BHD no. 5-7, Jalan Mahagoni 7/1",
+        "address": "ay (1125830-V) Sekysen 4, Bandar Utama, 44300 (GST ID No. : 002017808384) _ 2OX30 BEG 1KG91X30) TOTAL AMOUNT 8.00 Within 3 Days) i, Batang Kali, Selangor. 08/01/2018 Cashier: 123 2OX30 1KG i 8.00 8.00 CASH 10.00, 11:07:06 No:0100080332 CHANGE 2,00, G 26% Incleded In Totel 0.45",
+        "date": "08/01/2018",
+        "total": 8.0
+      }
+    },
+    {
+      "document_id": "0009",
+      "cer": 0.3120960295475531,
+      "wer": 0.4807692307692308,
+      "cer_aligned": 0.21407035175879396,
+      "wer_aligned": 0.4326923076923077,
+      "cer_norm": 0.8467220683287165,
+      "wer_norm": 0.9471153846153846,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIGHTROOM GALLERY SDN BHD KLANG SELANGOR D.E, MALAYSTA CREDIT NOTE Code : 300-E0009 Name : ESWARAN 012-6369400 Address",
+        "address": "No: 28, TALAN ASTANA 1C",
+        "date": "20/11/2017",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0010",
+      "cer": 0.542713567839196,
+      "wer": 0.8529411764705882,
+      "cer_aligned": 0.5142857142857142,
+      "wer_aligned": 0.8725490196078431,
+      "cer_norm": 0.7973199329983249,
+      "wer_norm": 0.9705882352941176,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "99 SPEED HART 5/3 (S3953%-4) + 419220/202/T0541 \" INVOIEE HO G3: 2978 2707 TING HEING GAT & WHEAT Ris. 0 5 Sales (inclusive G31) Rounding CASH CHANGE 160.47 i 9.64 Thank You. Fiease come again",
+        "address": "LOT #7. 2814, JALAN ANSSA, 2973 PEDIASURE COMPLETE 385 RASI7.90 9693 DISHEY OS112 ie NECK RHS.87 = Rounding Adjustment + Ri Keep the jrvaice far applicable returns, TAMAN BERKELEY 169 HILO kG NSS. 90 ¢ 4385 JOHNSGHS FHS.5 200i 86 RHS.99 $ RM, 44150 KLONG, SELANGOR RH, 441 - a ALAH 2 Rit, 637 1D, 2 OUGIGITS77i2 Fanti",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0011",
+      "cer": 0.2292817679558011,
+      "wer": 0.4827586206896552,
+      "cer_aligned": 0.2066869300911854,
+      "wer_aligned": 0.4827586206896552,
+      "cer_norm": 0.8480662983425414,
+      "wer_norm": 0.9482758620689655,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "CORPORATION S/B",
+        "address": "Riverwalk Village RECEIPT C13 EXIT fIME: Add GS] RM, Batu 3, Jalan Ipoh 23.03.18 15227 0.06, 51200 KL. PARK-OUR.: 0:HH:MM *AMT RM, 1.0u",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0012",
+      "cer": 0.30606617647058826,
+      "wer": 0.4396135265700483,
+      "cer_aligned": 0.217,
+      "wer_aligned": 0.42028985507246375,
+      "cer_norm": 0.8446691176470589,
+      "wer_norm": 0.9758454106280193,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LIGHTROOM GALLERY SDN BHD KLANG SELANGOR D.E, MALAYSTA CREDIT NOTE Code : 300-E0009 Name : ESWARAN 012-6369400 Address",
+        "address": "No: 28, TALAN ASTANA 1C",
+        "date": "20/11/2017",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0013",
+      "cer": 0.5927750410509032,
+      "wer": 0.8067226890756303,
+      "cer_aligned": 0.3424408014571949,
+      "wer_aligned": 0.5294117647058824,
+      "cer_norm": 0.8899835796387521,
+      "wer_norm": 1.0084033613445378,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Old Town Kopitiam Sdn Bhd (716269-X) ae Wes 22 Mar 18 12:44:00 PM 1 ST30 13.87 § PLEASE COME AGAIN Z=GST @0%: 0.00 0.00",
+        "address": "Sri Rampai GST 1D:000801587200 1 BRIO Stm Ginger R S GST @6% included in total",
+        "date": "22 Mar 18",
+        "total": 30.25
+      }
+    },
+    {
+      "document_id": "0014",
+      "cer": 0.29545454545454547,
+      "wer": 0.39805825242718446,
+      "cer_aligned": 0.21638655462184875,
+      "wer_aligned": 0.33980582524271846,
+      "cer_norm": 0.6912878787878788,
+      "wer_norm": 0.7281553398058253,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "‘ WA hi Yo Dypev 5- UROKO JAPANESE CUISINE SDN BHD Bill No : O1H-25029 GST Summary % Amount(RM Tax(RM) ™",
+        "address": "22A-1, JALAN 17/54, Date : 20/03/2018 6:41:02 PM SR 6.00 50.00 3.00, SECTION 17, Cashier : RESAN, 46400 PETALING JAYA, Table No : $09, SELANGOR. Qty Description Amount, 03-7932 1023/0191 1 KO NABE INANIWA 24.00 SR, 1 GREEN TEA @ 1.00 1.00 SR",
+        "date": "20/03/2018",
+        "total": 53.0
+      }
+    },
+    {
+      "document_id": "0015",
+      "cer": 0.7057416267942583,
+      "wer": 0.8152866242038217,
+      "cer_aligned": 0.3783068783068783,
+      "wer_aligned": 0.5286624203821656,
+      "cer_norm": 0.7954545454545454,
+      "wer_norm": 0.9363057324840764,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEO HENG gi f cone pi fh + 1 Bcc CASH A) Receipt No.: CS1801/27175 Wate: 27/01/2018 ae a AMOUNT 4355 1 3.96 4,09 3.80» 9557950605126 5 274 4.96 13.00 + 9557369315028 1 5.47 496 5.20 « 9557369305006 1 3.96 4.09 3.80 « ~ EAGLE F4 120 NUMBERING FOOLSCAP ‘Total Qty. : 8 \"25.80 [ GST SUMMARY mars . x AMOUNT TAX Note: (*) indicated The Item Sold Has Been Refated GOODS SOLD ARE NOT RETURNAI",
+        "address": "NO. 53, JALAN BESAR, ie ITEM Qty UP Discs “isp ~ DOUBLE SIDE FOAM TAPE 18MM - CAMIS SQ BOOK 200 ~ EAGLE F4 200 FOOLSCAP BOOK BOOK SUB-TOTAL (BX) 25.80 TAN CODE 4 To GST (Goods & Services Tax). THANK YOU., TOTAL TAX : 4.85 TANCODE rd) (RM), ROUNDING 9.09 SR 6.00 25,80 4.55, TOTAL : 27.35 TOTAL: 25.80 1.55, CASH : 27.35, CHANGE s 0.00",
+        "date": "27/01/2018",
+        "total": 1.55
+      }
+    },
+    {
+      "document_id": "0016",
+      "cer": 0.5941358024691358,
+      "wer": 0.7948717948717948,
+      "cer_aligned": 0.5034013605442177,
+      "wer_aligned": 0.6752136752136753,
+      "cer_norm": 0.7515432098765432,
+      "wer_norm": 0.8803418803418803,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": ": ARR eae aro Receipt No. CS1803/28617 Date: 16/03/2018 ITEM. QTY UP DISC% AMOUNT : | Me RMD) Nofe: (*) Indicated The Item. Sold Has Been Related GOODS SOLD ARE NOT RETURNABLE",
+        "address": "CASH. 4974052001334 48 =««2.70 741 ~~ 120004 Ta GST (Goods & Services Tax), THANK YOU:, ~ ARTLINE 70, Total Qty.: #8 ~ 420.00, SUB-TOTAL (BX) : 120.00, TOTAL TAX : 7.20, ROUNDING ; 9.00",
+        "date": "16/03/2018",
+        "total": 127.2
+      }
+    },
+    {
+      "document_id": "0017",
+      "cer": 0.4599358974358974,
+      "wer": 0.7033898305084746,
+      "cer_aligned": 0.2433392539964476,
+      "wer_aligned": 0.4745762711864407,
+      "cer_norm": 0.6971153846153846,
+      "wer_norm": 0.9576271186440678,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "a, TEO HENG STATIONERY 6 BOOKS (001451437-M) NO. 83, JALAN BESAR, 45600 BATANG-BERJUNTA| SELANGOR DARUL EHSAN \\7",
+        "address": "\\ % . — , os ITEM OOTY UP DISC% (RM - CARBON PAPER TAX CODE 0 (RM) (RM) To GST (Goods & Services Tax). THANK YOU, ———— kk; ——— SR 6.00 1.00 0.06, Total Qty. : 2 1.00 PE, SUB-TOTAL (EX) : 1.00 TOTAL: 1.00 0.06, TOTAL TAX : 0.06, ROUNDING : -0.01",
+        "date": "29/01/2018",
+        "total": 1.05
+      }
+    },
+    {
+      "document_id": "0018",
+      "cer": 0.5862884160756501,
+      "wer": 0.9333333333333333,
+      "cer_aligned": 0.5089514066496164,
+      "wer_aligned": 0.8933333333333333,
+      "cer_norm": 0.8250591016548463,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "SWC ENTERPRISE SDN BHD TAS IMASLE ashier: 123 Ttem/Desc. ty Frice Amt. 5a Sous (1160; = £ POTS? AMGUNT 4.20 9 ue 50.20 4",
+        "address": "{ f125830-¥/) (GST ID Ne. : 002017808384 ) r0100036242 SX S006 { 4,20 43a Cash Thank You ! Please Come Again !, @& 10, Jalan [jok Permai dy o2/01/2018 g Total Gty ; f CHANGE 46,00 Goods Sold Only Exchangable -, Pusat Niaga lick Parmai 20:46:55 No Get @846 lncladed Ip Teint Q Within 3 Bays |, 48000 Ijok, Selanger",
+        "date": null,
+        "total": 46.0
+      }
+    },
+    {
+      "document_id": "0019",
+      "cer": 0.5778251599147122,
+      "wer": 0.7365269461077845,
+      "cer_aligned": 0.3397358943577431,
+      "wer_aligned": 0.5988023952095808,
+      "cer_norm": 0.8038379530916845,
+      "wer_norm": 0.9041916167664671,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "3-1707067 F&P PHARMACY JALAN BS 10/6 TAMAN BUKIT SERDANG, Doc No Salesperson Item SELANGOR DARUL EHSAN S001 10240 Date F&aP Time HOMECARE GASCOAL 50MG 1486 1 5 00 600 P.P NAPROXEN NA 275 MG ora PANADOL SOLUBLE TABLET 1155 PMS GAUZE BANDAGE 5C MX 4M 95506 104 DETTOL 50 ML Total Qty 1 368 3.80 1 613 6.50 ! $00 5 30 Total Sales (Excluding GST) Discount Rounding [GST SUMMARY — Tax Code te Amt (RM) GST",
+        "address": "(002309592-P) SEKSYEN 10, 43500 SERI KEMBANGAN, Cashier",
+        "date": "02/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0020",
+      "cer": 0.45,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.4446494464944649,
+      "wer_aligned": 0.6813186813186813,
+      "cer_norm": 0.8413793103448276,
+      "wer_norm": 0.945054945054945,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD (867388-U) TAX INVOICE Total Amount: $8.20 Payment Mode Amount GST REG #o00eSE1955¢4 Like and Follow Us on Facebook!",
+        "address": "07 Mar 2018 18:22 12, Jalan Tampoi 7/4 Kawasan Perindustian Invoice # : OR18030702170417 GST @6%: $0.46 CASH $8.20 BAR WANG RICE@PERMAS JAYA Facebook com/BaiWangRice, Tarpoi 81200 Johor Bahru, Johor ay Total Nett Total: $8.20, Change $0.00 (Price Inclusive Of GST), 0035-1 Meat +3 Vege SST Summay Amounts) Taxa) ‘Thank You & Come Again!, 1 $7.10 R= GST @64 a8, ‘SR 100100000015- Vegetable, si.10 1 st.10",
+        "date": "07 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0021",
+      "cer": 0.4896551724137931,
+      "wer": 0.7582417582417582,
+      "cer_aligned": 0.45018450184501846,
+      "wer_aligned": 0.7252747252747253,
+      "cer_norm": 0.8344827586206897,
+      "wer_norm": 0.945054945054945,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "A UNIHAKKA INTERNATIONAL SDN BHD TAX INVOICE Invoice # : OR18091302170441 tem ay Total 54.10 1 $1.10 Total Amount: $8.20 Payment Mode Amount GST REG #0008561 95564 BAR WANG RICE@PERMAS JAYA",
+        "address": "SOS 2 413 Mar 2018 18:38 SR 100100000035- | Meat +3 Vege ~~ GST @sr6: $0.46 CASH $2.20 (Price inclusive Of GST), (867386-U) s7.10 4 $7.10 Nett Total: $8.20 Change 0.00 Thank You & Come Again!, 42, Jalan Tampoi 7/4,Kawasan Perindustrian SR 100100000045- Vegetable _ Avani) Tax(§) Like and Follow Us on Facebook!, Tampoi.81200 Johor Bahru, Johor TH ose Facebook.comBaWangRice",
+        "date": null,
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0022",
+      "cer": 0.4602649006622517,
+      "wer": 0.5922330097087378,
+      "cer_aligned": 0.46083788706739526,
+      "wer_aligned": 0.6019417475728155,
+      "cer_norm": 0.7384105960264901,
+      "wer_norm": 0.883495145631068,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASAR MINI JIW SENG",
+        "address": "379, JALAN PERMAS SATU, 1 TELUR / TELUR NASIN 2.40 IRL 93.80 Ot aR (eG) 13.60 QT? Please come again, BANDAR BARU PERNAS JAYA | VEGETABLES 1.80 ZRL ER. (804) 20.20 0.00, 61750 PLENTONG, JOHOR. 1 GL See PORK 2560 6.80 SR",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0023",
+      "cer": 0.5649717514124294,
+      "wer": 0.75,
+      "cer_aligned": 0.5142857142857142,
+      "wer_aligned": 0.7661290322580645,
+      "cer_norm": 0.8629943502824858,
+      "wer_norm": 0.9354838709677419,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "YHM Aeon Tebrau City 1, dalan Desa Tebrau, * TAX INVOICE * Order No. 1000249 11/03/2018 07:09 PH Receipt Mo. :003-1220845 Pax: 1 FG-A00019 1 1.50 1.50 SR FG-¥OS030 1 12.80 12.80 $k FG-¥OO183 Z 15,80 31.60 SR FG-¥O0102 1 3.60 3.80 SR TOTAL «MYR 49.70 Total Excluded Tax ‘ 46.90 Payment Details Cash 59.00 Cash Change 0.30 Tax Summary Jax Code % Amount (HYR) Tax(H¥R) 46.96 week Thank You eer*",
+        "address": "3117, Second Floor, Taman Sesa Tebrau, Cashier —:Cashier Green Tea Yakiniku Bowl & Negi Tama Beef Bow? R Niso/Nakane+Green Tea 2,80 Please Come Again, Aeon Tebrau City, 81100 Johor Bahru, Johor. Eat in FG-Yooz64 1 0.50 0.00 sR, 002105827328 Miso Soup",
+        "date": "11/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0024",
+      "cer": 0.4404096834264432,
+      "wer": 0.6256684491978609,
+      "cer_aligned": 0.4247258225324028,
+      "wer_aligned": 0.5935828877005348,
+      "cer_norm": 0.8119180633147114,
+      "wer_norm": 0.9625668449197861,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "RESTAURANT",
+        "address": "TONY ROMA'S AEON TEBRAU CITY Website: www. tonyromas .com. my 03 Mar 19 05:16:55 PH Hedium Wel 10% Srv Chg ON YOUR NEXT VISIT TO TONY ROMA'S Jt This Receipt With Validation Code Is ST G6%: 254.17 3.25, GRAND COMPANIONS SDN BHD (285560-H) Facebook: was. facebook .com/TRMALAYSTA RANCH BEANS GST O6% GO TO :!WH. TONYCARES COM Valid 3 Months From Date of Receipt fox: 0.00 0.00, LOT G112, AEON MALL TEBRAU CITY GST 10:000436699136 SLAW PLEASE TELL US HOW WE ARE DOING Hs, NG 1 JALAN DESA TEBRAU 1 NY STRIP 67.67 $, 81100 JOHOR BAHRU Hedium, FR ROASTED YEGE",
+        "date": "03 Mar 19",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0025",
+      "cer": 0.43826086956521737,
+      "wer": 0.6744186046511628,
+      "cer_aligned": 0.41154562383612664,
+      "wer_aligned": 0.6627906976744186,
+      "cer_norm": 0.9043478260869565,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "A03)2.& UNIHAKKA INTERNATIONAL SDN BHD TAX INVOICE Total Amount: $8.20 Payment Mode Amount “CASH $8.20 Change $0.00 ast Summary ‘Asmount(s) Tax(§) SA = GST O5H 74 048 BAR WANG RICE@PERMAS JAYA Like andi Follow Us on Facebook!",
+        "address": "26 Mar 2018 18:14 Invoice # : OR18032602170324 GST @6%: $0.46 GST REG #000656195584 (Price Inclusive Of GST) Facebook.com/BarWangRice, (867388-U) tem aty Total Nett Total: $8.20 Thank You & Come Again!, 42, Jalan Tampoi 7/4,Kawasan Perindustrian “SR 100100000036- 1 Meat + 3 Vege, Tampoi,81200 Johor Bahru, Johor $7.10 1 $7.40, ‘SR 100100000015- Vegetable, $1.40 1 $1.10",
+        "date": "26 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0026",
+      "cer": 0.577259475218659,
+      "wer": 0.7863247863247863,
+      "cer_aligned": 0.43980738362760835,
+      "wer_aligned": 0.7008547008547008,
+      "cer_norm": 0.717201166180758,
+      "wer_norm": 0.8376068376068376,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "YONG TAT HARDWARE TRADING NO 4JALAN PERJIRANAN 10, cast TAUNVOIGE ct Tax Toray” “— Total Sales (Excluding GST) Discount : GOODS SOLD ARE NOT RETURNABLE, THANK YOU",
+        "address": "{JM0292487-D) TAMAN AIR BIRU. Dos No. csoc03s862 Date: 13/03/2018 72.00 SR Total GST, 81700 PASIR GUDANG, Cashier USER Time: 12:41:00 O.6MM X50\" X 60\" AR RED GASKET & Rounding, JOHOR, Total Sales (Inclusive of GST) +",
+        "date": "13/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0027",
+      "cer": 0.5739514348785872,
+      "wer": 0.7866666666666666,
+      "cer_aligned": 0.5230024213075061,
+      "wer_aligned": 0.7733333333333333,
+      "cer_norm": 0.8984547461368654,
+      "wer_norm": 0.9866666666666667,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Triple Six Point Enterprise 666 Receipt 4x VS FUUI6OOm! 10.00 10,00 original 30s (Disc: 0.3000) nuts mixwd Almond smoke coconut peanuts Total Amount 92 60",
+        "address": "No 14816 Jalan Permas 4/3 Bandar Baru Permas Jayt (Receipt No.: REC-0014888) 1x Apollo cake 680 6.50 1x TG Cashew 4.20 420 ix TG Coated 1.90 1.80 Tendered",
+        "date": "22-03-2018",
+        "total": 0.3
+      }
+    },
+    {
+      "document_id": "0028",
+      "cer": 0.4253472222222222,
+      "wer": 0.5681818181818182,
+      "cer_aligned": 0.4052044609665427,
+      "wer_aligned": 0.5795454545454546,
+      "cer_norm": 0.8159722222222222,
+      "wer_norm": 0.9090909090909091,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "UNIHAKKA INTERNATIONAL SDN BHD (867388-U) TAX INVOICE BAR WANG RICE@PERMAS JAYA",
+        "address": "25 Mar 2018 18:26 12, Jalen Tarmpoi 7/4,Kawasan Perindustian Invoice # : OR18032502170439 (Price Inclusive Of GST), Tampoi.81200 Johor Bahvu,Johor tem Qty Thank You & Come Again!, ‘SR 100700000060- 4 Vege ke and Follow Us on Facebook!, $5.50 1 $5.50 Facebook.comBaWangRice, SR 100100000057-Fried Noodle (L), $3.00 1 $3.00",
+        "date": "25 Mar 2018",
+        "total": 8.5
+      }
+    },
+    {
+      "document_id": "0029",
+      "cer": 0.47358490566037736,
+      "wer": 0.6951219512195121,
+      "cer_aligned": 0.43548387096774194,
+      "wer_aligned": 0.6829268292682927,
+      "cer_norm": 0.8358490566037736,
+      "wer_norm": 0.9634146341463414,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "MOF UNIHAKKA INTERNATIONAL SDN BHD (867388-U) TAXINVOICE Total Amount: $6.60 Payment Mode A Change $0.00 GST REG #000856195584",
+        "address": "20 Mar 2018 17:58 42, Jalan Tampoi 7/4,Kawasan Perindustan Invoice # : OR18032002170471 GST @6%: $0.97 ‘CASH ast summary Amounts) Tas) BAR WANG RICE@PERMAS JAYA, “Fampol,81200 Johor Bahru, Johor ttem aly Total Nett Total: $6.60 SR=G5T O88 a8 037 (Price Inclusive Of GST), ‘SR 100700000061- 5 Vege ~~ Thank You & Come Again!, $6.60 1 $6.60 Like and Foliow Us on Facebook!, Facebook.camBaWangRice",
+        "date": "20 Mar 2018",
+        "total": 6.6
+      }
+    },
+    {
+      "document_id": "0030",
+      "cer": 0.3633217993079585,
+      "wer": 0.6785714285714286,
+      "cer_aligned": 0.2529182879377432,
+      "wer_aligned": 0.625,
+      "cer_norm": 0.916955017301038,
+      "wer_norm": 1.0535714285714286,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "403/26 20/03/18 17:19 d00000#O01A28 2x 5,90 (oom) — RM 17.80 1x 4.90 mH 4.90 11.00 GSaeie’) AH 1-00 Ix 3 90 RH 3.90 TENS 58 seT0I. RE 21.60 THANK YOU",
+        "address": "CONTENT GO (JINO761170-K) Bubble HT Yan iT ADD ON Heth CASH RH 30.00 FORHARD TO YOUR NEXT VISIT, 15, JALAN PERHAS. 1077, PERNAS CHANGE RH 8.40, 81750 NASAL JOHOR",
+        "date": "20/03/18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0031",
+      "cer": 0.34599728629579374,
+      "wer": 0.4444444444444444,
+      "cer_aligned": 0.3206997084548105,
+      "wer_aligned": 0.42735042735042733,
+      "cer_norm": 0.841248303934871,
+      "wer_norm": 0.9230769230769231,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "BENS INDEPENDENT GROCER SDN. BHD Tax Invoice ; BATO1201803090220 09/03/18 Evian Mineral Water 6x1,25L 3068320113784 53,.50*2 107.00 S FACEBOOK.COM/THEBIGGROUP EXCHANGE & REFUND MAY BE ALLOWED HQ",
+        "address": "(913144-A) Cashier: Jorvilyn 18:08:53 Fresh Cut Honey Jackfruit Peeled 400g WITHIN 3 DAYS WITH ORIGINAL TAX INVOICE, Lot 6, Jalan Batai, 1430018201 8.90*3 26.70 Z THANK YOU, PLEASE COME AGAIN, Plaza Batai, Damansara Heights Item 2 Total with GST @ 6% 133.70, 50490, Kuala Lumpur Qty 5 Pounding 0.00, T: 03-2093 7358 | F: 03-2093 7359 Totai Saving 0.00 Total 133.70, (GST",
+        "date": "09/03/18",
+        "total": 133.7
+      }
+    },
+    {
+      "document_id": "0032",
+      "cer": 0.34983853606027987,
+      "wer": 0.47297297297297297,
+      "cer_aligned": 0.32947976878612717,
+      "wer_aligned": 0.47297297297297297,
+      "cer_norm": 0.7233584499461787,
+      "wer_norm": 0.831081081081081,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "BENS INDEPENDENT GROCER SDN, BHD Tax Invoice : BATO1201803080169 08/03/18 FACEBOOK.COM/THEBIGGROUP EXCHANGE & REFUND MAY BE ALLOWED 0",
+        "address": "(913144-A) Cashier: Sharol N 18:20:41 WITHIN 3 DAYS WITH DRIGINAL TAX INVOICE, Lot 6, Jalan Batai, Dole Pineapple Pcs THANK YOU, PLEASE COME AGAIN, Plaza Batai, Damansara Heights 8809069300708 7,90*3 23.70 Z, 50490, Kuala Lumpur Farmhouse Fresh Milk Twin Pack 2x1L, T: 03-2093 7358 | F: 03-2093 7359 9556040440548 19.90*1 19.90 S, (GST",
+        "date": "08/03/18",
+        "total": 81.0
+      }
+    },
+    {
+      "document_id": "0033",
+      "cer": 0.35148514851485146,
+      "wer": 0.5,
+      "cer_aligned": 0.3324538258575198,
+      "wer_aligned": 0.4852941176470588,
+      "cer_norm": 0.7995049504950495,
+      "wer_norm": 0.8970588235294118,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "99 SPEED MART S/B (519537-X) 02:27PM $70285 10-03-18 Total Sales (Inclusive GST) RM 5.35 CHANGE RM 6S GST Summary Amount (RA) Tax (RM) Thank You. Please come 3gain",
+        "address": "LOT P.T. 2811, JALAN ANGSA, CASH RM 6.00 s = bf 5.05 30 Keep the invoice for anplicable returns, TAMAN BERKELEY, 41150 KLANG, SELANGOR, 1572-THN BRKT PANDAN, ~",
+        "date": "10-03-18",
+        "total": 5.35
+      }
+    },
+    {
+      "document_id": "0034",
+      "cer": 0.2568922305764411,
+      "wer": 0.36923076923076925,
+      "cer_aligned": 0.20652173913043478,
+      "wer_aligned": 0.35384615384615387,
+      "cer_norm": 0.7769423558897243,
+      "wer_norm": 0.8769230769230769,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "STAR GROCER SDN BHD (1171881-W) (GST",
+        "address": "No 4, Desa Pandan, Off kampong Pandan, Cashiér : Raja Nur 13:43:11 1800001501 1.59*8 12.72 2 200033100148002149 6.92*0.214 1.48 204010800259005280 4,91*0.5238 2,59. Z 1810064501 8.60*2 17.20 Z 200017100108008367 1.29*0.837 1.08 1810078202 7SOFL 7.50 Z Item 7 Total with GST @ 6% 66.17 Cash 67. GO, 55100 Kuala Lumpur Qty “18 Rounding -0,02 Change 0.85, Total Saving 0.00 Total 66.15 GST Analysis Goods Tax Amount, S = 6% 0.00 0.00, Z = 0% 66.17 0,00",
+        "date": "25/03/18",
+        "total": 66.15
+      }
+    },
+    {
+      "document_id": "0035",
+      "cer": 0.32168850072780203,
+      "wer": 0.47540983606557374,
+      "cer_aligned": 0.27724358974358976,
+      "wer_aligned": 0.4672131147540984,
+      "cer_norm": 0.8020378457059679,
+      "wer_norm": 0.8934426229508197,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG PINTAR SDN BHD BR No.: (124525-H) 016-5498845, 09/03/2018 4:21:23PM TAX INVOICE COUNTER 3 CASHIER: 2 A&M SARSAP 330ML | 100PLUS REGULAR 500ML fishermans.f s/free lemon 25g “Total Qty: 4.00 10.40 Cash 10.50 GST Summary Amount(RM) Tax (RM) Thank you for shopping at PASARAYA",
+        "address": "NO 19-G8&19-1&19-2 JALAN TASIK UTAMA 4",
+        "date": "09/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0036",
+      "cer": 0.5076335877862596,
+      "wer": 0.6630434782608695,
+      "cer_aligned": 0.26556016597510373,
+      "wer_aligned": 0.45652173913043476,
+      "cer_norm": 0.8625954198473282,
+      "wer_norm": 0.967391304347826,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "F oer ae e/a SDN BHD BR No.: (124525-H) 016-5498845, 14/03/2018 4:06:34PM TAX INVOICE QTY UOM UNITAmt Exc. Amt Inc. GST GB CR-CORN 1 WALK 0.90 0.90 0.90 ZRL *Total Qty: 1.00 0.90 Cash 5.00 “Goods sold are not returnable Bn si",
+        "address": "PASARAYA BORONG PINTAR NO 19-G&19-1&19-2 JALAN TASIK UTAMA 4",
+        "date": "14/03/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0037",
+      "cer": 0.7345890410958904,
+      "wer": 1.008695652173913,
+      "cer_aligned": 0.35645472061657035,
+      "wer_aligned": 0.782608695652174,
+      "cer_norm": 0.8767123287671232,
+      "wer_norm": 1.1304347826086956,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "7 RESTAURANT JIAWE|! INVOICE Invoice 884 Cashier: admin POS No:2 Table : 13 { {TEM QTY U/P(RM) DISC(%) Amt (RMD SEG OCC ESOS AA RICK - i",
+        "address": "JIAWE! HOUSE Date - 23/2/2018 20:04:08 Red Cat Fish, 002693074-K 1 42.00 0.00 42., 13, JLN iASIK UTAMA 8 Steamed, MEDAN NIAGA DAMA! SG BES! Ginger Clams (S), 57000 KL 1 20. 00 0. 60, Beancurd W Dao Gan(S)",
+        "date": "23/2/2018",
+        "total": 110.0
+      }
+    },
+    {
+      "document_id": "0038",
+      "cer": 0.4086629001883239,
+      "wer": 0.6276595744680851,
+      "cer_aligned": 0.28629856850715746,
+      "wer_aligned": 0.5319148936170213,
+      "cer_norm": 0.7815442561205274,
+      "wer_norm": 0.8617021276595744,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG PINTAR SDN BHD BR No.: (124525-H) 016-5498845, 30/01/2018 14 48:23 QT UOM UNITAmt Exc Amt Inc. GST REVIVE 500ML “Total Qty: 1.00 1.70 Cash 100.00 GST Summary Amount(RM) Tax (RM) Thank you for shopping at PASARAYA “===",
+        "address": "NO 10-G&19-4&19-2 JALAN TASIK UTAMA 4",
+        "date": "30/01/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0039",
+      "cer": 0.4616822429906542,
+      "wer": 0.6105263157894737,
+      "cer_aligned": 0.2616632860040568,
+      "wer_aligned": 0.4421052631578947,
+      "cer_norm": 0.8186915887850468,
+      "wer_norm": 0.9052631578947369,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG PINTAR SDN BHD BR No.: (124525-H) 016-5498845, 14/02/2018 5:37:44PM 100PLUS LIME 325ML *Total Qty: 1.00 1.45 Cash 10.00 GST Summary Amount(RM) Tax (RM) *Goods sold are not returnable . ea",
+        "address": "NO 19-G&19-1819-2 JALAN TASIK UTAMA 4",
+        "date": "14/02/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0040",
+      "cer": 0.4283374283374283,
+      "wer": 0.6113744075829384,
+      "cer_aligned": 0.429701230228471,
+      "wer_aligned": 0.6161137440758294,
+      "cer_norm": 0.8067158067158067,
+      "wer_norm": 0.933649289099526,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "CO. (M) SDN BHD (GST",
+        "address": "CHERAS LEISURE MALL KIT KAT 2F (PM) 17G FC GRIP BPO.5 BLU PK PLUS stapler set O10E SUCCESS SPM SCI [BK] THANK YOU. PLEASE COME AGAIN.",
+        "date": "23/12/17",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0041",
+      "cer": 0.5764705882352941,
+      "wer": 0.952755905511811,
+      "cer_aligned": 0.37011173184357543,
+      "wer_aligned": 0.6062992125984252,
+      "cer_norm": 1.011764705882353,
+      "wer_norm": 1.3070866141732282,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "CO. (M) SDN BHD (GST",
+        "address": "CHERAS LEISURE MALL 25 AUG - 3 Sept 2017 Yen Lee Trans: 304168 Rounding Adj 0.01 THANK YOU. PLEASE COME AGAIN.",
+        "date": "31/08/20",
+        "total": 5.05
+      }
+    },
+    {
+      "document_id": "0042",
+      "cer": 0.32251908396946566,
+      "wer": 0.6511627906976745,
+      "cer_aligned": 0.302713987473904,
+      "wer_aligned": 0.6511627906976745,
+      "cer_norm": 0.8053435114503816,
+      "wer_norm": 0.9302325581395349,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "EVERGREEN LIGHT SDN BHD TAX INVOICE hi, : TOTAL ITEM{S): 7 RM Change 0.00 SET Texeble Amt GET Amt s-SR(E}- G% $284 347 THANE YOU GOODE BOLD ARE NOT REFUNDABLE FOR GAGH",
+        "address": "(E27859-U) EDDIE #01-04 1O/072017 TOTAL QUANTITY : 4 Total inc! GST 56.00, NO,7-4, JALAN PUTER! 7/44, B.CODE , aR Pay Cash 56.00, BANDAR PUTER, 11598, 47100 PUCHONG, BELANGOR PROEME 10W LED Encore, TELFAK: 03-€06097 19 SUB-TOTAL, (NG. ID GET: 000289253477 } Total GETIE)",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0043",
+      "cer": 0.4486301369863014,
+      "wer": 0.5887850467289719,
+      "cer_aligned": 0.4485981308411215,
+      "wer_aligned": 0.5887850467289719,
+      "cer_norm": 0.8664383561643836,
+      "wer_norm": 0.9532710280373832,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "‘HON HWA HARDWARE TRADING Total inclusive GST- CASH GST Summary Code % Net Amt GST fotal(an)_ Total 61g 044 Thank you ! & Please come again !!",
+        "address": "Company Reg, No, : 601055194 X SR SR 6.79 044 Soods sold are not returnable for refund of exchange tl, NO 37, JALAN MANIS 7, TAMAN SEGAR, 56100 CHERAS, KUALA LUMPUR., +603-9130 2672",
+        "date": "26/04/2017",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0044",
+      "cer": 0.3976311336717428,
+      "wer": 0.514018691588785,
+      "cer_aligned": 0.34501845018450183,
+      "wer_aligned": 0.48598130841121495,
+      "cer_norm": 0.8510998307952623,
+      "wer_norm": 0.9626168224299065,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "PO HON HWA HARDWARE TRADING TAX INVOICE 1.38 3/4\" ALUMINIUM ROD 6.80 19.60 SR 438 Type: 1 Tolal 19.60 Code % Net Art GST Total(RM) Thank you ! & Please come again |! I eee",
+        "address": "Company Reg, No. : 001055194x CB#¥: 69379 11/02/2017 9:35:48 AM item Discount 0.00 Discount: 0.00 SR SR 18.49 1.14 19.60 Goods sold are not returnable for refund or exchange I!, NO 37, JALAN MANIS 7, TAMAN SEGAR, M# : C1-0 Rounding Adj 0.00 Total 18.49 1.11 19.60, 56100 CHERAS, KUALA LUMPUR. Cashier : cash3 - Total Inclusive GST: 19.60, +603-91 30 2672 Oly Description Price Total(RM; CASH 19.60",
+        "date": "11/02/2017",
+        "total": 19.6
+      }
+    },
+    {
+      "document_id": "0045",
+      "cer": 0.4750889679715303,
+      "wer": 0.6538461538461539,
+      "cer_aligned": 0.4357976653696498,
+      "wer_aligned": 0.6153846153846154,
+      "cer_norm": 0.8505338078291815,
+      "wer_norm": 0.9711538461538461,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "HON HWA HARDWARE TRADING TAX INVOICE 5 Type: 1 [otal 500 Thank you !| & Please come again !! a er",
+        "address": "Company",
+        "date": null,
+        "total": 0.28
+      }
+    },
+    {
+      "document_id": "0046",
+      "cer": 0.5325670498084292,
+      "wer": 0.8470588235294118,
+      "cer_aligned": 0.27253668763102723,
+      "wer_aligned": 0.7058823529411765,
+      "cer_norm": 0.8467432950191571,
+      "wer_norm": 0.9529411764705882,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "EVERGREEN LIGHT SDN BHD TAA INVOICE EDDIE #01-04 1 Tote! GETIE} SU8-TOTAL ROUNDING ADIIET TOTAL ITEM(E) 1 GET Texsblk Amt G&T Amt Ha, eei2017 26.00 SER(E)- 6% R452 1AT GOODE GOLD ARE NOT REFUNDABLE FOF CAEBH. 2142507 24,92 Ths 147 25,99 o.04 RE",
+        "address": "(827E53-U1} B.COBE ary TOTAL QUANTITY ; 2 WPRICE 26.00 THANE ¥OL, ND7+1, JALAN PUTER? 7/14, 11898 z Total ici GST 12.26 0.00, BANDAR PUTER, PROEGHE (OW LED STICK Pay Cash, 47100 PUCHONG, EELANGOR SUB-TOTAL Change, TELFAN: 03-£06097 19, (NOD GET: 00389252472 }",
+        "date": null,
+        "total": 12.26
+      }
+    },
+    {
+      "document_id": "0047",
+      "cer": 0.40143737166324434,
+      "wer": 0.5,
+      "cer_aligned": 0.3754189944134078,
+      "wer_aligned": 0.5,
+      "cer_norm": 0.7618069815195072,
+      "wer_norm": 0.7989130434782609,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "VIVOPAC MARKETING SDN BHD (1070687-M) 14 JALAN MANIS 4 TAMAN SEGAR 56100 KL www. vivopac.com TAX INVOICE Terms & Conditions Goods sold are not refundable with cash. For exchange of goods sold the following apply: 1. The original receipt must be presented 2. Exchange is done within 7 days from date of receipt 2. In good condition and in it's original pakcing",
+        "address": null,
+        "date": "7/01/2017",
+        "total": 46.65
+      }
+    },
+    {
+      "document_id": "0048",
+      "cer": 0.42,
+      "wer": 0.5279503105590062,
+      "cer_aligned": 0.3985594237695078,
+      "wer_aligned": 0.5279503105590062,
+      "cer_norm": 0.8177777777777778,
+      "wer_norm": 0.8695652173913043,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "VIVOPAC MARKETING SDN BHD (1070687-M) 14 JALAN MANIS 4 TAMAN SEGAR 56100 KL WWW. Vivopac.com TAX INVOICE Terms & Conditions Goods sold are not refundable with cash. For exchange of goods sold the following apply: 1. The original receipt must be presented 2. Exchange is done within 7 days from date of receipt",
+        "address": null,
+        "date": "13/09/2017",
+        "total": 52.45
+      }
+    },
+    {
+      "document_id": "0049",
+      "cer": 0.6464285714285715,
+      "wer": 0.813953488372093,
+      "cer_aligned": 0.6712598425196851,
+      "wer_aligned": 0.8372093023255814,
+      "cer_norm": 0.7892857142857143,
+      "wer_norm": 0.9186046511627907,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "2 RECEIPT #2 CBQ0031283 BATE: 07/12/2017 GH) 13451 i 0.00 10.00 SRsSO0HL PAINT peMOVER(H. 1E)- KTH TOTAL QUANTITY 1 SONOS SOLD ARE NOT RETURNABLE",
+        "address": "4 5! Peete : TIRE: 16218 SUB-TOTAL 9.43 THANK YOU., hISe 0,00, ROUNDING 00",
+        "date": "07/12/2017",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0050",
+      "cer": 0.4135593220338983,
+      "wer": 0.71875,
+      "cer_aligned": 0.23605947955390336,
+      "wer_aligned": 0.4895833333333333,
+      "cer_norm": 0.8627118644067797,
+      "wer_norm": 1.0625,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "NOU, Prig6as,, TALAN JAMBU MELAKA 2, CASH RECEIPT #2 CSQO090733 DATE: 04/12/2016 ITEM aTy U/P AMQUNT SRsSTEL670 HEATGUN 2000H \"STANLEY\" eee ete ee ee eee eet et rer tot hr rly TOTAL QUANTITY i x 9.00 ROUNBING 0.00 TOTAL 130.00 TAX TOTAL: 8.49 GOONS SOLD ARE NOT RETURNABLE, # O57 @ 6% INCLUDED IN TOTAL See ee ee ee EE ee ee ee ee ee",
+        "address": "JINJANG SELATAN, KEPONG. SALESPERSON + TIME: 09:58:00 CLSOTELS70 1 141.51 141,51 S/N: 031274 SUB-TOTAL = 141.51 CASH 150.00 THANK ¥",
+        "date": "04/12/2016",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0051",
+      "cer": 0.5922038980509745,
+      "wer": 0.8157894736842105,
+      "cer_aligned": 0.49432739059967584,
+      "wer_aligned": 0.7017543859649122,
+      "cer_norm": 0.8095952023988006,
+      "wer_norm": 0.9385964912280702,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CHOP YEW LIAN Company No ; 000200101-A LOT PT 5121, Per. Klang, Sek. 27 Site ; 1164 Telephone : 03-51911239",
+        "address": "40000 Shah Alam, Selangor Pre auth code A01A1490249339 2.600 RM / litre 6018840117325593 purchases. Jamal uddin 23/03/17 14:08 17542 01 8994 160 under Section 56(3)(b) GST Act 2014, 11.54 litre Pump # Q1 mf Pay your fuel with points!",
+        "date": "23/03/17",
+        "total": 30.0
+      }
+    },
+    {
+      "document_id": "0052",
+      "cer": 0.21388367729831145,
+      "wer": 0.45977011494252873,
+      "cer_aligned": 0.19393939393939394,
+      "wer_aligned": 0.45977011494252873,
+      "cer_norm": 0.6604127579737336,
+      "wer_norm": 0.8045977011494253,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SHOPPING HOURS Total Sales Inc] GST 12.25",
+        "address": "MON-SUN: 1000 HRS ~- 2200 HRS Toial After Adj Incl GST 12.25, VALUEG CUSTOMER: 1130307913 CASH 5.00, Ife Count 2 Charge Amt Sts 00",
+        "date": "14/03/2018",
+        "total": 0.7
+      }
+    },
+    {
+      "document_id": "0053",
+      "cer": 0.34519572953736655,
+      "wer": 0.6875,
+      "cer_aligned": 0.30694980694980695,
+      "wer_aligned": 0.6354166666666666,
+      "cer_norm": 0.8932384341637011,
+      "wer_norm": 1.0416666666666667,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "& TTEH # 9555501403092 (WRJES CHOICE SOFT = 4 4.20 § TTENS PURCHASED: 2 § 53 4.66 = 0.29",
+        "address": "cer TTEH # 9555501400967 GST - RATE -----ANT(RH) -- TAX(RH) BANDINGKAN HARGA KAMI, ECONSAVE CASH & CARRY (FE) 8/3 (330311-¥) (HRIES ICE COOL HT 1 =085 § Thank You. Please Come Again., Lot G01, KL Festival City, SUBTOTAL Self PAULINE AK JABAN, No. 67 JIn Ibu Kota Tn Danau Kata, KL TOTALCINCL G81) Sat St: 10049 Ro:4 Ch:1010 Tr:24382",
+        "date": "22/03/18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0054",
+      "cer": 0.37742504409171074,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.360377358490566,
+      "wer_aligned": 0.6593406593406593,
+      "cer_norm": 0.8871252204585538,
+      "wer_norm": 1.120879120879121,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CO. (M) SDN BHD (GST",
+        "address": "No 8, Jalan 7/118B, Desa Tun Razak CBE Rubber Band200en 4:95 T THANK YOU. PLEASE COME AGAIN., 56000 Kuala Lumpur, Malaysia Total RM Incl. of GST 7,95 www. popular. com. my, SUNWAY VELOCITY Cash -10. 00 Buy Chinese books online, CHANGE 2. 05 www. popularonl ine. con. my, Item Count 1",
+        "date": "14/03/18",
+        "total": 7.95
+      }
+    },
+    {
+      "document_id": "0055",
+      "cer": 0.685490877497828,
+      "wer": 0.8181818181818182,
+      "cer_aligned": 0.6538812785388128,
+      "wer_aligned": 0.8128342245989305,
+      "cer_norm": 0.9105125977410947,
+      "wer_norm": 0.9893048128342246,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PREMIO STATIONERY SDN BHD No 87, Jalan SS 3/29, 03-7874 8605 Date : 20/03/2018 3:20:16 PM BATTERY AA4'S Cash Received invoices. Your service jobs such as photocopy and printing are acceptable within with a proof of receipt. SR 6.00 12.64 0.76 Have a Nice Day! like us on facebook. com/premiostationery",
+        "address": "(Co. No.: 123769-W) TAX INVOICE Cashier : IVY replaced by the order form along with a copy of this receipt All cartridge & toner si inal and non-refundable., Description Qty Price Amount No cash refunds f¢ it card purchases., No refunds or exchanges will be entertained without proof of receipt, Terms and conditions appplied.",
+        "date": "20/03/2018",
+        "total": 6.0
+      }
+    },
+    {
+      "document_id": "0056",
+      "cer": 0.43846153846153846,
+      "wer": 0.7,
+      "cer_aligned": 0.3173277661795407,
+      "wer_aligned": 0.5888888888888889,
+      "cer_norm": 0.8557692307692307,
+      "wer_norm": 1.0555555555555556,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "2, 18 02 013, t LIM SENG THO HARDWARE TRADING No 7, Simpang Off Batu Village, TAX INVOICE AAaAEARAA TLIANK YOU saenaannn *“GOODS SOLD ARE NOT RETURNABLE’",
+        "address": "Jalan {pon Batu 5, 51200 Kuala Lumpur. invoice No.: CS 24358 ***** PLEASE COME AGAIN *****, MALAYSIA Date - 08/02/2018 12:42",
+        "date": "08/02/2018",
+        "total": 10.56
+      }
+    },
+    {
+      "document_id": "0057",
+      "cer": 0.4137254901960784,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.3326226012793177,
+      "wer_aligned": 0.5934065934065934,
+      "cer_norm": 0.8627450980392157,
+      "wer_norm": 1.043956043956044,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "4 \\2 0d 013, LIM SENG THO HARDWARE TRADING TAX INVOICE LTA VOL aes Mi ee",
+        "address": "No 7, Simpdng Off Batu Village, nvoice M CS 24146 ““*** PLEASE COME AGAIN ***\"*, Jalan Ipoh Batu 5, 51200 Kuala Lumpur Date 02/02/2018 10:06 \"GOODS SOLD ARE NOT RETURNABLE”, MALAYSIA Casnier # LST",
+        "date": "02/02/2018",
+        "total": 7.0
+      }
+    },
+    {
+      "document_id": "0058",
+      "cer": 0.337995337995338,
+      "wer": 0.3597560975609756,
+      "cer_aligned": 0.2092426187419769,
+      "wer_aligned": 0.3475609756097561,
+      "cer_norm": 0.3741258741258741,
+      "wer_norm": 0.4451219512195122,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "4 \\& 020| Tax Invoice LA STATIONERY SDN BHD (640899-P) TAMAN SRI RAMPAI, 53300 KUALA LUMPUR",
+        "address": "NO.8, JALAN 46/26, Date : 09/02/2018 09:21:19 AM GST Summary Amount(RM) S, ii TO1, Ca: TCKIE, . PRICE Disc AMOUNT TAX, G RM RM CODE, SELPEN REFILL PILOT G2 0.5 BLACK",
+        "date": "09/02/2018",
+        "total": 56.8
+      }
+    },
+    {
+      "document_id": "0059",
+      "cer": 0.94,
+      "wer": 1.0,
+      "cer_aligned": 1.0497512437810945,
+      "wer_aligned": 1.077922077922078,
+      "cer_norm": 0.9644444444444444,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "yn ne Somer? fmt oT le Ot metit)",
+        "address": "WL. he IT",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0060",
+      "cer": 0.4491362763915547,
+      "wer": 0.7272727272727273,
+      "cer_aligned": 0.33958333333333335,
+      "wer_aligned": 0.6060606060606061,
+      "cer_norm": 0.8809980806142035,
+      "wer_norm": 1.02020202020202,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "o0 18,9 >? 13 LIM SENG THO HARDWARE FRADING TAX INVOICE SOAR THANK VOL) thteneane i a es ee",
+        "address": "No 7, Simpang Off Batu Village «No CE 24388 “es PLEASE COME AGAIN *****, Jalan Ipoh Batu 5. 51200 Kuala Lumour Date 09/02/2018 10:05 \"COODS SOLD ARE NOT RETURNABLE*, MALAYSIA Cashier # LST, Tei &",
+        "date": "09/02/2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0061",
+      "cer": 0.18658280922431866,
+      "wer": 0.3375,
+      "cer_aligned": 0.11600928074245939,
+      "wer_aligned": 0.3,
+      "cer_norm": 0.7421383647798742,
+      "wer_norm": 0.85,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "BRP KOH SENG HARDWARE",
+        "address": "1502665-P",
+        "date": "04/12/2017",
+        "total": 6438.0
+      }
+    },
+    {
+      "document_id": "0062",
+      "cer": 0.25546218487394956,
+      "wer": 0.4017857142857143,
+      "cer_aligned": 0.19963031423290203,
+      "wer_aligned": 0.38392857142857145,
+      "cer_norm": 0.5294117647058824,
+      "wer_norm": 0.5625,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Super Terminal Sdn Bhd TAX INVOICE oes 18 & 19, Taman City, Jalan Kuching",
+        "address": "(1150024-H) 2100 Kuala Lumpur 1 LED11SIGNAL JODEL:SC1201)(MT) Buy UBE (SEMI) MOTOR OIL, 1X 55.00 - 58.30 SR IX 30.00 31.80 SR, 4. OIL FILTER LC135, 1 X 13.00 13.78 SR, 5. BULB SIGNAL 12V8 RXZ G18. 5, 1 X 3.00 - 3.18 SR",
+        "date": "20/01/2018",
+        "total": 132.5
+      }
+    },
+    {
+      "document_id": "0063",
+      "cer": 0.4802919708029197,
+      "wer": 0.6171875,
+      "cer_aligned": 0.2840909090909091,
+      "wer_aligned": 0.421875,
+      "cer_norm": 0.7138686131386861,
+      "wer_norm": 0.7734375,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "SYARIKAT PERNIAGAAN GIN KEE ‘CASH — GST SUMMARY — SR 6 94.50 5.67 GOODS SOLD ARE NOT RETURNABLE, THANK YOU",
+        "address": "(81109-A) ‘DocNo. ~~ CS00012544 Date 04/01/2018 Tax Code % Amt (RM) Tax (RM) | Total : 94.50 5.67, NO 290, JALAN AIR PANAS, Cashier : USER Time: 15:46:00 i Soe eg, SETAPAK, Salesperson Ref. ;, $3200, KUALA LUMPUR. tem tly SPPrice Amount Tax_",
+        "date": "04/01/2018",
+        "total": 100.17
+      }
+    },
+    {
+      "document_id": "0064",
+      "cer": 0.5016393442622951,
+      "wer": 0.6635514018691588,
+      "cer_aligned": 0.26763110307414106,
+      "wer_aligned": 0.4205607476635514,
+      "cer_norm": 0.7163934426229508,
+      "wer_norm": 0.8130841121495327,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "—— lO ee SYARIKAT PERNIAGAAN GIN KEE CASH ee GOODS SOLD ARE NOT RETURNABLE, THANK YOU",
+        "address": "2 | r ot} (81109-A) Doc No. * €S00012944 = Date: 25/01/2018, NO 290, JALAN AIR PANAS, Cashier USER Time’ 14.29:00, SETAPAK, Salesperson . Ref. :, 53200, KUALA LUMPUR. ttem ty, Price Amount Tax _",
+        "date": "25/01/2018",
+        "total": 10.8
+      }
+    },
+    {
+      "document_id": "0065",
+      "cer": 0.48995535714285715,
+      "wer": 0.691358024691358,
+      "cer_aligned": 0.3659147869674185,
+      "wer_aligned": 0.6172839506172839,
+      "cer_norm": 0.8002232142857143,
+      "wer_norm": 0.9135802469135802,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "BEYOND BO URERS HARDWARE LOT 1-0-2, JLN 1/60, nme TAXINVOICE, Salesperson : GST) (GST 4184 1 37.00 CASH : 70.00 GOODS SOLD ARE NO} RETURNABLE, THANK YOu",
+        "address": ") DIAMOND SQUARE, ‘Doc No. > GS00059502 Date 10/1°/2017 {tem t S/Price $/Price Amount ‘Tax MAXILITE 7L 14130 Change : 2.18, OFF JLN GOMBAK Cashier USER Time: 18:43:00 i commana (NIRS OO ENS (G0 INNS CIENGRy 4630 1 800 GIOUMER “si, 63000 KUALA LUMPUR PENTENS PUTTY FILLER 500G ARROW TALI TAPE 7 SM (OFFER {fax Code d Amt(RM) = Tax (RM)",
+        "date": null,
+        "total": 67.85
+      }
+    },
+    {
+      "document_id": "0066",
+      "cer": 0.49707602339181284,
+      "wer": 0.6209677419354839,
+      "cer_aligned": 0.23739837398373984,
+      "wer_aligned": 0.3951612903225806,
+      "cer_norm": 0.6812865497076024,
+      "wer_norm": 0.782258064516129,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "1,01 O1F 2 SYARIKAT PERNIAGAAN GIN KEE CASH pie chig GOODS SOLD ARE NOT RETURNABLE, THANK YOU ee Eee",
+        "address": "(81109-A) ‘DocNo. - CS00012524 Date 03/01/2018 _, NO 290, JALAN AIR PANAS, Cashier : USER Time: 17:08:00, SETAPAK, Salesperson : Ref. :, 53200, KUALA LUMPUR. Item _ Qty $/Price Amount Tax_",
+        "date": "03/01/2018",
+        "total": 4.08
+      }
+    },
+    {
+      "document_id": "0067",
+      "cer": 0.4694835680751174,
+      "wer": 0.6347826086956522,
+      "cer_aligned": 0.2586805555555556,
+      "wer_aligned": 0.4260869565217391,
+      "cer_norm": 0.6838810641627543,
+      "wer_norm": 0.8,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "| 318 Ol OlF., SYARIKAT PERNIAGAAN GIN KEE CASH oo GOODS SOLD ARE NOT RETURNABLE, THANK YOU",
+        "address": "| (81109-A) Doc No - CS$00012487 Date: 30/12/2017, NO 290, JALAN AIR PANAS, Cashier USER Time: 14:52:00, SETAPAK, Salesperson Ref. :, 53200, KUALA LUMPUR. jtem ty, S/Price Amount Tax _",
+        "date": "30/12/2017",
+        "total": 5.04
+      }
+    },
+    {
+      "document_id": "0068",
+      "cer": 0.5007704160246533,
+      "wer": 0.652542372881356,
+      "cer_aligned": 0.26621160409556316,
+      "wer_aligned": 0.4661016949152542,
+      "cer_norm": 0.8073959938366718,
+      "wer_norm": 0.9152542372881356,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "2 1R0( 04% .., y SYARIKAT PERNIAGAAN GIN KEE “CASH — GSTSUMMARY ——“‘“S™S™C™CSCS*™ Total : 89.00 5.34 sf GOODS SOLD ARE NOT RETURNABLE, THANK YOU iz",
+        "address": "(81109-A) DocNo ~~ CS00012518 Date: 03/01/2018 ~~ TaxCode % Amt(RM) Tax (RM), NO 290, JALAN AIR PANAS, Cashier USER Time’ 13:04:00 SR 6 89.00 5.34, SETAPAK, Salesperson Ref. :, 53200, KUALA LUMPUR. Item Qty, S/Price Amount Tax",
+        "date": "03/01/2018",
+        "total": 94.34
+      }
+    },
+    {
+      "document_id": "0069",
+      "cer": 0.5016722408026756,
+      "wer": 0.6018518518518519,
+      "cer_aligned": 0.26247689463955637,
+      "wer_aligned": 0.4074074074074074,
+      "cer_norm": 0.8561872909698997,
+      "wer_norm": 0.9444444444444444,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "| Z18O1dIF | SYARIKAT PERNIAGAAN GIN KEE CASH _ item ty S/Price_ Amount Tax_ Total Sales (Excluding GST) : 10.00 Discount : 0.00 Total GST ; 0.60 Rounding ; 0.00 Total Sales (inclusive of GST) : 10.60 CASH : 10.60 Change : 0.00 Total : 10.00 0.60 < GOODS SOLD ARE NOT RETURNABLE, THANK YOU al",
+        "address": "(81109-A) Doc No. - C$00012465 Date: 29/12/2017 3015 1 10.60 1060 SR GSTSUMMARY |, NO 290, JALAN AIR PANAS, Cashier USER Time: 15:32:00 G.1WIRE RM10 TaxCode % Amt(RM) Tax(RM), SETAPAK, Salesperson Ref. : = TotalQty) 1 1060 SR 6 10.00 0.60, 53200, KUALA LUMPUR.",
+        "date": "29/12/2017",
+        "total": 0.6
+      }
+    },
+    {
+      "document_id": "0070",
+      "cer": 0.43659711075441415,
+      "wer": 0.6846846846846847,
+      "cer_aligned": 0.2887700534759358,
+      "wer_aligned": 0.5315315315315315,
+      "cer_norm": 0.8651685393258427,
+      "wer_norm": 1.045045045045045,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3 \\P O41 olf “* SYARIKAT PERNIAGAAN GIN KEE ‘CASH GSTSUMMARY ~=—” - GOODS SOLD ARE NOT RETURNABLE, THANK YOU",
+        "address": "(81109-A) ‘DocNo. . CS00012751 Date. 15/01/2018 Tax Code % Amt(RM) Tax (RM), NO 290, JALAN AIR PANAS, Cashier . USER Time: 14:24:00 SR 6 10.50 0.63, SETAPAK, Salesperson - Ref. : Total : 10.50 0.63 | -, 53200, KUALA LUMPUR. ttem ty S/Price Amount Tax _",
+        "date": "15/01/2018",
+        "total": 11.13
+      }
+    },
+    {
+      "document_id": "0071",
+      "cer": 0.3936348408710218,
+      "wer": 0.5794392523364486,
+      "cer_aligned": 0.25555555555555554,
+      "wer_aligned": 0.42990654205607476,
+      "cer_norm": 0.7587939698492462,
+      "wer_norm": 0.8691588785046729,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": ") \\R O02 OG at Y SYARIKAT PERNIAGAAN GIN KEE CASH a GOODS SOLD ARE NOT RETURNABLE, THANK YOU | i",
+        "address": "(81109-A) Doc No - ©S00013076 Date: 01/02/2018, NO 290, JALAN AIR PANAS, Cashier : USER Time: 09:38:00, SETAPAK, Salesperson - Ref. :, 53200, KUALA LUMPUR. — ttem Qty S/Price Amount Tax",
+        "date": "01/02/2018",
+        "total": 2.04
+      }
+    },
+    {
+      "document_id": "0072",
+      "cer": 0.5706293706293706,
+      "wer": 0.6461538461538462,
+      "cer_aligned": 0.24031007751937986,
+      "wer_aligned": 0.3769230769230769,
+      "cer_norm": 0.6685314685314685,
+      "wer_norm": 0.7692307692307693,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "3 1POd0IG ’ SYARIKAT PERNIAGAAN GIN KEE",
+        "address": "(81109-A)",
+        "date": "31/01/2018",
+        "total": 5.76
+      }
+    },
+    {
+      "document_id": "0073",
+      "cer": 0.4506065857885615,
+      "wer": 0.8333333333333334,
+      "cer_aligned": 0.3038461538461538,
+      "wer_aligned": 0.6777777777777778,
+      "cer_norm": 0.8405545927209706,
+      "wer_norm": 1.1222222222222222,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "2\\ 2 0201. SYARIKAT PERNIAGAAN GIN KEE CASH a Total : 21.00 1.26 GOODS SOLD ARE NOT RETURNABLE THANK YOU",
+        "address": "(81109-A) Doc No : ©€S$00013007 Date: 27/01/2018, NO 290, JALAN AIR PANAS, Cashier USER Time: 16:0400, SETAPAK, Salesperson : Ref. :, 53200, KUALA LUMPUR. ltem Qty S/Price Amount Tax _",
+        "date": "27/01/2018",
+        "total": 1.26
+      }
+    },
+    {
+      "document_id": "0074",
+      "cer": 0.44894651539708263,
+      "wer": 0.6422018348623854,
+      "cer_aligned": 0.2851985559566787,
+      "wer_aligned": 0.5137614678899083,
+      "cer_norm": 0.6790923824959482,
+      "wer_norm": 0.8532110091743119,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "z 1@ O26 | .& ! SYARIKAT PERNIAGAAN GIN KEE (81109-A) NO 290, JALAN AIR PANAS, SETAPAK",
+        "address": "53200, KUALA LUMPUR. Doc No. * €$00013104 Date: 02/02/2018",
+        "date": "02/02/2018",
+        "total": 94.13
+      }
+    },
+    {
+      "document_id": "0075",
+      "cer": 0.09348441926345609,
+      "wer": 0.2153846153846154,
+      "cer_aligned": 0.046583850931677016,
+      "wer_aligned": 0.2153846153846154,
+      "cer_norm": 0.7762039660056658,
+      "wer_norm": 0.9692307692307692,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3180203 WESTERN EASTERN 42-46, JLN SULTAN AZLAN REG 26-02-2018 14:27 col KL 001 035857 CLR P.S A4/A3 1 No GST TA AMT RM7. 00 TAX INVOICE OF GSI",
+        "address": "STATIONERY SON. BHD SHAH 51200 KUALA LUMPUR S RM7. 42 GST 6% RMO. 42 GOODS SOLD ARE NOT, CASH RM7. 40",
+        "date": "26-02-2018",
+        "total": 7.42
+      }
+    },
+    {
+      "document_id": "0076",
+      "cer": 0.13994169096209913,
+      "wer": 0.2903225806451613,
+      "cer_aligned": 0.05396825396825397,
+      "wer_aligned": 0.25806451612903225,
+      "cer_norm": 0.8163265306122449,
+      "wer_norm": 1.0161290322580645,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "3180203 WESTERN EASTERN 42-46, JLN SULTAN AZLAN REG 26-02-2018 14:27 col KL 001 035857 CLR P.S A4/A3 1 No GST TA AMT RM7. 00 TAX INVOICE OF GSI",
+        "address": "STATIONERY SON. BHD SHAH 51200 KUALA LUMPUR S RM7. 42 GST 6% RMO. 42 GOODS SOLD ARE NOT, CASH RM7. 40",
+        "date": "26-02-2018",
+        "total": 7.42
+      }
+    },
+    {
+      "document_id": "0077",
+      "cer": 0.3663663663663664,
+      "wer": 0.4358974358974359,
+      "cer_aligned": 0.17792421746293247,
+      "wer_aligned": 0.3247863247863248,
+      "cer_norm": 0.7717717717717718,
+      "wer_norm": 0.8974358974358975,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "{4 Oo) Receipt #: _CS00310146 KEDAI BUKU NEW ACHEIVERS NO. 12 & 14, JALAN JINJANG 27/54",
+        "address": "(CO NO, SA0345444-K) TAMAN ALAM MEGAH, SEKSYEN 27 (GST) (GST) SR: CRE ASTAR LAMINATING FILM A4 100STS (Excluded GST) Sub Total : 40.00 Tax Code % Amount GST THANK YOU., 40400 SHAH ALAM, SELANGOR D. E. Discount : 4.00 SR 6 36,00 2.16, Total GST : 2.16 Total: 36.00 2.16, Rounding : -0.01, Total : 38.15, CASH : 50.00",
+        "date": "28/12/2017",
+        "total": 38.15
+      }
+    },
+    {
+      "document_id": "0078",
+      "cer": 0.4165477888730385,
+      "wer": 0.6470588235294118,
+      "cer_aligned": 0.2940251572327044,
+      "wer_aligned": 0.5462184873949579,
+      "cer_norm": 0.8673323823109843,
+      "wer_norm": 0.9915966386554622,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ASO ELECTRICAL TRADING SDN BHD NO 31G, JALAN SEPADU C 25/c",
+        "address": "1000131-k SECTION 26, TAMAN INDUSTRIES",
+        "date": "13/10/2017",
+        "total": 89.26
+      }
+    },
+    {
+      "document_id": "0079",
+      "cer": 0.4567307692307692,
+      "wer": 0.5945945945945946,
+      "cer_aligned": 0.12101063829787234,
+      "wer_aligned": 0.22972972972972974,
+      "cer_norm": 0.7451923076923077,
+      "wer_norm": 0.8513513513513513,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "— (EDAI BUKU NEW ACHEIVERS ~",
+        "address": "esl (CO NO. SA0345444-K) -i: USER Time: 10:22:00 THANK YOU. ei, | NO. 12 & 14, JALAN JINJANG 27/54 (GST) (GST), | TAMAN ALAM MEGAH, SEKSYEN 27 Qty RSP RSP Amount, | 40400 SHAH ALAM, SELANGOR D. E. 0320 3 3.20 3.39. «10.18, *",
+        "date": "15/09/2017",
+        "total": 2.72
+      }
+    },
+    {
+      "document_id": "0080",
+      "cer": 0.15140186915887852,
+      "wer": 0.29545454545454547,
+      "cer_aligned": 0.08471074380165289,
+      "wer_aligned": 0.26136363636363635,
+      "cer_norm": 0.6355140186915887,
+      "wer_norm": 0.7159090909090909,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TS TOOLS HARDWARE & RACHIRERT SOR DED RECEIPT #s CSOO032254 DATE: 21/03/2018 SALESPERSON +: TIME: 13:40:00 GOOUS SOLD ARE NOT RETURNABLE, ssi",
+        "address": "1151414-P CASHIER : USER THANK YOU., 59, JALAN BANDAR SATU, ITEK QTY = -U/P AMOUNT, PIISAT BANDAR PUCHONG (RM) (RM), 47160, PUCHONG, SELANGOR 2017 1 7.00 00",
+        "date": "21/03/2018",
+        "total": 0.42
+      }
+    },
+    {
+      "document_id": "0081",
+      "cer": 0.64,
+      "wer": 0.7525773195876289,
+      "cer_aligned": 0.3707627118644068,
+      "wer_aligned": 0.5257731958762887,
+      "cer_norm": 0.8685714285714285,
+      "wer_norm": 0.9278350515463918,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG Tax Invoice INV No.; 1049519 Cashier: Thandar Description Qty U.price Total TAX - Jeh (B) 2 X 2,20 4.40 SR 1x 2.20 2.20 SR 4x 0.20 0.80 SR",
+        "address": "002043319-W Date : 17-03-2018 15:22:52 Kopi (B) Cham (B) Take Away Total QTY: 8, No.2, Jalan Temenggung 19/9, 1 x 2,20 2,20 SR Tota] (Excluding GST): 9,07, Seksyen 9, Bandar Mahkota Cheras, GST payable (6%): 0,53, 43200 Cheras, Selangor Total (Inclusive of GST): 9.60, CASH : 9,60, SR (@ 6%) 9.07 0,53",
+        "date": "17-03-2018",
+        "total": 9.6
+      }
+    },
+    {
+      "document_id": "0082",
+      "cer": 0.46387832699619774,
+      "wer": 0.6,
+      "cer_aligned": 0.40169133192389006,
+      "wer_aligned": 0.5578947368421052,
+      "cer_norm": 0.7927756653992395,
+      "wer_norm": 0.8842105263157894,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG Tax Invoice INV No.: 1057981 Cashier: Thandar 1 x 2.20 2.20 SR Cham (B) Bunga Kekwa Take Away xX 0.20 0.60 SR GST Summary Amount(RM) — Tax(RM)",
+        "address": "002043319-W Date +: 23-03-2018 13:28:55 1x 2.20 2.20 SR Total QTY: 6 SR (@ 6%) 6,33 0.37, No.2, Jalan Temenggung 19/9, 1 x 1,70 1,70 SR Total (Excluding GST): 6,33, Seksyen 9, Bandar Mahkota Cheras, GST payable (6%): 0.37, 43200 Cheras, Selangor Total (Inclusive of GST): 6.70, CASH : 6,70",
+        "date": "23-03-2018",
+        "total": 6.7
+      }
+    },
+    {
+      "document_id": "0083",
+      "cer": 0.4564755838641189,
+      "wer": 0.675,
+      "cer_aligned": 0.4439252336448598,
+      "wer_aligned": 0.675,
+      "cer_norm": 0.7600849256900213,
+      "wer_norm": 0.8625,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG Tax Invoice INV No.: 1064260 Cashier: Thandar Cham (B) Take Away 2 x 0,20 0.40 SR",
+        "address": "002043319-W Date ; 21-03-2018 11:42:20 Total QTY: 4, No.2, Jalan Temenggung 19/9, Total (Excluding GST): 4,54, Seksyen 9, Bandar Mahkota Cheras, GST payable (6%); 0.26, 43200 Cheras, Selangor Total (Inclusive of GST): 4,80, CASH ; 4,80, SR (@ 6%) 4,54 0,26",
+        "date": "21-03-2018",
+        "total": 4.8
+      }
+    },
+    {
+      "document_id": "0084",
+      "cer": 0.4507042253521127,
+      "wer": 0.6136363636363636,
+      "cer_aligned": 0.4142538975501114,
+      "wer_aligned": 0.5909090909090909,
+      "cer_norm": 0.8028169014084507,
+      "wer_norm": 0.9318181818181818,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "RESTORAN WAN SHENG Tax Invoice 2 x 2.20 4,40 SR Cham (B) 1x 2.20 2.20 SR 3x 0.20 0,60 SR GST Summary Amount(RM) — Tax(RM)",
+        "address": "002043319-W INV No.: 1037698 Cashier: Nicole Take Away Total QTY: 6 SR (@ 6%) 6,81 0.39, No.2, Jalan Temenggung 19/9, Pate +: 10-03-2018 16:01:37 Tota] (Excluding GST): 6.81, Seksyen 9, Bandar Mahkota Cheras, GST payable (6%); 0.39, 43200 Cheras, Selangor Total (Inclusive of GST): 7,20, CASH : 7.20",
+        "date": "10-03-2018",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0085",
+      "cer": 0.4702127659574468,
+      "wer": 0.7375,
+      "cer_aligned": 0.4262295081967213,
+      "wer_aligned": 0.7125,
+      "cer_norm": 0.8659574468085106,
+      "wer_norm": 0.9875,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "| RESTORAN WAN SHENG Tax Invoice INV No.: 1032236 Cashier: Thandar Deser ip ion ‘aty U. price Total Ta Teh (B) Take Away 2x 4. 20 0.40 SR GST Summary Amount(RM) — Tax(RM)",
+        "address": "SR 002043319-W Date 07 “04- 201 18 14: a4 1 2 x 2.20 4.40 SR Tota] QTY: 4 (@ 6%) 4.54 0,26, No.2, Jalan Temenggung 19/9, Total (Excluding GST): 4.54, Seksyen 9, Bandar Mahkota Cheras, GST payable (6%): 0,26, 43200 Cheras, Selangor Total (Inclusive of GST): 4.80, CASH : 4,80",
+        "date": null,
+        "total": 4.8
+      }
+    },
+    {
+      "document_id": "0086",
+      "cer": 0.4535928143712575,
+      "wer": 0.6355140186915887,
+      "cer_aligned": 0.2961165048543689,
+      "wer_aligned": 0.514018691588785,
+      "cer_norm": 0.9116766467065869,
+      "wer_norm": 1.0654205607476634,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "KAISON FURNISHING SDN BHD ~ Them'Nose-S0000845° SR O6 17.64 1,06 18.70",
+        "address": "Lot No. L3-012, Level 3, ‘ GOODS SOLD ARE NON-CASH REFUNDABLE., ~ MyTOWN Shopping Centre, ._ EXCHANGE OF GOODS WITHIN 14 DAYS, Ne. 6, Jalan Cochrane, ACCOMPANIED BY ORIGINAL RECEIPT., Seksyen 90, 55100 Kuala Lumpur.",
+        "date": "25-03-18",
+        "total": 1.3
+      }
+    },
+    {
+      "document_id": "0087",
+      "cer": 0.4801864801864802,
+      "wer": 0.9,
+      "cer_aligned": 0.4054726368159204,
+      "wer_aligned": 0.8285714285714286,
+      "cer_norm": 0.8205128205128205,
+      "wer_norm": 1.0714285714285714,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "3-1708032 99 SPEED APT S/B (S195S7-+X) INVOICE NO = 1834B/102/T0058 SAFER Zb-03-18 WHA TLC BLAES CLEANER (PIN RMLG.80 = Total Salez (Inclusive G5T) RA 10,40 CHANGE RM 7.40 GOT Sumaare Amount (RH) Tax( RH) Trank You. Please come again vo Det Rte Ae #",
+        "address": "LOT P.T. Z@L1, JALAN ANESA, 2 FA 5.30 CASH RH | 20. Of gs 6h 1.00 Al Keen the invaice for applicable returns, THON BERYELEY, 44150 KLANG, SELANGOR, 4330 TN RENANGA",
+        "date": null,
+        "total": 7.4
+      }
+    },
+    {
+      "document_id": "0088",
+      "cer": 0.3238805970149254,
+      "wer": 0.49557522123893805,
+      "cer_aligned": 0.2752902155887231,
+      "wer_aligned": 0.48672566371681414,
+      "cer_norm": 0.5014925373134328,
+      "wer_norm": 0.6460176991150443,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "SIMPLIFIED TAX INVOICE 1188096-W",
+        "address": "AA PHARMACY RECEIPT #: C5S00123488 ae 29/01/2018 S=STANDARD RATED, Z= =7ERO RATED, SALESPERSON : C2 IME: 12:09:00",
+        "date": "29/01/2018",
+        "total": 46.2
+      }
+    },
+    {
+      "document_id": "0089",
+      "cer": 0.2902097902097902,
+      "wer": 0.46,
+      "cer_aligned": 0.19769673704414586,
+      "wer_aligned": 0.41,
+      "cer_norm": 0.8601398601398601,
+      "wer_norm": 0.98,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "ROCKU YAKINIKU 19/02/2018 7: 43 7001 A063975 pit 063975 RM i TEA | 3.00 3.00 T BUFFET DINNER (ADULT) 3 49,90 149.70 T GST Summary Amount Tax T:6% GST 171.27 10.28 Z:Zero Rated 0.00 So 00 Signature: __ a Thank you. Please come again ) A",
+        "address": "CPI ROCKU SCN. BHD. (1096317~-P) Csh: CASHIER Svr: BISWASH(ip aE TEA SUBTTL 155.70 Bill Close: 19:08:04, LOT F355/356/357, FIRST FLOOR, 6% GST 10.28, RAINFOREST ,1 UTAMA SHOPPING CENTRE, TOTAL 181.55, LEBUH BANDAR UTAMA, CASH 201,55, 47800 PETALING JAYA CHANGE 20.00",
+        "date": "19/02/2018",
+        "total": 181.55
+      }
+    },
+    {
+      "document_id": "0090",
+      "cer": 0.5690184049079755,
+      "wer": 0.7931034482758621,
+      "cer_aligned": 0.46115702479338844,
+      "wer_aligned": 0.7241379310344828,
+      "cer_norm": 0.848159509202454,
+      "wer_norm": 0.9655172413793104,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ALI BABA INTERNATIONAL SDN BHD(955950-H) Date +: 19-02-2018 14:19:38 2,50 2.50 SR Serv. Charge (10%): 2.04 Please Come Again",
+        "address": "Publika Shopping Gallery Cashier: CASHIER Chocolate nafflen \"alt Moor GST Payable: 1.35 -z, Lot 26-27,Level G2,Jin Dutamas 1, 1x 17.90 17.90 SR Total (Inclusive of GST): 23.79, Solaris Dutamas 50480 KL, Rounding Adj: 0.01",
+        "date": "19-02-2018",
+        "total": 23.79
+      }
+    },
+    {
+      "document_id": "0091",
+      "cer": 1.0,
+      "wer": 1.0,
+      "cer_aligned": 1.0,
+      "wer_aligned": 1.0,
+      "cer_norm": 1.0,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0092",
+      "cer": 0.4262589928057554,
+      "wer": 0.6346153846153846,
+      "cer_aligned": 0.2529182879377432,
+      "wer_aligned": 0.4519230769230769,
+      "cer_norm": 0.8273381294964028,
+      "wer_norm": 0.8942307692307693,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "POTTERS GARDEN SDN BHD GST",
+        "address": "(1153774-D) TABLE : O1 IN NO: G/OO0002268 ITEM AMOUNT Item Sold are Not Refundable & Exchangeable, Batu 11. Sg Buloh, 47000 Selangor. CASHIER: Administrator AAOO007 PLASTIC PLATE 1.00 SR",
+        "date": "04/01/2018",
+        "total": 539.8
+      }
+    },
+    {
+      "document_id": "0093",
+      "cer": 0.4530791788856305,
+      "wer": 0.6341463414634146,
+      "cer_aligned": 0.30448717948717946,
+      "wer_aligned": 0.5040650406504065,
+      "cer_norm": 0.8460410557184751,
+      "wer_norm": 0.9105691056910569,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "HENG KEE DELIGHTS BAK KUT TEH. DESCRIPTION AMOLNT TAX 2,00 X¥ 1,50 3.00 SR White Rice (B) 1.00 X 4.00 4.00 SR Chinese Tea/ Water Subtotal (GST Inel) 42.00 THANK YOU",
+        "address": "NO31, JALAN 3/62A, 2.00 X 17.00 34.00 SR Tofu (B) Voucher Discount 0.00 PLEASE COME AGAIN, BANDAR MENJALARA Bak Kut Teh Soup ( 2.00 X 0.50 1.00 SR Redeem Point Discount 0.00, KEPONG. 52100 KUALA LUMPUR Deposit 0.00, H/P : 016- SSEBSSS Total: RM 42.00",
+        "date": "04/01/2018",
+        "total": 42.0
+      }
+    },
+    {
+      "document_id": "0094",
+      "cer": 0.4510344827586207,
+      "wer": 0.7028985507246377,
+      "cer_aligned": 0.21973094170403587,
+      "wer_aligned": 0.5362318840579711,
+      "cer_norm": 0.8413793103448276,
+      "wer_norm": 1.0289855072463767,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "GREEN LANE PHARMACY SIN BHD 33 JLN BANGAU 1 ,KEPONG BARU, — $2100 REPONG KL",
+        "address": "BRN : 631002-! Inv No : 18-201641 1,00 X 6.90 6.00 z HRRERRRAEARRRRERREARA PAAR EAR R EERE ER CHANGE : 9.00 Re Of 8.50 Oct FARMASI ALPHA.COM, PATE =: 1/8/2018 9:42:41 AH 2)0984K NOFLUX TAR SONG 10 ; PAYMENT : > MASTER 34.80 2: fuel) 0.00 GOODS SOLE ARE NOT RETURNABLE, 2.00 X 4.51 F.01 & WHATSAPF NOs OLO3748122, S)9SS7H72102639 TRUPROFEN 400KG 10, 3.00 X 3.00 9.00 £, Ay9F54492002837K FEBRICOL -RX 10",
+        "date": "1/8/2018",
+        "total": 34.8
+      }
+    },
+    {
+      "document_id": "0095",
+      "cer": 0.29642857142857143,
+      "wer": 0.5700934579439252,
+      "cer_aligned": 0.15076335877862596,
+      "wer_aligned": 0.48598130841121495,
+      "cer_norm": 0.8732142857142857,
+      "wer_norm": 0.9439252336448598,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "MR. D.1.¥.(KUCHAT) SDN BHD CUSHION. 45*45CM PLAIN #S 9064525 1X 11.90 11,90 GST S@6% 11,23 0.67 ¥#—+---+--- eee Sew me 19-03-18 13; 09 “SHOt BO26 13 nooo 129969 EXCHANGE ARE ALLOWED WITHIN",
+        "address": "LOT 1851-A & 1851-B, JALAN KPB 6, total biel. GST ax RM i, 90 STRICTLY NO CASH REFUND., KAWASAN PERINDUSTRIAN BALAKONG, CASH RM 22.00, 43300 SERI KEMBANGAN, SELANGOR CHANGE RM 10.10, (GST ID No :000473792512) GST Summary Amt(RM) = Tax(RM), (TESCO MENJALARA KEPONG,HQ), - TAX INVOICE -",
+        "date": "19-03-18",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0096",
+      "cer": 0.5517241379310345,
+      "wer": 0.7906976744186046,
+      "cer_aligned": 0.44315992292870904,
+      "wer_aligned": 0.686046511627907,
+      "cer_norm": 0.9328493647912885,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "—— SS Gerbang Alaf Restaurants Sdn Bhd INV# 002511900167877 QTY ITEM TAL 2 ChocTop 4.90 1 McFlurryOreos 4.0 Thank You and Please Come Again",
+        "address": "(65351-M) ORD #41 -REG #19- 11/03/2018 14:31 | TakeOut Total (incl GST) 8,50, formerly known as Total Rounded 8.50, Golden Arches Restaurants Sdn Bhd Cash Tendered 10,00, Licensee of McDonald's Change 1.50, Level 6, Bangunan TH, Damansara Uptown3 TOTAL INCLUDES 6% GST 0.48, No.3, Jalan $$21/39,47409 Petaling Jaya",
+        "date": "11/03/2018",
+        "total": 8.5
+      }
+    },
+    {
+      "document_id": "0097",
+      "cer": 0.5293276108726752,
+      "wer": 0.6209677419354839,
+      "cer_aligned": 0.2552166934189406,
+      "wer_aligned": 0.3467741935483871,
+      "cer_norm": 0.8683834048640916,
+      "wer_norm": 0.9596774193548387,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "SAINT HEART PASTRY TMN SELAYANG JAYA, SIMPLIFIED TAX INVOICE CASH CHANGE 0.00 GST SUMMARY Tax (RM) GOODS SOLD ARE NOT RETURNABLE, THANK YOU. _ iste |",
+        "address": "(001980264-H) 68100 BATU CAVES, Receipt#: ©S00254837 Table: 46 TaxCode % Amt(RM) SR 6 7.74 0.46 RE-PRINT, 29,JLN SJ 17, SELANGOR Staff: AISHAH Date: 26/03/2018 Total: 7.74 0.46",
+        "date": "26/03/2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0098",
+      "cer": 0.39473684210526316,
+      "wer": 0.4186046511627907,
+      "cer_aligned": 0.3053435114503817,
+      "wer_aligned": 0.3798449612403101,
+      "cer_norm": 0.7368421052631579,
+      "wer_norm": 0.8217054263565892,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "KEDAI PAPAN YEW CHUAN LOT 276 JALAN BANTING",
+        "address": "(0005583085-K) 43800 DENGKIL, SELANGOR.",
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0099",
+      "cer": 0.35157318741450067,
+      "wer": 0.44360902255639095,
+      "cer_aligned": 0.25,
+      "wer_aligned": 0.38345864661654133,
+      "cer_norm": 0.8098495212038304,
+      "wer_norm": 0.8571428571428571,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "R KEDAI PAPAN YEW CHUAN LOT 276 JALAN BANTING",
+        "address": "(0005683085-K) 43800 DENGKIL, SELANGOR.",
+        "date": "21/03/2078",
+        "total": 144.16
+      }
+    }
+  ],
+  "finished_at": "2026-05-11T17:23:48.427832+00:00"
+}
