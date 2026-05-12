@@ -8,12 +8,18 @@
 > de UNIR. La numeración de figuras continúa en *Figura 3* y la de tablas en
 > *Tabla 8* (el documento actual llega hasta *Figura 2* y *Tabla 7*).
 >
-> Los números de la evaluación (apartado 4.3) provienen de la ejecución del
-> estudio de ablación sobre los primeros 100 documentos del *split* de test de
-> SROIE (`scripts/run_ablation_study.py`, salida en
-> `results/runs/ablation_100/`). Si finalmente se ejecuta sobre el *split*
-> completo (347 documentos) basta con regenerar las tablas a partir del nuevo
-> `ablation_results.csv`.
+> Los números de la evaluación (apartado 4.3) provienen de `scripts/run_ablation_study.py`.
+> Las **seis configuraciones basadas en Tesseract** se evaluaron sobre el *split*
+> de test completo (**347 documentos**; salida en `results/runs/ablation_347/`).
+> Las **cuatro configuraciones basadas en EasyOCR** no pudieron ejecutarse sobre
+> el *split* completo en el entorno disponible —EasyOCR (PyTorch) agota la RAM
+> (~7,7 GB) tras unos 150–180 documentos y el proceso es eliminado por el sistema
+> operativo (OOM)—, por lo que se reportan sobre el subconjunto de los **primeros
+> 100 documentos** (`results/runs/ablation_100/`). Esa diferencia de coste de
+> recursos entre Tesseract y EasyOCR se comenta como hallazgo en los apartados
+> 4.3.3 y 5.1; en las tablas, la columna *N* indica el tamaño de muestra de cada
+> fila. Si se dispusiera de más RAM (o de GPU), bastaría reejecutar el barrido
+> sobre los 347 y regenerar las tablas a partir del nuevo `ablation_results.csv`.
 
 ---
 
@@ -269,12 +275,12 @@ externos y solo se ejercitan en la evaluación experimental.
 #### 4.3.1. Protocolo experimental
 
 La evaluación se realiza sobre el *split* de test de la versión redistribuida de
-SROIE (`rth/sroie-2019-v2`, 347 documentos; las cifras de esta sección
-corresponden a los primeros **100** documentos de ese *split* — `LIMIT`
-configurable, regenerables sobre los 347 reejecutando el estudio). Cada
-documento se procesa con `scripts/run_ablation_study.py`, que para cada
-configuración recorre los documentos, persiste todos los intermedios y compara
-contra el ground truth del dataset:
+SROIE (`rth/sroie-2019-v2`, 347 documentos). Las configuraciones basadas en
+Tesseract se evalúan sobre los 347 documentos; las basadas en EasyOCR, sobre los
+primeros 100 (limitación de memoria del entorno, ver la nota inicial y el
+apartado 4.3.3). Cada documento se procesa con `scripts/run_ablation_study.py`,
+que para cada configuración recorre los documentos, persiste todos los
+intermedios y compara contra el ground truth del dataset:
 
 - **Ingestión.** Tasa de éxito = documentos procesados sin error / documentos
   totales.
@@ -302,86 +308,101 @@ Las configuraciones evaluadas conforman una rejilla en la que se varía un
 factor a la vez respecto de la configuración de referencia `baseline`
 (Tesseract `psm 6` + normalización solo de espacios + extractor de reglas):
 
-**Tabla 13. Configuraciones del estudio de ablación.**
+**Tabla 13. Configuraciones del estudio de ablación.** (*N* = documentos evaluados; ver nota inicial.)
 
-| Configuración | OCR | Normalización | Análisis semántico | Factor que aísla |
-|---------------|-----|---------------|--------------------|------------------|
-| `baseline` | Tesseract `psm 6` | espacios | reglas | referencia |
-| `easyocr_baseline` | EasyOCR | espacios | reglas | motor de OCR |
-| `tesseract_spacy` | Tesseract `psm 6` | espacios | spaCy NER | extractor (reglas → spaCy) |
-| `tesseract_transformers` | Tesseract `psm 6` | espacios | Transformers NER | extractor (reglas → Transformers) |
-| `easyocr_spacy` | EasyOCR | espacios | spaCy NER | OCR × extractor |
-| `easyocr_transformers` | EasyOCR | espacios | Transformers NER | OCR × extractor |
-| `ablation/no_normalization` | Tesseract `psm 6` | ninguna | reglas | normalización (vs. ninguna) |
-| `ablation/normalization_full` | Tesseract `psm 6` | espacios + artefactos + moneda | reglas | normalización (vs. completa) |
-| `ablation/tesseract_psm3` | Tesseract `psm 3` | espacios | reglas | modo de segmentación de Tesseract |
-| `strong` | EasyOCR | espacios + artefactos + moneda | reglas | mejor combinación |
+| Configuración | OCR | Normalización | Análisis semántico | Factor que aísla | N |
+|---------------|-----|---------------|--------------------|------------------|---|
+| `baseline` | Tesseract `psm 6` | espacios | reglas | referencia | 347 |
+| `ablation/no_normalization` | Tesseract `psm 6` | ninguna | reglas | normalización (vs. ninguna) | 347 |
+| `ablation/normalization_full` | Tesseract `psm 6` | espacios + artefactos + moneda | reglas | normalización (vs. completa) | 347 |
+| `ablation/tesseract_psm3` | Tesseract `psm 3` | espacios | reglas | modo de segmentación de Tesseract | 347 |
+| `tesseract_spacy` | Tesseract `psm 6` | espacios | spaCy NER | extractor (reglas → spaCy) | 347 |
+| `tesseract_transformers` | Tesseract `psm 6` | espacios | Transformers NER | extractor (reglas → Transformers) | 347 |
+| `easyocr_baseline` | EasyOCR | espacios | reglas | motor de OCR | 100 |
+| `easyocr_spacy` | EasyOCR | espacios | spaCy NER | OCR × extractor | 100 |
+| `easyocr_transformers` | EasyOCR | espacios | Transformers NER | OCR × extractor | 100 |
+| `strong` | EasyOCR | espacios + artefactos + moneda | reglas | mejor combinación | 100 |
 
 #### 4.3.2. Resultados de ingestión
 
 `ImageIngester` carga la imagen, registra sus dimensiones y la envuelve en el
-contrato sin preprocesado. Sobre los 100 documentos del *split* de test la tasa
-de éxito de ingestión es del **100 %** en todas las configuraciones: ningún
-documento falla en esta etapa ni en ninguna posterior (0 fallos de *pipeline*),
-lo que confirma que el cuello de botella del sistema no está en la carga del
-documento sino en el OCR y, sobre todo, en la extracción semántica.
+contrato sin preprocesado. Sobre los 347 documentos del *split* de test la tasa
+de éxito de ingestión es del **100 %** (0 fallos), y tampoco se produce ningún
+fallo de *pipeline* en las etapas posteriores en ninguna de las configuraciones
+basadas en Tesseract. (Las configuraciones basadas en EasyOCR completan sin error
+los 100 documentos sobre los que se evaluaron; el único fallo observado en todo
+el estudio es la imposibilidad de ejecutar EasyOCR sobre los 347 documentos por
+agotamiento de memoria —no es un fallo de un documento concreto sino del proceso
+completo, ver 4.3.3.) En conjunto, el cuello de botella del sistema no está en la
+carga del documento sino en el OCR y, sobre todo, en la extracción semántica.
 
 #### 4.3.3. Resultados de OCR y de la etapa de normalización
 
 La Tabla 14 recoge las métricas de OCR (que dependen del motor y su
 configuración, no del extractor semántico, por lo que se reportan una vez por
-configuración de OCR) y el efecto de la normalización.
+configuración de OCR) y el efecto de la normalización. La columna *N* indica el
+tamaño de muestra (347 para Tesseract, 100 para EasyOCR; ver nota inicial).
 
-**Tabla 14. Métricas de OCR y de normalización (100 documentos del test de SROIE).**
+**Tabla 14. Métricas de OCR y de normalización en el test de SROIE.**
 
-| Config. de OCR / normalización | CER (página) | WER (página) | CER (regiones) | WER (regiones) | CER del texto normalizado | Δ CER (norm − OCR) | Δ WER (norm − OCR) |
-|---|---|---|---|---|---|---|---|
-| Tesseract `psm 6` — sin normalización | 0,433 | 0,658 | **0,323** | 0,530 | 0,477 | +0,044 | +0,034 |
-| Tesseract `psm 6` — normalización de espacios (`baseline`) | 0,433 | 0,658 | 0,323 | 0,530 | 0,477 | +0,044 | +0,034 |
-| Tesseract `psm 6` — normalización completa | 0,433 | 0,658 | 0,323 | 0,530 | 0,477 | +0,044 | +0,033 |
-| Tesseract `psm 3` — normalización de espacios | 0,454 | 0,635 | 0,346 | 0,547 | 0,804 | +0,351 | +0,285 |
-| EasyOCR — normalización de espacios | **0,414** | 0,698 | 0,343 | 0,655 | 0,411 | −0,003 | 0,000 |
-| EasyOCR — normalización completa (`strong`) | 0,414 | 0,698 | 0,343 | 0,655 | 0,407 | −0,007 | −0,016 |
+| Config. de OCR / normalización | N | CER (página) | WER (página) | CER (regiones) | WER (regiones) | CER del texto normalizado | Δ CER (norm − OCR) | Δ WER (norm − OCR) |
+|---|---|---|---|---|---|---|---|---|
+| Tesseract `psm 6` — sin normalización | 347 | 0,471 | 0,707 | **0,354** | 0,561 | 0,517 | +0,046 | +0,036 |
+| Tesseract `psm 6` — normalización de espacios (`baseline`) | 347 | 0,471 | 0,707 | 0,354 | 0,561 | 0,517 | +0,046 | +0,036 |
+| Tesseract `psm 6` — normalización completa | 347 | 0,471 | 0,707 | 0,354 | 0,561 | 0,518 | +0,046 | +0,039 |
+| Tesseract `psm 3` — normalización de espacios | 347 | 0,507 | 0,699 | 0,381 | 0,582 | 0,848 | +0,341 | +0,282 |
+| EasyOCR — normalización de espacios | 100 | **0,414** | 0,698 | 0,343 | 0,655 | 0,411 | −0,003 | 0,000 |
+| EasyOCR — normalización completa (`strong`) | 100 | 0,414 | 0,698 | 0,343 | 0,655 | 0,407 | −0,007 | −0,016 |
 
-*Fuente: elaboración propia a partir de `results/runs/ablation_100/ablation_results.csv`.*
+*Fuente: elaboración propia a partir de `results/runs/ablation_347/ablation_results.csv` (filas Tesseract) y `results/runs/ablation_100/` (filas EasyOCR).*
 
 Lecturas principales:
 
 - **Ningún motor alcanza el umbral CER < 15 %.** El mejor CER alineado por
-  regiones es 0,323 (Tesseract `psm 6`); el mejor CER de página completa es
-  0,414 (EasyOCR). EasyOCR mejora ligeramente el CER de página completa respecto
-  a Tesseract (0,414 vs. 0,433), pero su WER es peor (0,698 vs. 0,658) y su CER
-  alineado es prácticamente igual. La distancia respecto al 15 % es grande y se
-  atribuye a tres causas, todas reconocidas: (i) **la ingestión no aplica
-  preprocesado de imagen** —binarización adaptativa, corrección de inclinación,
-  eliminación de ruido—, identificado en el apartado 2.2.2 como determinante de
-  la calidad del OCR sobre documentos degradados, y SROIE contiene precisamente
-  recibos en papel térmico, arrugados o con tipografías estilizadas; (ii) los
-  motores se usan en su **configuración por defecto sin ajuste** ni *ensembling*;
-  y (iii) el **protocolo de evaluación es más estricto** que el oficial de SROIE
-  Task-1 (que evalúa regiones detectadas con emparejamiento por IoU sobre
-  sistemas con detección dedicada, y cuyo *leaderboard* —del orden del 94–97 %
-  de F-measure, ≈ 3–6 % de CER— refleja ese montaje específico, no una llamada a
-  un motor «de fábrica»).
+  regiones es 0,354 (Tesseract `psm 6`, 347 docs); el mejor CER de página
+  completa es 0,414 (EasyOCR, 100 docs). En el subconjunto común de 100
+  documentos los dos motores rinden de forma muy parecida (Tesseract `psm 6`:
+  CER de página 0,433 / alineado 0,323; EasyOCR: 0,414 / 0,343), así que el
+  cambio de motor no acerca el resultado al objetivo. La distancia respecto al
+  15 % es grande y se atribuye a tres causas, todas reconocidas: (i) **la
+  ingestión no aplica preprocesado de imagen** —binarización adaptativa,
+  corrección de inclinación, eliminación de ruido—, identificado en el apartado
+  2.2.2 como determinante de la calidad del OCR sobre documentos degradados, y
+  SROIE contiene precisamente recibos en papel térmico, arrugados o con
+  tipografías estilizadas; (ii) los motores se usan en su **configuración por
+  defecto sin ajuste** ni *ensembling*; y (iii) el **protocolo de evaluación es
+  más estricto** que el oficial de SROIE Task-1 (que evalúa regiones detectadas
+  con emparejamiento por IoU sobre sistemas con detección dedicada, y cuyo
+  *leaderboard* —del orden del 94–97 % de F-measure, ≈ 3–6 % de CER— refleja ese
+  montaje específico, no una llamada a un motor «de fábrica»).
+- **El coste de recursos del motor de OCR es muy distinto.** Tesseract procesó
+  los 347 documentos con una huella de memoria inferior a 1 GB y unos pocos
+  minutos por configuración; EasyOCR (PyTorch) no llegó a completar los 347 en el
+  entorno de ~7,7 GB de RAM (el proceso se agota tras ~150–180 documentos y el
+  sistema operativo lo elimina), de ahí que sus cifras se reporten sobre los
+  primeros 100. Este contraste es relevante para el criterio de «ejecución local»
+  del apartado 3.3.4 y matiza la elección de motor del ADR-002: la mayor
+  robustez de EasyOCR frente al ruido (apartado 2.2.1) viene con un coste de
+  cómputo que puede ser prohibitivo en hardware modesto.
 - **El modo de segmentación de Tesseract importa.** `psm 6` (bloque único,
   adecuado para recibos) es mejor que `psm 3` (segmentación automática
-  multibloque) en todas las métricas de OCR, y la diferencia se amplifica aguas
-  abajo (apartado 4.3.4): `psm 3` fragmenta la página en varios bloques cuyos
-  números de línea se reinician, lo que hace que la agrupación de palabras en
-  segmentos —que actualmente se basa solo en el identificador de línea— mezcle
-  líneas de bloques distintos; de ahí el CER del texto normalizado de 0,804 con
-  `psm 3` (frente a 0,477 con `psm 6`). Es una limitación conocida de la etapa
-  de normalización (ver apartado 5.2) y un motivo añadido para fijar `psm 6` como
-  configuración de referencia.
+  multibloque) en todas las métricas de OCR (CER alineado 0,354 vs. 0,381), y la
+  diferencia se amplifica aguas abajo (apartado 4.3.4): `psm 3` fragmenta la
+  página en varios bloques cuyos números de línea se reinician, lo que hace que
+  la agrupación de palabras en segmentos —que actualmente se basa solo en el
+  identificador de línea— mezcle líneas de bloques distintos; de ahí el CER del
+  texto normalizado de 0,848 con `psm 3` (frente a 0,517 con `psm 6`). Es una
+  limitación conocida de la etapa de normalización (ver apartado 5.2) y un motivo
+  añadido para fijar `psm 6` como configuración de referencia.
 - **El efecto de la normalización sobre el CER es nulo o ligeramente negativo.**
-  Con Tesseract `psm 6` el CER del texto normalizado es ~0,044 peor que el del
+  Con Tesseract `psm 6` el CER del texto normalizado es ~0,046 peor que el del
   texto del OCR, porque la reagrupación de palabras en líneas por identificador
   de línea produce un orden de lectura algo distinto al de las regiones del
   ground truth; con EasyOCR la diferencia es despreciable (−0,003 a −0,007). Es
   más: las tres variantes de normalización con Tesseract `psm 6` —ninguna,
   espacios, y espacios + correcciones de artefactos + homogeneización de
-  importes— dan exactamente el mismo CER (0,433), el mismo CER normalizado
-  (0,477) y, como se verá, el mismo F1 semántico. Las correcciones implementadas
+  importes— dan exactamente el mismo CER (0,471), el mismo CER normalizado
+  (≈0,517) y, como se verá, el mismo F1 semántico. Las correcciones implementadas
   son individualmente demasiado infrecuentes en los recibos de SROIE para mover
   las métricas a nivel de corpus, y la homogeneización de importes no afecta al
   extractor de reglas, que ya acepta el separador decimal coma. El valor real de
@@ -394,82 +415,91 @@ Lecturas principales:
 #### 4.3.4. Resultados del análisis semántico y estudio de ablación
 
 La Tabla 15 recoge la precisión, cobertura y F1 por campo y la media (`macro_f1`)
-de cada configuración. (Las tres variantes de normalización dan idéntico
-resultado, por lo que se reporta una sola fila «Tesseract `psm 6` + reglas».)
+de cada configuración. (Las tres variantes de normalización con Tesseract `psm 6`
+dan idéntico resultado, por lo que se reportan en una sola fila.) La columna *N*
+indica el tamaño de muestra.
 
-**Tabla 15. Métricas de análisis semántico por configuración (100 documentos del test de SROIE; F1 por campo y macro-F1).**
+**Tabla 15. Métricas de análisis semántico por configuración (test de SROIE; F1 por campo y macro-F1).**
 
-| Configuración | empresa | dirección | fecha | total | **macro-F1** |
-|---|---|---|---|---|---|
-| Tesseract `psm 6` + reglas (`baseline`; idéntico con/sin normalización) | 0,442 | 0,313 | 0,836 | 0,562 | **0,538** |
-| EasyOCR + reglas (`easyocr_baseline`) | 0,550 | 0,320 | 0,910 | 0,307 | **0,522** |
-| EasyOCR + normalización completa + reglas (`strong`) | 0,550 | 0,320 | 0,910 | 0,305 | **0,521** |
-| Tesseract `psm 6` + spaCy NER | 0,053 | 0,000 | 0,825 | 0,426 | 0,326 |
-| EasyOCR + spaCy NER | 0,087 | 0,000 | 0,889 | 0,368 | 0,336 |
-| Tesseract `psm 6` + Transformers NER | 0,021 | 0,000 | 0,825 | 0,551 | 0,350 |
-| EasyOCR + Transformers NER | 0,021 | 0,023 | 0,900 | 0,307 | 0,312 |
-| Tesseract `psm 3` + reglas | 0,020 | 0,000 | 0,849 | 0,560 | 0,357 |
+| Configuración | N | empresa | dirección | fecha | total | **macro-F1** |
+|---|---|---|---|---|---|---|
+| Tesseract `psm 6` + reglas (`baseline`; idéntico con/sin normalización) | 347 | 0,366 | 0,256 | 0,772 | 0,618 | **0,503** |
+| Tesseract `psm 6` + spaCy NER | 347 | 0,064 | 0,000 | 0,769 | 0,350 | 0,296 |
+| Tesseract `psm 6` + Transformers NER | 347 | 0,030 | 0,003 | 0,769 | 0,599 | 0,350 |
+| Tesseract `psm 3` + reglas | 347 | 0,018 | 0,000 | 0,759 | 0,466 | 0,310 |
+| EasyOCR + reglas (`easyocr_baseline`) | 100 | 0,550 | 0,320 | 0,910 | 0,307 | 0,522 |
+| EasyOCR + normalización completa + reglas (`strong`) | 100 | 0,550 | 0,320 | 0,910 | 0,305 | 0,521 |
+| EasyOCR + spaCy NER | 100 | 0,087 | 0,000 | 0,889 | 0,368 | 0,336 |
+| EasyOCR + Transformers NER | 100 | 0,021 | 0,023 | 0,899 | 0,307 | 0,312 |
+| *(referencia)* Tesseract `psm 6` + reglas, sobre los mismos 100 docs | 100 | 0,442 | 0,313 | 0,836 | 0,562 | 0,538 |
 
-*Fuente: elaboración propia a partir de `results/runs/ablation_100/`. Comparación: empresa y dirección con `fuzzy_match` (tolerancia 0,15 y 0,20); fecha con `date_match`; total con `numeric_match`.*
+*Fuente: elaboración propia a partir de `results/runs/ablation_347/` (filas N = 347) y `results/runs/ablation_100/` (filas N = 100; la última fila repite `baseline` sobre el subconjunto de 100 para comparar el motor de OCR a igualdad de muestra). Comparación por campo: empresa y dirección con `fuzzy_match` (tolerancia 0,15 y 0,20); fecha con `date_match`; total con `numeric_match`.*
 
-Estudio de ablación —contribución de cada componente, variando un factor a la
-vez respecto de `baseline` (`macro_f1` = 0,538):
+Estudio de ablación —contribución de cada componente. Para los factores cuyo
+extremo es una configuración de Tesseract, la comparación se hace sobre los 347
+documentos partiendo de `baseline` (`macro_f1` = 0,503); para el factor «motor de
+OCR» se usa el subconjunto común de 100 documentos.
 
-- **Extractor semántico** (Tesseract `psm 6` fijo). Es el factor más
+- **Extractor semántico** (Tesseract `psm 6`, 347 docs). Es el factor más
   determinante. Sustituir el extractor de reglas por spaCy NER hace caer el
-  `macro_f1` a 0,326 (Δ −0,21) y por Transformers NER a 0,350 (Δ −0,19). El
-  desplome se concentra en `empresa` (0,44 → 0,05 con spaCy, → 0,02 con
-  Transformers) y `dirección` (0,31 → 0,00 en ambos): los modelos NER de
-  propósito general —`en_core_web_sm`, entrenado sobre texto general;
-  `dslim/bert-base-NER`, sobre noticias— no transfieren a la cabecera de un
-  ticket OCR, donde la razón social y la dirección no se parecen a las entidades
-  `ORG`/`GPE`/`LOC` de sus corpus de entrenamiento. Sí mantienen un rendimiento
-  razonable en `fecha` (0,82–0,90, gracias al patrón numérico de respaldo) y, el
-  de Transformers, en `total` (0,55, idéntico al de reglas porque comparte la
-  heurística determinista). Conclusión: para los campos de SROIE, sobre texto
-  OCR y sin ajuste fino, un extractor de reglas ajustado al dominio supera con
+  `macro_f1` de 0,503 a 0,296 (Δ −0,21) y por Transformers NER a 0,350 (Δ −0,15).
+  El desplome se concentra en `empresa` (0,37 → 0,06 con spaCy, → 0,03 con
+  Transformers) y `dirección` (0,26 → 0,00 con spaCy, → 0,003 con Transformers):
+  los modelos NER de propósito general —`en_core_web_sm`, entrenado sobre texto
+  general; `dslim/bert-base-NER`, sobre noticias— no transfieren a la cabecera de
+  un ticket OCR, donde la razón social y la dirección no se parecen a las
+  entidades `ORG`/`GPE`/`LOC` de sus corpus de entrenamiento. Sí mantienen el
+  rendimiento en `fecha` (≈0,77, gracias al patrón numérico de respaldo) y, el de
+  Transformers, en `total` (0,60, casi idéntico al de reglas porque comparte la
+  heurística determinista). Conclusión: para los campos de SROIE, sobre texto OCR
+  y sin ajuste fino, un extractor de reglas ajustado al dominio supera con
   claridad a un NER preentrenado genérico —resultado coherente con la literatura
   (Chiticariu et al., 2013; Xu et al., 2024) y que motiva el ajuste fino de un
   modelo *layout-aware* como línea futura.
-- **Motor de OCR** (extractor de reglas fijo). Pasar de Tesseract `psm 6` a
-  EasyOCR cambia poco el `macro_f1` (0,538 → 0,522, Δ −0,02) pero redistribuye
-  el rendimiento por campo: EasyOCR mejora `empresa` (0,44 → 0,55) y `fecha`
-  (0,84 → 0,91) —su mejor reconocimiento de la cabecera— pero empeora mucho
-  `total` (0,56 → 0,31), porque la reconstrucción de líneas por agrupación
-  vertical de centros desordena con frecuencia la zona inferior del recibo,
-  donde aparece la línea «TOTAL: …». `dirección` apenas varía (0,31 → 0,32):
-  ningún motor lo extrae bien.
-- **Normalización** (Tesseract `psm 6` + reglas fijos). Efecto **nulo**: las
-  tres variantes (ninguna / espacios / completa) dan `macro_f1` = 0,538 y los
+- **Motor de OCR** (extractor de reglas, 100 docs comunes). A igualdad de muestra,
+  Tesseract `psm 6` (`macro_f1` 0,538) y EasyOCR (0,522) rinden de forma parecida
+  (Δ −0,016), pero redistribuyen el rendimiento por campo: EasyOCR mejora
+  `empresa` (0,44 → 0,55) y `fecha` (0,84 → 0,91) —mejor reconocimiento de la
+  cabecera— pero empeora mucho `total` (0,56 → 0,31), porque la reconstrucción de
+  líneas por agrupación vertical de centros desordena con frecuencia la zona
+  inferior del recibo, donde aparece la línea «TOTAL: …». `dirección` apenas
+  varía (0,31 → 0,32): ningún motor lo extrae bien. (Sobre los 347, Tesseract
+  `psm 6` + reglas obtiene 0,503; no hay cifra de EasyOCR a 347 por la limitación
+  de memoria descrita en 4.3.3.)
+- **Normalización** (Tesseract `psm 6` + reglas, 347 docs). Efecto **nulo**: las
+  tres variantes (ninguna / espacios / completa) dan `macro_f1` = 0,503 y los
   mismos F1 por campo. Como se explicó en 4.3.3, las correcciones son demasiado
   infrecuentes y no tocan las anclas del extractor de reglas.
-- **Modo de segmentación de Tesseract** (extractor de reglas fijo). Pasar de
-  `psm 6` a `psm 3` hunde el `macro_f1` a 0,357 (Δ −0,18): `empresa` cae a 0,02
-  y `dirección` a 0,00, porque la fragmentación multibloque rompe la
+- **Modo de segmentación de Tesseract** (extractor de reglas, 347 docs). Pasar de
+  `psm 6` a `psm 3` hunde el `macro_f1` de 0,503 a 0,310 (Δ −0,19): `empresa` cae
+  a 0,02 y `dirección` a 0,00, porque la fragmentación multibloque rompe la
   segmentación por líneas y deja sin anclas válidas al extractor (`fecha` y
   `total`, que no dependen de la estructura de cabecera, se mantienen). Es la
   evidencia más clara de que la configuración de una etapa «sencilla» puede
   determinar el rendimiento global, lo que justifica exponerla como punto de
   ablación.
-- **Mejor configuración.** El máximo `macro_f1` (0,538) lo obtiene la
-  configuración de referencia `baseline` (Tesseract `psm 6` + normalización de
-  espacios + extractor de reglas). `strong` (EasyOCR + normalización completa +
-  reglas) queda ligeramente por debajo (0,521) por la regresión en `total`. Es
-  decir, en este sistema y sobre SROIE, la combinación más simple es también la
-  mejor; las piezas más sofisticadas (NER preentrenado, OCR profundo) no aportan
-  netamente sin ajuste al dominio.
+- **Mejor configuración.** Sobre el *split* completo (347), el máximo `macro_f1`
+  (0,503) lo obtiene la configuración de referencia `baseline` (Tesseract `psm 6`
+  + normalización de espacios + extractor de reglas). Sobre el subconjunto de 100,
+  `baseline` también es la mejor (0,538), por delante de `easyocr_baseline` (0,522)
+  y de `strong` (0,521; este último queda ligeramente por debajo por la regresión
+  en `total`). Es decir, en este sistema y sobre SROIE, la combinación más simple
+  es también la mejor; las piezas más sofisticadas (NER preentrenado, OCR
+  profundo) no aportan netamente sin ajuste al dominio.
 
 #### 4.3.5. Síntesis de la evaluación
 
 De los dos umbrales cuantitativos del apartado 3.2, **no se alcanza ninguno con
-las configuraciones evaluadas «de fábrica»**: el mejor CER (alineado por
-regiones) es 0,323, frente al objetivo < 0,15; y el mejor `macro_f1` es 0,538,
-frente al objetivo > 0,75 —aunque el campo `fecha` sí lo supera holgadamente en
-todas las configuraciones (0,82–0,91)—. El sistema cumple plenamente, en cambio,
-el resto de la métrica de éxito del OE3 (Tabla 4): evaluación granular por etapa
-y *deltas cuantificados por módulo* (sección 4.3.4). La interpretación de este
-resultado y su encaje con el grado de consecución del objetivo general se
-desarrollan en el apartado 5.1.
+las configuraciones evaluadas «de fábrica»**: el mejor CER alineado por regiones
+es 0,354 sobre el *split* completo (0,323 sobre los 100 documentos), frente al
+objetivo < 0,15; y el mejor `macro_f1` es 0,503 sobre los 347 (0,538 sobre los
+100), frente al objetivo > 0,75. El único campo que alcanza el umbral por F1 es
+`fecha` —y por poco: 0,77 con Tesseract `psm 6` + reglas sobre los 347, 0,91 con
+EasyOCR sobre los 100—. El sistema cumple plenamente, en cambio, el resto de la
+métrica de éxito del OE3 (Tabla 4): evaluación granular por etapa y *deltas
+cuantificados por módulo* (sección 4.3.4). La interpretación de este resultado y
+su encaje con el grado de consecución del objetivo general se desarrollan en el
+apartado 5.1.
 
 ---
 
@@ -505,14 +535,15 @@ forma granular por etapa —CER/WER (página completa y alineado por regiones) e
 OCR; Δ CER/WER en normalización; precisión/cobertura/F1 por campo y agregado en
 análisis semántico— y se ejecutó un estudio de ablación que cuantifica el
 impacto de cada componente (Tablas 14–15). En cuanto a los umbrales del apartado
-3.2: el mejor `macro_f1` obtenido es **0,538** (configuración `baseline`),
-inferior al objetivo > 0,75 —si bien el campo `fecha` lo supera en todas las
-configuraciones, con F1 entre 0,82 y 0,91—; y el mejor CER alineado por regiones
-es **0,323** (Tesseract `psm 6`), muy por encima del objetivo < 0,15. *Objetivo
-alcanzado en cuanto a la evaluación granular por etapa y al estudio de ablación
-con deltas por módulo; los dos umbrales cuantitativos no se alcanzan con las
-configuraciones «de fábrica» evaluadas y se analizan como limitación en el
-OE4.*
+3.2: el mejor `macro_f1` obtenido es **0,503** sobre el *split* de test completo
+(347 docs, configuración `baseline`; **0,538** sobre el subconjunto de 100),
+inferior al objetivo > 0,75 —el único campo que alcanza el umbral es `fecha`, con
+F1 ≈ 0,77 sobre los 347 y hasta 0,91 con EasyOCR sobre los 100—; y el mejor CER
+alineado por regiones es **0,354** sobre los 347 (Tesseract `psm 6`; 0,323 sobre
+los 100), muy por encima del objetivo < 0,15. *Objetivo alcanzado en cuanto a la
+evaluación granular por etapa y al estudio de ablación con deltas por módulo; los
+dos umbrales cuantitativos no se alcanzan con las configuraciones «de fábrica»
+evaluadas y se analizan como limitación en el OE4.*
 
 **OE4 (análisis crítico).** Las principales limitaciones identificadas son:
 (i) *de OCR*: la ingestión no aplica preprocesado de imagen (binarización,
@@ -531,7 +562,12 @@ transferibilidad; (iii) *metodológicas*: los extractores NER se usan
 preentrenados sin ajuste fino, lo que penaliza especialmente a empresa y
 dirección; y la confianza de los campos extraídos es por ahora heurística (no
 deriva de la confianza del OCR), y `source_segments` no se rellena, de modo que
-la trazabilidad campo→segmento prevista en el contrato es parcial.
+la trazabilidad campo→segmento prevista en el contrato es parcial; (iv) *de
+recursos / reproducibilidad*: EasyOCR (PyTorch) no pudo ejecutarse sobre el
+*split* de test completo en el entorno disponible (~7,7 GB de RAM) por
+agotamiento de memoria, por lo que sus cuatro configuraciones se reportan sobre
+los primeros 100 documentos en lugar de los 347; las comparaciones que implican
+al motor de OCR se hacen, por tanto, a igualdad de muestra sobre ese subconjunto.
 
 Sobre la pregunta de investigación —cómo debe diseñarse una arquitectura
 software modular que permita evaluar de forma granular cada etapa y alcanzar
@@ -540,12 +576,13 @@ módulos con contratos JSON versionados *sí* permite la evaluación aislada por
 etapa y el estudio de ablación, hasta el punto de poder atribuir cada error a una
 etapa concreta y cuantificar la contribución de cada componente —el estudio de
 ablación revela, por ejemplo, que el extractor semántico es el factor dominante
-(ΔF1 ≈ −0,20 al sustituir el extractor de reglas por un NER preentrenado
+(ΔF1 ≈ −0,21 al sustituir el extractor de reglas por un NER preentrenado
 genérico), que el modo de segmentación del OCR es crítico para los campos de
-cabecera (ΔF1 ≈ −0,18 de `psm 6` a `psm 3`), y que la normalización por reglas
+cabecera (ΔF1 ≈ −0,19 de `psm 6` a `psm 3`), y que la normalización por reglas
 tiene efecto nulo sobre las métricas de SROIE—; y (b) los umbrales cuantitativos
-del apartado 3.2 **no se alcanzan** con componentes «de fábrica» (CER ≈ 0,32
-frente a < 0,15; `macro_f1` ≈ 0,54 frente a > 0,75, salvo el campo `fecha`),
+del apartado 3.2 **no se alcanzan** con componentes «de fábrica» (CER alineado
+≈ 0,35 sobre los 347 y ≈ 0,32 sobre los 100, frente a < 0,15; `macro_f1` ≈ 0,50
+sobre los 347 y ≈ 0,54 sobre los 100, frente a > 0,75, salvo el campo `fecha`),
 siendo el preprocesado de imagen en la ingestión y el ajuste fino de un modelo
 *layout-aware* en el análisis semántico las dos palancas con mayor margen de
 mejora, en coherencia con lo revisado en el Capítulo 2. Esta brecha no
@@ -612,3 +649,13 @@ Priorizadas por impacto esperado sobre el rendimiento del pipeline:
    esperado: comparabilidad)*. Incorporar el emparejamiento por IoU sobre
    regiones detectadas para reportar cifras directamente comparables con el
    leaderboard, además del CER alineado por regiones ya implementado.
+
+7. **Evaluación a escala completa de los motores pesados** *(impacto esperado:
+   robustez de las conclusiones)*. Añadir al evaluador la posibilidad de procesar
+   el *split* por lotes con reinicio del proceso entre lotes (y/o liberar
+   explícitamente el modelo de PyTorch entre configuraciones) para que EasyOCR
+   —y, en el futuro, modelos aún más pesados— puedan evaluarse sobre los 347
+   documentos en hardware con memoria limitada; alternativamente, ejecutar esos
+   motores en una máquina con GPU. Mientras tanto, las cuatro configuraciones con
+   EasyOCR de este trabajo se reportan sobre los primeros 100 documentos
+   (apartado 4.3.3).
