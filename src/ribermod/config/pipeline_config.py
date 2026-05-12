@@ -45,6 +45,7 @@ from ribermod.semantic.base import SemanticAnalyzer
 from ribermod.semantic.llm_extractor import LlmExtractor
 from ribermod.semantic.regex_extractor import RegexExtractor
 from ribermod.semantic.spacy_ner import SpacyNerExtractor
+from ribermod.semantic.transformers_ner import TransformersNerExtractor
 
 
 # Central registry of available implementations per stage. Adding a new
@@ -65,6 +66,7 @@ REGISTRY: dict[str, dict[str, type]] = {
     "semantic": {
         "regex_extractor": RegexExtractor,
         "spacy_ner": SpacyNerExtractor,
+        "transformers_ner": TransformersNerExtractor,
         "llm_extractor": LlmExtractor,
     },
 }

@@ -7,21 +7,30 @@ truth, and writes:
 
 * one ``<run_id>.json`` per configuration with the aggregate metrics, the
   per-field precision/recall/F1 and a compact per-document breakdown;
-* a consolidated ``ablation_results.csv`` (one row per configuration) with
-  OCR CER/WER and per-field F1, ready for import into an analysis notebook.
+* a consolidated ``ablation_results.csv`` (one row per configuration), ready
+  for import into an analysis notebook.
 
 Metrics
 -------
-* **OCR**: corpus-level CER and WER, comparing the OCR stage's ``full_text``
-  against the SROIE box ground truth (``<split>/box/<id>.{csv,txt}``).
+* **Ingestion**: parse success rate (successful / total documents).
+* **OCR**:
+    - ``cer`` / ``wer``         — naive full-page CER/WER: the SROIE box
+      transcripts joined by newline vs. the OCR stage's ``full_text``.
+    - ``cer_aligned`` / ``wer_aligned`` — region-aligned CER/WER closer to the
+      SROIE Task-1 protocol: each box ground-truth region is matched to the OCR
+      words whose centre falls inside it, and the error is aggregated over
+      ground-truth regions. This factors out full-page reading-order
+      mismatches and is the headline OCR-quality number.
+* **Normalization**: ``cer_norm`` / ``wer_norm`` — same naive metric computed
+  on the *normalized* text, plus the deltas ``cer_norm - cer`` and
+  ``wer_norm - wer`` (negative = the normalization step reduced the error).
 * **Semantic**: precision / recall / F1 per SROIE field (company, address,
-  date, total) and their macro-average, comparing the extracted fields
-  against ``<split>/key/<id>.json``. Matching is field-appropriate: fuzzy
-  (Levenshtein) for company/address, calendar-value for date, numeric for
-  total.
+  date, total) and the macro-average, against ``<split>/key/<id>.json``.
+  Matching is field-appropriate: fuzzy (Levenshtein) for company/address,
+  calendar-value for date, numeric for total.
 
-If a split has no ``box/`` or ``key/`` directory the corresponding metrics
-are simply skipped (left empty), so the script still runs on partial data.
+If a split has no ``box/`` or ``key/`` directory the corresponding metrics are
+simply skipped (left empty), so the script still runs on partial data.
 
 Usage::
 
@@ -46,7 +55,7 @@ from typing import Any, Callable
 import structlog
 
 from ribermod.config.pipeline_config import PipelineConfig
-from ribermod.contracts import OcrOutput
+from ribermod.contracts import NormalizedText, OcrOutput
 from ribermod.metrics.ocr_metrics import cer, corpus_cer, corpus_wer, wer
 from ribermod.metrics.semantic_metrics import (
     date_match,
@@ -63,6 +72,7 @@ logger = structlog.get_logger(__name__)
 
 IMG_EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 SROIE_FIELDS: tuple[str, ...] = ("company", "address", "date", "total")
+BBox4 = tuple[float, float, float, float]  # (x0, y0, x1, y1)
 
 
 def _clean_total(value: Any) -> Any:
@@ -85,27 +95,77 @@ def iter_images(root: Path) -> list[Path]:
     return sorted(p for p in root.rglob("*") if p.suffix.lower() in IMG_EXTENSIONS)
 
 
-def load_box_reference(box_dir: Path, doc_id: str) -> str | None:
-    """Load the SROIE OCR ground truth for a document as a newline-joined string.
+def load_box_regions(box_dir: Path, doc_id: str) -> list[tuple[str, BBox4]] | None:
+    """Load the SROIE OCR ground truth for a document as ``(text, bbox)`` regions.
 
-    Accepts both the ``.csv`` layout produced by ``hf_to_sroie_layout.py`` and
-    the classic ``.txt`` SROIE box files; both are ``x1,y1,...,x4,y4,text`` rows
-    with the transcript as the last (possibly quoted) column.
+    Accepts the ``.csv`` layout produced by ``hf_to_sroie_layout.py`` and the
+    classic ``.txt`` SROIE box files; both are ``x1,y1,...,x4,y4,text`` rows.
+    The transcript is taken as everything after the 8 coordinates (re-joined
+    with commas, so transcripts that themselves contain commas survive whether
+    they were quoted or not).
     """
     for ext in (".csv", ".txt"):
         path = box_dir / f"{doc_id}{ext}"
         if not path.exists():
             continue
-        lines: list[str] = []
+        regions: list[tuple[str, BBox4]] = []
         with open(path, newline="", encoding="utf-8") as f:
             for row in csv.reader(f):
-                if not row:
+                if len(row) < 9:
                     continue
-                text = row[-1].strip()
-                if text:
-                    lines.append(text)
-        return "\n".join(lines) if lines else None
+                try:
+                    coords = [float(c) for c in row[:8]]
+                except ValueError:
+                    continue
+                text = ",".join(row[8:]).strip()
+                if not text:
+                    continue
+                xs, ys = coords[0::2], coords[1::2]
+                regions.append((text, (min(xs), min(ys), max(xs), max(ys))))
+        return regions or None
     return None
+
+
+def reference_text(regions: list[tuple[str, BBox4]]) -> str:
+    return "\n".join(t for t, _ in regions)
+
+
+def _intersection_area(a: BBox4, b: BBox4) -> float:
+    ix0, iy0 = max(a[0], b[0]), max(a[1], b[1])
+    ix1, iy1 = min(a[2], b[2]), min(a[3], b[3])
+    if ix1 <= ix0 or iy1 <= iy0:
+        return 0.0
+    return (ix1 - ix0) * (iy1 - iy0)
+
+
+def aligned_region_pairs(
+    regions: list[tuple[str, BBox4]], ocr_output: OcrOutput
+) -> list[tuple[str, str]]:
+    """Assign each OCR word to the GT region it overlaps most, then pair texts.
+
+    Returns ``(gt_text, ocr_text)`` pairs (one per GT region) suitable for
+    feeding to :func:`corpus_cer` / :func:`corpus_wer`. OCR words overlapping no
+    GT region are dropped (the SROIE Task-1 convention scores recall of the
+    ground-truth text, not spurious detections).
+    """
+    region_boxes = [bb for _, bb in regions]
+    buckets: list[list[tuple[float, str]]] = [[] for _ in regions]  # (x0, text)
+    for page in ocr_output.pages:
+        for w in page.words:
+            wb: BBox4 = (w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1)
+            best_i, best_area = -1, 0.0
+            for i, gb in enumerate(region_boxes):
+                area = _intersection_area(wb, gb)
+                if area > best_area:
+                    best_i, best_area = i, area
+            if best_i >= 0:
+                buckets[best_i].append((w.bbox.x0, w.text))
+
+    pairs: list[tuple[str, str]] = []
+    for (gt_text, _), bucket in zip(regions, buckets):
+        bucket.sort()
+        pairs.append((gt_text, " ".join(t for _, t in bucket)))
+    return pairs
 
 
 def load_field_ground_truth(key_dir: Path, doc_id: str) -> dict[str, Any] | None:
@@ -113,6 +173,14 @@ def load_field_ground_truth(key_dir: Path, doc_id: str) -> dict[str, Any] | None
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _safe_corpus_cer(pairs: list[tuple[str, str]]) -> float | None:
+    return corpus_cer(pairs) if pairs else None
+
+
+def _safe_corpus_wer(pairs: list[tuple[str, str]]) -> float | None:
+    return corpus_wer(pairs) if pairs else None
 
 
 def run_single_config(
@@ -128,18 +196,14 @@ def run_single_config(
 
     cfg = PipelineConfig.from_yaml(config_path)
     intermediate_dir = output_dir / "intermediate"
-    orch = PipelineOrchestrator(
-        config=cfg,
-        intermediate_dir=intermediate_dir,
-        run_id=run_id,
-    )
+    orch = PipelineOrchestrator(config=cfg, intermediate_dir=intermediate_dir, run_id=run_id)
 
     failures: list[dict[str, str]] = []
     successful = 0
 
-    # OCR scoring: (reference_text, hypothesis_text) pairs.
-    ocr_pairs: list[tuple[str, str]] = []
-    # Semantic scoring: per-field aligned prediction / ground-truth lists.
+    naive_ocr_pairs: list[tuple[str, str]] = []   # (box_ref_text, ocr_full_text)
+    naive_norm_pairs: list[tuple[str, str]] = []  # (box_ref_text, normalized_text)
+    aligned_pairs: list[tuple[str, str]] = []     # (gt_region_text, ocr_region_text)
     predictions: dict[str, list[Any]] = {f: [] for f in SROIE_FIELDS}
     golds: dict[str, list[Any]] = {f: [] for f in SROIE_FIELDS}
     per_document: list[dict[str, Any]] = []
@@ -153,22 +217,33 @@ def run_single_config(
             failures.append({"image": str(img), "error": str(exc)})
             continue
         successful += 1
-
         doc_entry: dict[str, Any] = {"document_id": doc_id}
 
-        # --- OCR metrics: re-read the persisted OCR intermediate ---
+        # --- OCR / normalization metrics ---
+        regions = load_box_regions(box_dir, doc_id)
         ocr_json = intermediate_dir / run_id / "ocr" / f"{doc_id}.json"
-        reference = load_box_reference(box_dir, doc_id)
-        if ocr_json.exists() and reference is not None:
-            ocr_output = OcrOutput.model_validate_json(
-                ocr_json.read_text(encoding="utf-8")
-            )
-            hypothesis = "\n".join(p.full_text for p in ocr_output.pages)
-            ocr_pairs.append((reference, hypothesis))
-            doc_entry["cer"] = cer(reference, hypothesis)
-            doc_entry["wer"] = wer(reference, hypothesis)
+        norm_json = intermediate_dir / run_id / "normalized" / f"{doc_id}.json"
+        if regions and ocr_json.exists():
+            ref_text = reference_text(regions)
+            ocr_output = OcrOutput.model_validate_json(ocr_json.read_text(encoding="utf-8"))
+            ocr_text = "\n".join(p.full_text for p in ocr_output.pages)
+            naive_ocr_pairs.append((ref_text, ocr_text))
+            doc_entry["cer"] = cer(ref_text, ocr_text)
+            doc_entry["wer"] = wer(ref_text, ocr_text)
 
-        # --- Semantic metrics: compare extracted fields to key/<id>.json ---
+            region_pairs = aligned_region_pairs(regions, ocr_output)
+            aligned_pairs.extend(region_pairs)
+            doc_entry["cer_aligned"] = _safe_corpus_cer(region_pairs)
+            doc_entry["wer_aligned"] = _safe_corpus_wer(region_pairs)
+
+            if norm_json.exists():
+                norm = NormalizedText.model_validate_json(norm_json.read_text(encoding="utf-8"))
+                norm_text = "\n".join(p.normalized_text for p in norm.pages)
+                naive_norm_pairs.append((ref_text, norm_text))
+                doc_entry["cer_norm"] = cer(ref_text, norm_text)
+                doc_entry["wer_norm"] = wer(ref_text, norm_text)
+
+        # --- Semantic metrics ---
         gt = load_field_ground_truth(key_dir, doc_id)
         if gt is not None:
             field_correct: dict[str, bool] = {}
@@ -184,17 +259,28 @@ def run_single_config(
                 f: (result.extracted_fields[f].value if f in result.extracted_fields else None)
                 for f in SROIE_FIELDS
             }
-
         per_document.append(doc_entry)
 
     # --- Aggregate ---
-    ocr_metrics: dict[str, float] | None = None
-    if ocr_pairs:
+    ocr_metrics: dict[str, Any] | None = None
+    if naive_ocr_pairs:
+        cer_naive = corpus_cer(naive_ocr_pairs)
+        wer_naive = corpus_wer(naive_ocr_pairs)
         ocr_metrics = {
-            "cer": corpus_cer(ocr_pairs),
-            "wer": corpus_wer(ocr_pairs),
-            "documents_scored": len(ocr_pairs),
+            "cer": cer_naive,
+            "wer": wer_naive,
+            "cer_aligned": _safe_corpus_cer(aligned_pairs),
+            "wer_aligned": _safe_corpus_wer(aligned_pairs),
+            "documents_scored": len(naive_ocr_pairs),
+            "regions_scored": len(aligned_pairs),
         }
+        if naive_norm_pairs:
+            cer_norm = corpus_cer(naive_norm_pairs)
+            wer_norm = corpus_wer(naive_norm_pairs)
+            ocr_metrics["cer_norm"] = cer_norm
+            ocr_metrics["wer_norm"] = wer_norm
+            ocr_metrics["cer_norm_delta"] = cer_norm - cer_naive
+            ocr_metrics["wer_norm_delta"] = wer_norm - wer_naive
 
     field_scores: list[dict[str, Any]] = []
     macro: float | None = None
@@ -206,14 +292,16 @@ def run_single_config(
         field_scores = [s.as_dict() for s in scores]
         macro = macro_f1(scores)
 
+    total_docs = len(image_paths)
     summary: dict[str, Any] = {
         "run_id": run_id,
         "config": str(config_path),
         "config_name": config_path.stem,
         "split_root": str(box_dir.parent),
-        "total_documents": len(image_paths),
+        "total_documents": total_docs,
         "successful": successful,
         "failed": len(failures),
+        "ingestion_success_rate": (successful / total_docs) if total_docs else None,
         "failures": failures,
         "ocr_metrics": ocr_metrics,
         "field_scores": field_scores,
@@ -224,56 +312,44 @@ def run_single_config(
 
     summary_path = output_dir / f"{run_id}.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     logger.info(
         "config_done",
         config=str(config_path),
         summary=str(summary_path),
-        cer=None if ocr_metrics is None else round(ocr_metrics["cer"], 4),
-        macro_f1=None if macro is None else round(macro, 4),
+        cer_aligned=None if not ocr_metrics else _r(ocr_metrics["cer_aligned"]),
+        macro_f1=_r(macro),
     )
     return summary
+
+
+def _r(x: float | None, ndigits: int = 4) -> float | str:
+    return round(x, ndigits) if isinstance(x, (int, float)) else ""
 
 
 def _f1_for(field_scores: list[dict[str, Any]], field: str) -> float | str:
     for s in field_scores:
         if s["field"] == field:
-            return round(float(s["f1"]), 4)
+            return _r(float(s["f1"]))
     return ""
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--configs",
-        nargs="+",
-        type=Path,
-        required=True,
+        "--configs", nargs="+", type=Path, required=True,
         help="One or more pipeline YAML configurations to evaluate.",
     )
     parser.add_argument(
-        "--data-root",
-        type=Path,
-        default=Path("data/sroie"),
-        help="Root of the SROIE dataset.",
+        "--data-root", type=Path, default=Path("data/sroie"), help="Root of the SROIE dataset.",
     )
+    parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument(
-        "--split",
-        choices=["train", "test"],
-        default="test",
-    )
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        required=True,
+        "--output-dir", type=Path, required=True,
         help="Where to write intermediate JSONs, per-config summaries and the CSV.",
     )
     parser.add_argument(
-        "--limit",
-        type=int,
-        default=None,
+        "--limit", type=int, default=None,
         help="Optional cap on number of documents (useful for smoke tests).",
     )
     args = parser.parse_args()
@@ -281,8 +357,7 @@ def main() -> int:
     split_root = args.data_root / args.split
     img_dir = split_root / "img"
     if not img_dir.exists():
-        # SROIE may also be laid out without the img/ subdir
-        img_dir = split_root
+        img_dir = split_root  # SROIE may also be laid out without the img/ subdir
     if not img_dir.exists():
         print(f"error: {img_dir} does not exist", file=sys.stderr)
         return 2
@@ -304,8 +379,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     all_summaries = [
-        run_single_config(config_path, images, args.output_dir, box_dir, key_dir)
-        for config_path in args.configs
+        run_single_config(cp, images, args.output_dir, box_dir, key_dir) for cp in args.configs
     ]
 
     csv_path = args.output_dir / "ablation_results.csv"
@@ -313,23 +387,15 @@ def main() -> int:
         writer = csv.DictWriter(
             f,
             fieldnames=[
-                "config_name",
-                "run_id",
-                "total_documents",
-                "successful",
-                "failed",
-                "ocr_cer",
-                "ocr_wer",
-                "company_f1",
-                "address_f1",
-                "date_f1",
-                "total_f1",
-                "macro_f1",
+                "config_name", "run_id", "total_documents", "successful", "failed",
+                "ocr_cer", "ocr_wer", "ocr_cer_aligned", "ocr_wer_aligned",
+                "norm_cer", "norm_cer_delta",
+                "company_f1", "address_f1", "date_f1", "total_f1", "macro_f1",
             ],
         )
         writer.writeheader()
         for s in all_summaries:
-            ocr_m = s["ocr_metrics"] or {}
+            m = s["ocr_metrics"] or {}
             writer.writerow(
                 {
                     "config_name": s["config_name"],
@@ -337,13 +403,17 @@ def main() -> int:
                     "total_documents": s["total_documents"],
                     "successful": s["successful"],
                     "failed": s["failed"],
-                    "ocr_cer": round(ocr_m["cer"], 4) if "cer" in ocr_m else "",
-                    "ocr_wer": round(ocr_m["wer"], 4) if "wer" in ocr_m else "",
+                    "ocr_cer": _r(m.get("cer")),
+                    "ocr_wer": _r(m.get("wer")),
+                    "ocr_cer_aligned": _r(m.get("cer_aligned")),
+                    "ocr_wer_aligned": _r(m.get("wer_aligned")),
+                    "norm_cer": _r(m.get("cer_norm")),
+                    "norm_cer_delta": _r(m.get("cer_norm_delta")),
                     "company_f1": _f1_for(s["field_scores"], "company"),
                     "address_f1": _f1_for(s["field_scores"], "address"),
                     "date_f1": _f1_for(s["field_scores"], "date"),
                     "total_f1": _f1_for(s["field_scores"], "total"),
-                    "macro_f1": round(s["macro_f1"], 4) if s["macro_f1"] is not None else "",
+                    "macro_f1": _r(s["macro_f1"]),
                 }
             )
 

@@ -1,0 +1,26 @@
+# EasyOCR + rule-based normalization + Hugging Face Transformers NER.
+# Combines the deep-learning OCR engine with the off-the-shelf transformer NER
+# extractor. Requires the [easyocr] and [transformers] extras.
+#   pip install "ribermod[easyocr,transformers]"
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: easyocr
+    config:
+      languages: ["en"]
+      gpu: false
+      line_merge_tolerance: 0.5
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: transformers_ner
+    config:
+      model: dslim/bert-base-NER
+      header_lines: 10

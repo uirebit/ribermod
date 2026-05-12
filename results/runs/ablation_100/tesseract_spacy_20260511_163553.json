@@ -1,0 +1,2165 @@
+{
+  "run_id": "tesseract_spacy_20260511_163553",
+  "config": "configs/tesseract_spacy.yaml",
+  "config_name": "tesseract_spacy",
+  "split_root": "data/sroie/test",
+  "total_documents": 100,
+  "successful": 100,
+  "failed": 0,
+  "ingestion_success_rate": 1.0,
+  "failures": [],
+  "ocr_metrics": {
+    "cer": 0.43309113165204566,
+    "wer": 0.6580547112462006,
+    "cer_aligned": 0.322477245067622,
+    "wer_aligned": 0.5295905596281065,
+    "documents_scored": 100,
+    "regions_scored": 5482,
+    "cer_norm": 0.4767345145242542,
+    "wer_norm": 0.6920257464688003,
+    "cer_norm_delta": 0.043643382872208536,
+    "wer_norm_delta": 0.0339710352225997
+  },
+  "field_scores": [
+    {
+      "field": "company",
+      "tp": 5,
+      "fp": 82,
+      "fn": 95,
+      "precision": 0.05747126436781609,
+      "recall": 0.05,
+      "f1": 0.053475935828877004
+    },
+    {
+      "field": "address",
+      "tp": 0,
+      "fp": 25,
+      "fn": 100,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "field": "date",
+      "tp": 78,
+      "fp": 11,
+      "fn": 22,
+      "precision": 0.8764044943820225,
+      "recall": 0.78,
+      "f1": 0.8253968253968254
+    },
+    {
+      "field": "total",
+      "tp": 42,
+      "fp": 55,
+      "fn": 58,
+      "precision": 0.4329896907216495,
+      "recall": 0.42,
+      "f1": 0.4263959390862944
+    }
+  ],
+  "macro_f1": 0.3263171750779992,
+  "per_document": [
+    {
+      "document_id": "0000",
+      "cer": 0.4457831325301205,
+      "wer": 0.5945945945945946,
+      "cer_aligned": 0.4190938511326861,
+      "wer_aligned": 0.5585585585585585,
+      "cer_norm": 0.4457831325301205,
+      "wer_norm": 0.5945945945945946,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN BAYU 4",
+        "address": null,
+        "date": "15/01/2019",
+        "total": 193.0
+      }
+    },
+    {
+      "document_id": "0001",
+      "cer": 0.4548611111111111,
+      "wer": 0.574468085106383,
+      "cer_aligned": 0.4197761194029851,
+      "wer_aligned": 0.5531914893617021,
+      "cer_norm": 0.7274305555555556,
+      "wer_norm": 0.8936170212765957,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "NO 2 & 4",
+        "address": null,
+        "date": "02/01/2019",
+        "total": 170.0
+      }
+    },
+    {
+      "document_id": "0002",
+      "cer": 0.32297447280799113,
+      "wer": 0.6333333333333333,
+      "cer_aligned": 0.269183922046285,
+      "wer_aligned": 0.5466666666666666,
+      "cer_norm": 0.32297447280799113,
+      "wer_norm": 0.6333333333333333,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "BANDAR BARU PERMAS JAYA",
+        "address": null,
+        "date": "09/02/2078",
+        "total": 24.69
+      }
+    },
+    {
+      "document_id": "0003",
+      "cer": 0.2754491017964072,
+      "wer": 0.4444444444444444,
+      "cer_aligned": 0.22489082969432314,
+      "wer_aligned": 0.37777777777777777,
+      "cer_norm": 0.2754491017964072,
+      "wer_norm": 0.4444444444444444,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LANJAN",
+        "address": null,
+        "date": "01/02/2018",
+        "total": 0.28
+      }
+    },
+    {
+      "document_id": "0004",
+      "cer": 0.6024691358024692,
+      "wer": 0.8106060606060606,
+      "cer_aligned": 0.5019607843137255,
+      "wer_aligned": 0.6666666666666666,
+      "cer_norm": 0.6024691358024692,
+      "wer_norm": 0.8106060606060606,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "McDonald",
+        "address": "Jalan",
+        "date": "18/01/2018",
+        "total": 2.2
+      }
+    },
+    {
+      "document_id": "0005",
+      "cer": 0.3419354838709677,
+      "wer": 0.5909090909090909,
+      "cer_aligned": 0.2998236331569665,
+      "wer_aligned": 0.5272727272727272,
+      "cer_norm": 0.3419354838709677,
+      "wer_norm": 0.5909090909090909,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "SIN LIANHAP",
+        "address": null,
+        "date": "06/08/2018",
+        "total": 7.3
+      }
+    },
+    {
+      "document_id": "0006",
+      "cer": 0.5343137254901961,
+      "wer": 0.6666666666666666,
+      "cer_aligned": 0.48063380281690143,
+      "wer_aligned": 0.6481481481481481,
+      "cer_norm": 0.5343137254901961,
+      "wer_norm": 0.6666666666666666,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NETWORK SDN",
+        "address": null,
+        "date": "29/01/2018",
+        "total": 6.35
+      }
+    },
+    {
+      "document_id": "0007",
+      "cer": 0.4624277456647399,
+      "wer": 0.6277372262773723,
+      "cer_aligned": 0.44654088050314467,
+      "wer_aligned": 0.6058394160583942,
+      "cer_norm": 0.4624277456647399,
+      "wer_norm": 0.6277372262773723,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CROSS CHANNEL NE/WORK SDN",
+        "address": null,
+        "date": "31/12/2017",
+        "total": 7.95
+      }
+    },
+    {
+      "document_id": "0008",
+      "cer": 0.5714285714285714,
+      "wer": 0.8271604938271605,
+      "cer_aligned": 0.3700234192037471,
+      "wer_aligned": 0.5679012345679012,
+      "cer_norm": 0.5714285714285714,
+      "wer_norm": 0.8271604938271605,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "06/01/2018",
+        "total": 10.0
+      }
+    },
+    {
+      "document_id": "0009",
+      "cer": 0.29732225300092335,
+      "wer": 0.47596153846153844,
+      "cer_aligned": 0.21909547738693466,
+      "wer_aligned": 0.4375,
+      "cer_norm": 0.296398891966759,
+      "wer_norm": 0.47596153846153844,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIGHTROOM",
+        "address": null,
+        "date": "20/11/2017",
+        "total": 278.8
+      }
+    },
+    {
+      "document_id": "0010",
+      "cer": 0.4154103852596315,
+      "wer": 0.8333333333333334,
+      "cer_aligned": 0.40535714285714286,
+      "wer_aligned": 0.8333333333333334,
+      "cer_norm": 0.4154103852596315,
+      "wer_norm": 0.8333333333333334,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "SPEED HART SVB",
+        "address": null,
+        "date": null,
+        "total": 206.06
+      }
+    },
+    {
+      "document_id": "0011",
+      "cer": 0.20441988950276244,
+      "wer": 0.46551724137931033,
+      "cer_aligned": 0.2066869300911854,
+      "wer_aligned": 0.46551724137931033,
+      "cer_norm": 0.20441988950276244,
+      "wer_norm": 0.46551724137931033,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": null,
+        "total": 1.0
+      }
+    },
+    {
+      "document_id": "0012",
+      "cer": 0.296875,
+      "wer": 0.4444444444444444,
+      "cer_aligned": 0.22,
+      "wer_aligned": 0.42028985507246375,
+      "cer_norm": 0.2959558823529412,
+      "wer_norm": 0.4444444444444444,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIGHTROOM",
+        "address": null,
+        "date": "20/11/2017",
+        "total": 278.8
+      }
+    },
+    {
+      "document_id": "0013",
+      "cer": 0.555008210180624,
+      "wer": 0.7899159663865546,
+      "cer_aligned": 0.3114754098360656,
+      "wer_aligned": 0.4789915966386555,
+      "cer_norm": 0.555008210180624,
+      "wer_norm": 0.7899159663865546,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "22 Mar 18",
+        "total": 28.53
+      }
+    },
+    {
+      "document_id": "0014",
+      "cer": 0.2821969696969697,
+      "wer": 0.3883495145631068,
+      "cer_aligned": 0.2184873949579832,
+      "wer_aligned": 0.33980582524271846,
+      "cer_norm": 0.2821969696969697,
+      "wer_norm": 0.3883495145631068,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "WR",
+        "address": null,
+        "date": "20/03/2018",
+        "total": 53.0
+      }
+    },
+    {
+      "document_id": "0015",
+      "cer": 0.6794258373205742,
+      "wer": 0.9490445859872612,
+      "cer_aligned": 0.24074074074074073,
+      "wer_aligned": 0.47770700636942676,
+      "cer_norm": 0.6949760765550239,
+      "wer_norm": 0.9554140127388535,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "RSS SR",
+        "address": null,
+        "date": "27/01/2018",
+        "total": 1.55
+      }
+    },
+    {
+      "document_id": "0016",
+      "cer": 0.49074074074074076,
+      "wer": 0.8290598290598291,
+      "cer_aligned": 0.3758503401360544,
+      "wer_aligned": 0.6068376068376068,
+      "cer_norm": 0.49074074074074076,
+      "wer_norm": 0.8290598290598291,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALASLBESAR",
+        "address": null,
+        "date": "18/03/2018",
+        "total": 7.29
+      }
+    },
+    {
+      "document_id": "0017",
+      "cer": 0.4855769230769231,
+      "wer": 0.7711864406779662,
+      "cer_aligned": 0.23623445825932504,
+      "wer_aligned": 0.4322033898305085,
+      "cer_norm": 0.4855769230769231,
+      "wer_norm": 0.7711864406779662,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEL",
+        "address": null,
+        "date": "29/01/2018",
+        "total": 6.0
+      }
+    },
+    {
+      "document_id": "0018",
+      "cer": 0.6572104018912529,
+      "wer": 1.3066666666666666,
+      "cer_aligned": 0.44501278772378516,
+      "wer_aligned": 0.8133333333333334,
+      "cer_norm": 0.6572104018912529,
+      "wer_norm": 1.3066666666666666,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "92/01/2018",
+        "total": 46.9
+      }
+    },
+    {
+      "document_id": "0019",
+      "cer": 0.3422174840085288,
+      "wer": 0.5149700598802395,
+      "cer_aligned": 0.25090036014405764,
+      "wer_aligned": 0.4550898203592814,
+      "cer_norm": 0.5223880597014925,
+      "wer_norm": 0.6347305389221557,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "F&P PHARMACY",
+        "address": null,
+        "date": "02/03/2018",
+        "total": 18.1
+      }
+    },
+    {
+      "document_id": "0020",
+      "cer": 0.46551724137931033,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.44095940959409596,
+      "wer_aligned": 0.6373626373626373,
+      "cer_norm": 0.46551724137931033,
+      "wer_norm": 0.6813186813186813,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Qty Total",
+        "address": null,
+        "date": "07 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0021",
+      "cer": 0.4517241379310345,
+      "wer": 0.6813186813186813,
+      "cer_aligned": 0.43357933579335795,
+      "wer_aligned": 0.6483516483516484,
+      "cer_norm": 0.4517241379310345,
+      "wer_norm": 0.6813186813186813,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "Meat + 3Vege",
+        "address": null,
+        "date": null,
+        "total": 2.2
+      }
+    },
+    {
+      "document_id": "0022",
+      "cer": 0.2913907284768212,
+      "wer": 0.5533980582524272,
+      "cer_aligned": 0.1930783242258652,
+      "wer_aligned": 0.47572815533980584,
+      "cer_norm": 0.8708609271523179,
+      "wer_norm": 1.0194174757281553,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ZRL",
+        "address": null,
+        "date": "03/03/18",
+        "total": 16.2
+      }
+    },
+    {
+      "document_id": "0023",
+      "cer": 0.5621468926553672,
+      "wer": 0.782258064516129,
+      "cer_aligned": 0.5063492063492063,
+      "wer_aligned": 0.7338709677419355,
+      "cer_norm": 0.5621468926553672,
+      "wer_norm": 0.782258064516129,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Second Floor",
+        "address": null,
+        "date": "11/03/2018",
+        "total": 59.0
+      }
+    },
+    {
+      "document_id": "0024",
+      "cer": 0.39385474860335196,
+      "wer": 0.6363636363636364,
+      "cer_aligned": 0.36889332003988035,
+      "wer_aligned": 0.5614973262032086,
+      "cer_norm": 0.39385474860335196,
+      "wer_norm": 0.6363636363636364,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "LOT",
+        "address": null,
+        "date": "03 Mar 19",
+        "total": 254.17
+      }
+    },
+    {
+      "document_id": "0025",
+      "cer": 0.43478260869565216,
+      "wer": 0.7325581395348837,
+      "cer_aligned": 0.41154562383612664,
+      "wer_aligned": 0.6627906976744186,
+      "cer_norm": 0.43478260869565216,
+      "wer_norm": 0.7325581395348837,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "26 Mar 2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0026",
+      "cer": 0.48833819241982507,
+      "wer": 0.7350427350427351,
+      "cer_aligned": 0.3451043338683788,
+      "wer_aligned": 0.6068376068376068,
+      "cer_norm": 0.48833819241982507,
+      "wer_norm": 0.7350427350427351,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "YONG TAT HARDWARE",
+        "address": null,
+        "date": "13/03/2018",
+        "total": 30.0
+      }
+    },
+    {
+      "document_id": "0027",
+      "cer": 0.5827814569536424,
+      "wer": 0.84,
+      "cer_aligned": 0.5060532687651331,
+      "wer_aligned": 0.7466666666666667,
+      "cer_norm": 0.5827814569536424,
+      "wer_norm": 0.84,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "22-03-2018",
+        "total": 22.6
+      }
+    },
+    {
+      "document_id": "0028",
+      "cer": 0.4392361111111111,
+      "wer": 0.6477272727272727,
+      "cer_aligned": 0.395910780669145,
+      "wer_aligned": 0.5681818181818182,
+      "cer_norm": 0.9392361111111112,
+      "wer_norm": 1.0113636363636365,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Qty Total SR 100100000057-Fried Noodle (L",
+        "address": null,
+        "date": "25 Mar 2018",
+        "total": 8.5
+      }
+    },
+    {
+      "document_id": "0029",
+      "cer": 0.4547169811320755,
+      "wer": 0.7195121951219512,
+      "cer_aligned": 0.4334677419354839,
+      "wer_aligned": 0.6585365853658537,
+      "cer_norm": 0.4547169811320755,
+      "wer_norm": 0.7195121951219512,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "MOF",
+        "address": null,
+        "date": "20 Mar 2018",
+        "total": 6.6
+      }
+    },
+    {
+      "document_id": "0030",
+      "cer": 0.3391003460207612,
+      "wer": 0.5892857142857143,
+      "cer_aligned": 0.22568093385214008,
+      "wer_aligned": 0.5178571428571429,
+      "cer_norm": 0.754325259515571,
+      "wer_norm": 0.9285714285714286,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "HASAT",
+        "address": null,
+        "date": "20/03/18",
+        "total": 1.0
+      }
+    },
+    {
+      "document_id": "0031",
+      "cer": 0.3202170963364993,
+      "wer": 0.452991452991453,
+      "cer_aligned": 0.2988338192419825,
+      "wer_aligned": 0.42735042735042733,
+      "cer_norm": 0.3202170963364993,
+      "wer_norm": 0.452991452991453,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "AE",
+        "address": "Damansara Heights, Kuala Lumpur",
+        "date": "09/03/18",
+        "total": 6.3
+      }
+    },
+    {
+      "document_id": "0032",
+      "cer": 0.3433799784714747,
+      "wer": 0.5337837837837838,
+      "cer_aligned": 0.3283236994219653,
+      "wer_aligned": 0.5135135135135135,
+      "cer_norm": 0.3433799784714747,
+      "wer_norm": 0.5337837837837838,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "AcLs",
+        "address": "Damansara Heights, Kuala Lumpur",
+        "date": "08/03/18",
+        "total": 81.0
+      }
+    },
+    {
+      "document_id": "0033",
+      "cer": 0.31435643564356436,
+      "wer": 0.6029411764705882,
+      "cer_aligned": 0.2638522427440633,
+      "wer_aligned": 0.4852941176470588,
+      "cer_norm": 0.31435643564356436,
+      "wer_norm": 0.6029411764705882,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LOT P.7",
+        "address": null,
+        "date": "10-03-18",
+        "total": 5.35
+      }
+    },
+    {
+      "document_id": "0034",
+      "cer": 0.23934837092731828,
+      "wer": 0.38461538461538464,
+      "cer_aligned": 0.20516304347826086,
+      "wer_aligned": 0.35384615384615387,
+      "cer_norm": 0.23934837092731828,
+      "wer_norm": 0.38461538461538464,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "STAR GROCER SDN BHD",
+        "address": "Kuala Lumpur",
+        "date": "25/03/18",
+        "total": 66.15
+      }
+    },
+    {
+      "document_id": "0035",
+      "cer": 0.33478893740902477,
+      "wer": 0.5327868852459017,
+      "cer_aligned": 0.30128205128205127,
+      "wer_aligned": 0.5,
+      "cer_norm": 0.33478893740902477,
+      "wer_norm": 0.5327868852459017,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG",
+        "address": null,
+        "date": "09/03/2018",
+        "total": 0.1
+      }
+    },
+    {
+      "document_id": "0036",
+      "cer": 0.48854961832061067,
+      "wer": 0.6956521739130435,
+      "cer_aligned": 0.2676348547717842,
+      "wer_aligned": 0.45652173913043476,
+      "cer_norm": 0.7213740458015268,
+      "wer_norm": 0.8478260869565217,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG PINTAR MEDAN",
+        "address": null,
+        "date": "14/03/2018",
+        "total": 4.1
+      }
+    },
+    {
+      "document_id": "0037",
+      "cer": 0.7482876712328768,
+      "wer": 1.017391304347826,
+      "cer_aligned": 0.4277456647398844,
+      "wer_aligned": 0.8260869565217391,
+      "cer_norm": 0.7465753424657534,
+      "wer_norm": 1.017391304347826,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JLN 1ASIK UTAMA &",
+        "address": null,
+        "date": "23/2/2018",
+        "total": 110.0
+      }
+    },
+    {
+      "document_id": "0038",
+      "cer": 0.4030131826741996,
+      "wer": 0.6595744680851063,
+      "cer_aligned": 0.2842535787321063,
+      "wer_aligned": 0.5106382978723404,
+      "cer_norm": 0.4030131826741996,
+      "wer_norm": 0.6595744680851063,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "PASARAYA BORONG",
+        "address": null,
+        "date": "30/01/2018",
+        "total": 100.0
+      }
+    },
+    {
+      "document_id": "0039",
+      "cer": 0.4616822429906542,
+      "wer": 0.6421052631578947,
+      "cer_aligned": 0.2616632860040568,
+      "wer_aligned": 0.45263157894736844,
+      "cer_norm": 0.4616822429906542,
+      "wer_norm": 0.6421052631578947,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "MEDAN",
+        "address": null,
+        "date": "14/02/2018",
+        "total": 10.0
+      }
+    },
+    {
+      "document_id": "0040",
+      "cer": 0.3284193284193284,
+      "wer": 0.5355450236966824,
+      "cer_aligned": 0.3031634446397188,
+      "wer_aligned": 0.5165876777251185,
+      "cer_norm": 0.4381654381654382,
+      "wer_norm": 0.6018957345971564,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "REF",
+        "address": null,
+        "date": "31/08/20",
+        "total": 9.9
+      }
+    },
+    {
+      "document_id": "0041",
+      "cer": 0.665359477124183,
+      "wer": 1.110236220472441,
+      "cer_aligned": 0.4064245810055866,
+      "wer_aligned": 0.6535433070866141,
+      "cer_norm": 0.665359477124183,
+      "wer_norm": 1.110236220472441,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "3 Sept 2017",
+        "total": 0.29
+      }
+    },
+    {
+      "document_id": "0042",
+      "cer": 0.33396946564885494,
+      "wer": 0.7441860465116279,
+      "cer_aligned": 0.2964509394572025,
+      "wer_aligned": 0.6744186046511628,
+      "cer_norm": 0.33396946564885494,
+      "wer_norm": 0.7441860465116279,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN PUTER 7/14",
+        "address": null,
+        "date": null,
+        "total": 56.0
+      }
+    },
+    {
+      "document_id": "0043",
+      "cer": 0.4571917808219178,
+      "wer": 0.616822429906542,
+      "cer_aligned": 0.4373831775700935,
+      "wer_aligned": 0.5887850467289719,
+      "cer_norm": 0.4554794520547945,
+      "wer_norm": 0.616822429906542,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "CHERAS",
+        "address": null,
+        "date": "26/04/2017",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0044",
+      "cer": 0.36717428087986465,
+      "wer": 0.48598130841121495,
+      "cer_aligned": 0.34501845018450183,
+      "wer_aligned": 0.48598130841121495,
+      "cer_norm": 0.6446700507614214,
+      "wer_norm": 0.719626168224299,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "HON HWA HARDWARE TRADING NO 37",
+        "address": null,
+        "date": null,
+        "total": 19.6
+      }
+    },
+    {
+      "document_id": "0045",
+      "cer": 0.46619217081850534,
+      "wer": 0.6730769230769231,
+      "cer_aligned": 0.4494163424124514,
+      "wer_aligned": 0.6346153846153846,
+      "cer_norm": 0.46441281138790036,
+      "wer_norm": 0.6730769230769231,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "HON HWA HARDWARE",
+        "address": "KUALA LUMPUR",
+        "date": null,
+        "total": 8.0
+      }
+    },
+    {
+      "document_id": "0046",
+      "cer": 0.3045977011494253,
+      "wer": 0.6588235294117647,
+      "cer_aligned": 0.29350104821802936,
+      "wer_aligned": 0.6705882352941176,
+      "cer_norm": 0.3045977011494253,
+      "wer_norm": 0.6588235294117647,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN PUTER",
+        "address": null,
+        "date": null,
+        "total": 26.0
+      }
+    },
+    {
+      "document_id": "0047",
+      "cer": 0.4024640657084189,
+      "wer": 0.5054347826086957,
+      "cer_aligned": 0.3877094972067039,
+      "wer_aligned": 0.5,
+      "cer_norm": 0.4024640657084189,
+      "wer_norm": 0.5054347826086957,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEL",
+        "address": null,
+        "date": "17/01/2017",
+        "total": 5.0
+      }
+    },
+    {
+      "document_id": "0048",
+      "cer": 0.42444444444444446,
+      "wer": 0.5527950310559007,
+      "cer_aligned": 0.41536614645858344,
+      "wer_aligned": 0.5527950310559007,
+      "cer_norm": 0.42333333333333334,
+      "wer_norm": 0.5527950310559007,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEL",
+        "address": null,
+        "date": "13/09/2017",
+        "total": 53.0
+      }
+    },
+    {
+      "document_id": "0049",
+      "cer": 0.2625,
+      "wer": 0.5813953488372093,
+      "cer_aligned": 0.23228346456692914,
+      "wer_aligned": 0.5697674418604651,
+      "cer_norm": 0.39464285714285713,
+      "wer_norm": 0.6744186046511628,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN",
+        "address": null,
+        "date": "07/12/2017",
+        "total": 0.57
+      }
+    },
+    {
+      "document_id": "0050",
+      "cer": 0.1440677966101695,
+      "wer": 0.3854166666666667,
+      "cer_aligned": 0.05204460966542751,
+      "wer_aligned": 0.2604166666666667,
+      "cer_norm": 0.1440677966101695,
+      "wer_norm": 0.3854166666666667,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "BHD",
+        "address": null,
+        "date": "04/12/2016",
+        "total": 8.49
+      }
+    },
+    {
+      "document_id": "0051",
+      "cer": 0.5592203898050975,
+      "wer": 0.7982456140350878,
+      "cer_aligned": 0.49108589951377635,
+      "wer_aligned": 0.6929824561403509,
+      "cer_norm": 0.5592203898050975,
+      "wer_norm": 0.7982456140350878,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "YEW",
+        "address": "Sek",
+        "date": "23/03/17",
+        "total": 30.0
+      }
+    },
+    {
+      "document_id": "0052",
+      "cer": 0.22326454033771106,
+      "wer": 0.47126436781609193,
+      "cer_aligned": 0.19797979797979798,
+      "wer_aligned": 0.4482758620689655,
+      "cer_norm": 0.22326454033771106,
+      "wer_norm": 0.47126436781609193,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "CHERAS",
+        "address": null,
+        "date": "14/03/2018",
+        "total": 41.55
+      }
+    },
+    {
+      "document_id": "0053",
+      "cer": 0.298932384341637,
+      "wer": 0.71875,
+      "cer_aligned": 0.25096525096525096,
+      "wer_aligned": 0.625,
+      "cer_norm": 0.298932384341637,
+      "wer_norm": 0.71875,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ECONSAVE CASH & CARRY (FE",
+        "address": "Festival City",
+        "date": "22/03/18",
+        "total": 0.05
+      }
+    },
+    {
+      "document_id": "0054",
+      "cer": 0.3985890652557319,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.4,
+      "wer_aligned": 0.6813186813186813,
+      "cer_norm": 0.3985890652557319,
+      "wer_norm": 0.6923076923076923,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "14/03/18",
+        "total": 9.0
+      }
+    },
+    {
+      "document_id": "0055",
+      "cer": 0.7054735013032146,
+      "wer": 0.9144385026737968,
+      "cer_aligned": 0.6831050228310502,
+      "wer_aligned": 0.839572192513369,
+      "cer_norm": 0.7054735013032146,
+      "wer_norm": 0.9144385026737968,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "Jalan SS 3/29",
+        "address": null,
+        "date": "20/03/2018",
+        "total": 20.0
+      }
+    },
+    {
+      "document_id": "0056",
+      "cer": 0.41923076923076924,
+      "wer": 0.7222222222222222,
+      "cer_aligned": 0.3068893528183716,
+      "wer_aligned": 0.5777777777777777,
+      "cer_norm": 0.41923076923076924,
+      "wer_norm": 0.7222222222222222,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE",
+        "address": "Jalan, Kuala Lumpur",
+        "date": "08/02/2018",
+        "total": 10.5
+      }
+    },
+    {
+      "document_id": "0057",
+      "cer": 0.42549019607843136,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.3283582089552239,
+      "wer_aligned": 0.5934065934065934,
+      "cer_norm": 0.42549019607843136,
+      "wer_norm": 0.6923076923076923,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE",
+        "address": "Jalan Ipoh Batu 5, Kuala Lumpur",
+        "date": "02/02/2018",
+        "total": 7.0
+      }
+    },
+    {
+      "document_id": "0058",
+      "cer": 0.2703962703962704,
+      "wer": 0.4024390243902439,
+      "cer_aligned": 0.19383825417201542,
+      "wer_aligned": 0.3475609756097561,
+      "cer_norm": 0.2703962703962704,
+      "wer_norm": 0.4024390243902439,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN",
+        "address": null,
+        "date": "09/02/2018",
+        "total": 53.58
+      }
+    },
+    {
+      "document_id": "0059",
+      "cer": 1.0244444444444445,
+      "wer": 1.6103896103896105,
+      "cer_aligned": 1.0398009950248757,
+      "wer_aligned": 1.4935064935064934,
+      "cer_norm": 1.0644444444444445,
+      "wer_norm": 1.6233766233766234,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN",
+        "address": null,
+        "date": null,
+        "total": 15.2
+      }
+    },
+    {
+      "document_id": "0060",
+      "cer": 0.4491362763915547,
+      "wer": 0.7474747474747475,
+      "cer_aligned": 0.33125,
+      "wer_aligned": 0.6060606060606061,
+      "cer_norm": 0.4491362763915547,
+      "wer_norm": 0.7474747474747475,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "LIM SENG THO HARDWARE FRADING",
+        "address": null,
+        "date": "09/02/2018",
+        "total": 8.4
+      }
+    },
+    {
+      "document_id": "0061",
+      "cer": 0.1320754716981132,
+      "wer": 0.2875,
+      "cer_aligned": 0.04176334106728538,
+      "wer_aligned": 0.2,
+      "cer_norm": 0.1320754716981132,
+      "wer_norm": 0.2875,
+      "field_correct": {
+        "company": true,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "KOH SENG HARDWARE",
+        "address": null,
+        "date": "04/12/2017",
+        "total": 413.0
+      }
+    },
+    {
+      "document_id": "0062",
+      "cer": 0.2689075630252101,
+      "wer": 0.38392857142857145,
+      "cer_aligned": 0.17190388170055454,
+      "wer_aligned": 0.2857142857142857,
+      "cer_norm": 0.2689075630252101,
+      "wer_norm": 0.38392857142857145,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "20/01/2018",
+        "total": 132.5
+      }
+    },
+    {
+      "document_id": "0063",
+      "cer": 0.5240875912408759,
+      "wer": 0.671875,
+      "cer_aligned": 0.2922077922077922,
+      "wer_aligned": 0.4296875,
+      "cer_norm": 0.5240875912408759,
+      "wer_norm": 0.671875,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS.",
+        "address": "KUALA LUMPUR",
+        "date": "04/01/2018",
+        "total": 5.67
+      }
+    },
+    {
+      "document_id": "0064",
+      "cer": 0.4967213114754098,
+      "wer": 0.6635514018691588,
+      "cer_aligned": 0.26763110307414106,
+      "wer_aligned": 0.4205607476635514,
+      "cer_norm": 0.49508196721311476,
+      "wer_norm": 0.6635514018691588,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "25/01/2018",
+        "total": 190.8
+      }
+    },
+    {
+      "document_id": "0065",
+      "cer": 0.44419642857142855,
+      "wer": 0.6728395061728395,
+      "cer_aligned": 0.29699248120300753,
+      "wer_aligned": 0.5246913580246914,
+      "cer_norm": 0.8772321428571429,
+      "wer_norm": 1.0061728395061729,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "SR PAPAN CAT",
+        "address": null,
+        "date": null,
+        "total": 2.18
+      }
+    },
+    {
+      "document_id": "0066",
+      "cer": 0.533625730994152,
+      "wer": 0.6612903225806451,
+      "cer_aligned": 0.28292682926829266,
+      "wer_aligned": 0.4032258064516129,
+      "cer_norm": 0.5321637426900585,
+      "wer_norm": 0.6612903225806451,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "03/01/2018",
+        "total": 72.08
+      }
+    },
+    {
+      "document_id": "0067",
+      "cer": 0.5054773082942097,
+      "wer": 0.6434782608695652,
+      "cer_aligned": 0.3055555555555556,
+      "wer_aligned": 0.4434782608695652,
+      "cer_norm": 0.5054773082942097,
+      "wer_norm": 0.6434782608695652,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "30/12/2017",
+        "total": 89.04
+      }
+    },
+    {
+      "document_id": "0068",
+      "cer": 0.4930662557781202,
+      "wer": 0.6694915254237288,
+      "cer_aligned": 0.27303754266211605,
+      "wer_aligned": 0.4745762711864407,
+      "cer_norm": 0.4930662557781202,
+      "wer_norm": 0.6694915254237288,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "03/01/2018",
+        "total": 94.34
+      }
+    },
+    {
+      "document_id": "0069",
+      "cer": 0.5183946488294314,
+      "wer": 0.6388888888888888,
+      "cer_aligned": 0.2828096118299446,
+      "wer_aligned": 0.42592592592592593,
+      "cer_norm": 0.6070234113712375,
+      "wer_norm": 0.7129629629629629,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "29/12/2017",
+        "total": 0.6
+      }
+    },
+    {
+      "document_id": "0070",
+      "cer": 0.4333868378812199,
+      "wer": 0.7657657657657657,
+      "cer_aligned": 0.29590017825311943,
+      "wer_aligned": 0.5405405405405406,
+      "cer_norm": 0.4317817014446228,
+      "wer_norm": 0.7657657657657657,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "16/01/2018",
+        "total": 10.5
+      }
+    },
+    {
+      "document_id": "0071",
+      "cer": 0.3685092127303183,
+      "wer": 0.5514018691588785,
+      "cer_aligned": 0.26851851851851855,
+      "wer_aligned": 0.4392523364485981,
+      "cer_norm": 0.3685092127303183,
+      "wer_norm": 0.5514018691588785,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "01/02/2018",
+        "total": 36.04
+      }
+    },
+    {
+      "document_id": "0072",
+      "cer": 0.5552447552447553,
+      "wer": 0.6923076923076923,
+      "cer_aligned": 0.24031007751937986,
+      "wer_aligned": 0.36923076923076925,
+      "cer_norm": 0.6251748251748251,
+      "wer_norm": 0.7307692307692307,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "31/01/2018",
+        "total": 101.76
+      }
+    },
+    {
+      "document_id": "0073",
+      "cer": 0.43154246100519933,
+      "wer": 0.8333333333333334,
+      "cer_aligned": 0.3076923076923077,
+      "wer_aligned": 0.6888888888888889,
+      "cer_norm": 0.5181975736568457,
+      "wer_norm": 0.9,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "27/01/2018",
+        "total": 1.26
+      }
+    },
+    {
+      "document_id": "0074",
+      "cer": 0.4538087520259319,
+      "wer": 0.7155963302752294,
+      "cer_aligned": 0.31227436823104693,
+      "wer_aligned": 0.5688073394495413,
+      "cer_norm": 0.4521880064829822,
+      "wer_norm": 0.7155963302752294,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN AIR PANAS",
+        "address": "KUALA LUMPUR",
+        "date": "02/02/2018",
+        "total": 94.13
+      }
+    },
+    {
+      "document_id": "0075",
+      "cer": 0.0821529745042493,
+      "wer": 0.24615384615384617,
+      "cer_aligned": 0.043478260869565216,
+      "wer_aligned": 0.2153846153846154,
+      "cer_norm": 0.0821529745042493,
+      "wer_norm": 0.24615384615384617,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SHAH",
+        "address": null,
+        "date": "26-02-2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0076",
+      "cer": 0.13411078717201166,
+      "wer": 0.3225806451612903,
+      "cer_aligned": 0.050793650793650794,
+      "wer_aligned": 0.25806451612903225,
+      "cer_norm": 0.13411078717201166,
+      "wer_norm": 0.3225806451612903,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "SHAH",
+        "address": null,
+        "date": "26-02-2018",
+        "total": null
+      }
+    },
+    {
+      "document_id": "0077",
+      "cer": 0.4024024024024024,
+      "wer": 0.6410256410256411,
+      "cer_aligned": 0.214168039538715,
+      "wer_aligned": 0.37606837606837606,
+      "cer_norm": 0.4024024024024024,
+      "wer_norm": 0.6410256410256411,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "KEDAI",
+        "address": null,
+        "date": "26/12/2017",
+        "total": 2.16
+      }
+    },
+    {
+      "document_id": "0078",
+      "cer": 0.38088445078459343,
+      "wer": 0.6722689075630253,
+      "cer_aligned": 0.26572327044025157,
+      "wer_aligned": 0.5630252100840336,
+      "cer_norm": 0.38088445078459343,
+      "wer_norm": 0.6722689075630253,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "ASO ELECTRICAL",
+        "address": "SELANGOR",
+        "date": "13/10/2017",
+        "total": 5.35
+      }
+    },
+    {
+      "document_id": "0079",
+      "cer": 0.6838942307692307,
+      "wer": 1.054054054054054,
+      "cer_aligned": 0.1848404255319149,
+      "wer_aligned": 0.35135135135135137,
+      "cer_norm": 0.6838942307692307,
+      "wer_norm": 1.054054054054054,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "JALAN",
+        "address": null,
+        "date": "15/09/2017",
+        "total": 48.0
+      }
+    },
+    {
+      "document_id": "0080",
+      "cer": 0.18878504672897195,
+      "wer": 0.3181818181818182,
+      "cer_aligned": 0.05785123966942149,
+      "wer_aligned": 0.22727272727272727,
+      "cer_norm": 0.18504672897196262,
+      "wer_norm": 0.3181818181818182,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEL",
+        "address": null,
+        "date": "21/03/2018",
+        "total": 0.42
+      }
+    },
+    {
+      "document_id": "0081",
+      "cer": 0.6533333333333333,
+      "wer": 0.8247422680412371,
+      "cer_aligned": 0.375,
+      "wer_aligned": 0.5567010309278351,
+      "cer_norm": 0.6514285714285715,
+      "wer_norm": 0.8247422680412371,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "17-03-2018",
+        "total": 9.07
+      }
+    },
+    {
+      "document_id": "0082",
+      "cer": 0.41254752851711024,
+      "wer": 0.6,
+      "cer_aligned": 0.38477801268498946,
+      "wer_aligned": 0.5789473684210527,
+      "cer_norm": 0.41064638783269963,
+      "wer_norm": 0.6,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Description Qty U.price",
+        "address": null,
+        "date": "23-03-2018",
+        "total": 6.7
+      }
+    },
+    {
+      "document_id": "0083",
+      "cer": 0.4394904458598726,
+      "wer": 0.6625,
+      "cer_aligned": 0.39953271028037385,
+      "wer_aligned": 0.625,
+      "cer_norm": 0.821656050955414,
+      "wer_norm": 0.95,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "002043319-W Date +",
+        "address": "Cheras",
+        "date": "21-03-2018",
+        "total": 0.26
+      }
+    },
+    {
+      "document_id": "0084",
+      "cer": 0.42655935613682094,
+      "wer": 0.6136363636363636,
+      "cer_aligned": 0.3897550111358575,
+      "wer_aligned": 0.5681818181818182,
+      "cer_norm": 0.4245472837022133,
+      "wer_norm": 0.6136363636363636,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Description Qty",
+        "address": null,
+        "date": "10-03-2018",
+        "total": 7.2
+      }
+    },
+    {
+      "document_id": "0085",
+      "cer": 0.4127659574468085,
+      "wer": 0.5875,
+      "cer_aligned": 0.3747072599531616,
+      "wer_aligned": 0.5375,
+      "cer_norm": 0.4127659574468085,
+      "wer_norm": 0.5875,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "Description Qty",
+        "address": null,
+        "date": "07-03-2018",
+        "total": 4.8
+      }
+    },
+    {
+      "document_id": "0086",
+      "cer": 0.4356287425149701,
+      "wer": 0.6728971962616822,
+      "cer_aligned": 0.2605177993527508,
+      "wer_aligned": 0.5046728971962616,
+      "cer_norm": 0.43263473053892215,
+      "wer_norm": 0.6728971962616822,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "25-03-18",
+        "total": 18.7
+      }
+    },
+    {
+      "document_id": "0087",
+      "cer": 0.5361305361305362,
+      "wer": 0.9142857142857143,
+      "cer_aligned": 0.42039800995024873,
+      "wer_aligned": 0.8428571428571429,
+      "cer_norm": 0.5361305361305362,
+      "wer_norm": 0.9142857142857143,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "LOT",
+        "address": null,
+        "date": null,
+        "total": 9.4
+      }
+    },
+    {
+      "document_id": "0088",
+      "cer": 0.1537313432835821,
+      "wer": 0.3893805309734513,
+      "cer_aligned": 0.09286898839137644,
+      "wer_aligned": 0.336283185840708,
+      "cer_norm": 0.1537313432835821,
+      "wer_norm": 0.3893805309734513,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "NO.47",
+        "address": "KUALA LUMPUR",
+        "date": "29/01/2018",
+        "total": 20.94
+      }
+    },
+    {
+      "document_id": "0089",
+      "cer": 0.27797202797202797,
+      "wer": 0.42,
+      "cer_aligned": 0.14971209213051823,
+      "wer_aligned": 0.29,
+      "cer_norm": 0.27797202797202797,
+      "wer_norm": 0.42,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "BHD",
+        "address": null,
+        "date": "19/02/2018",
+        "total": 20.0
+      }
+    },
+    {
+      "document_id": "0090",
+      "cer": 0.5705521472392638,
+      "wer": 0.8017241379310345,
+      "cer_aligned": 0.4396694214876033,
+      "wer_aligned": 0.7155172413793104,
+      "cer_norm": 0.5705521472392638,
+      "wer_norm": 0.8017241379310345,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "BHD(955950-H",
+        "address": null,
+        "date": "19-02-2018",
+        "total": 0.01
+      }
+    },
+    {
+      "document_id": "0091",
+      "cer": 0.9962476547842402,
+      "wer": 1.0,
+      "cer_aligned": 1.0,
+      "wer_aligned": 1.0,
+      "cer_norm": 0.9962476547842402,
+      "wer_norm": 1.0,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": null,
+        "total": null
+      }
+    },
+    {
+      "document_id": "0092",
+      "cer": 0.4262589928057554,
+      "wer": 0.6634615384615384,
+      "cer_aligned": 0.25680933852140075,
+      "wer_aligned": 0.47115384615384615,
+      "cer_norm": 0.4262589928057554,
+      "wer_norm": 0.6634615384615384,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": null,
+        "address": null,
+        "date": "04/01/2018",
+        "total": 40.0
+      }
+    },
+    {
+      "document_id": "0093",
+      "cer": 0.45454545454545453,
+      "wer": 0.6504065040650406,
+      "cer_aligned": 0.2980769230769231,
+      "wer_aligned": 0.4878048780487805,
+      "cer_norm": 0.45454545454545453,
+      "wer_norm": 0.6504065040650406,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "TEH",
+        "address": null,
+        "date": "04/01/2018",
+        "total": 2.38
+      }
+    },
+    {
+      "document_id": "0094",
+      "cer": 0.5737931034482758,
+      "wer": 0.9565217391304348,
+      "cer_aligned": 0.2227204783258595,
+      "wer_aligned": 0.5072463768115942,
+      "cer_norm": 0.8082758620689655,
+      "wer_norm": 1.1376811594202898,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "GREEN LANE",
+        "address": null,
+        "date": "1/8/2018",
+        "total": 34.8
+      }
+    },
+    {
+      "document_id": "0095",
+      "cer": 0.34464285714285714,
+      "wer": 0.616822429906542,
+      "cer_aligned": 0.11641221374045801,
+      "wer_aligned": 0.40186915887850466,
+      "cer_norm": 0.34464285714285714,
+      "wer_norm": 0.616822429906542,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "O.1.¥.(KUCHAT",
+        "address": null,
+        "date": "19-03-18",
+        "total": 0.67
+      }
+    },
+    {
+      "document_id": "0096",
+      "cer": 0.5372050816696915,
+      "wer": 0.8023255813953488,
+      "cer_aligned": 0.44315992292870904,
+      "wer_aligned": 0.6627906976744186,
+      "cer_norm": 0.5372050816696915,
+      "wer_norm": 0.8023255813953488,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": false
+      },
+      "predicted": {
+        "company": "McDonald",
+        "address": "Jalan",
+        "date": "11/03/2018",
+        "total": 0.48
+      }
+    },
+    {
+      "document_id": "0097",
+      "cer": 0.530758226037196,
+      "wer": 0.6290322580645161,
+      "cer_aligned": 0.21990369181380418,
+      "wer_aligned": 0.3064516129032258,
+      "cer_norm": 0.530758226037196,
+      "wer_norm": 0.6290322580645161,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": true
+      },
+      "predicted": {
+        "company": "TEL",
+        "address": null,
+        "date": "26/03/2018",
+        "total": 8.2
+      }
+    },
+    {
+      "document_id": "0098",
+      "cer": 0.3379501385041551,
+      "wer": 0.4496124031007752,
+      "cer_aligned": 0.24427480916030533,
+      "wer_aligned": 0.3798449612403101,
+      "cer_norm": 0.7520775623268698,
+      "wer_norm": 0.813953488372093,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": true,
+        "total": true
+      },
+      "predicted": {
+        "company": "SUC",
+        "address": null,
+        "date": "21/03/2018",
+        "total": 68.9
+      }
+    },
+    {
+      "document_id": "0099",
+      "cer": 0.3433652530779754,
+      "wer": 0.49624060150375937,
+      "cer_aligned": 0.2575301204819277,
+      "wer_aligned": 0.39097744360902253,
+      "cer_norm": 0.34199726402188785,
+      "wer_norm": 0.49624060150375937,
+      "field_correct": {
+        "company": false,
+        "address": false,
+        "date": false,
+        "total": false
+      },
+      "predicted": {
+        "company": "LOT",
+        "address": "SELANGOR",
+        "date": "1/03/2078",
+        "total": 136.0
+      }
+    }
+  ],
+  "finished_at": "2026-05-11T16:38:58.455124+00:00"
+}

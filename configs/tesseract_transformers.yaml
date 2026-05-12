@@ -1,0 +1,28 @@
+# Tesseract OCR + rule-based normalization + Hugging Face Transformers NER.
+# Same OCR engine and normalization as baseline.yaml, so this isolates the
+# effect of swapping the semantic extractor for an off-the-shelf transformer
+# NER model (no fine-tuning). Requires the [transformers] extra; the model is
+# downloaded on first run.
+#   pip install "ribermod[transformers]"
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 6
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: transformers_ner
+    config:
+      model: dslim/bert-base-NER
+      header_lines: 10

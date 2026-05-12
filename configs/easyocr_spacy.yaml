@@ -1,9 +1,9 @@
-# EasyOCR + rule-based normalization + spaCy NER extractor.
-# Fourth and final cell of the ablation grid: combines the
-# deep-learning OCR engine with the NER-based semantic extractor.
+# EasyOCR + rule-based normalization (whitespace) + spaCy NER extractor.
+# The {Tesseract, EasyOCR} x {regex, spaCy, transformers} grid cell that
+# combines the deep-learning OCR engine with the spaCy NER extractor.
 #
-# Requires:
-#   pip install easyocr spacy
+# Requires the [easyocr] and [spacy] extras:
+#   pip install "ribermod[easyocr,spacy]"
 #   python -m spacy download en_core_web_sm
 pipeline:
   ingestion:

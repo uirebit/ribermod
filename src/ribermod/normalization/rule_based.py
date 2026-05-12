@@ -1,14 +1,24 @@
 """Rule-based text normalizer.
 
-Applies deterministic cleanup rules to OCR text:
+Applies deterministic cleanup rules to OCR text. Each rule is independently
+toggleable via the configuration, and the rules actually applied to a segment
+are recorded in ``corrections_applied`` so the ablation study can isolate the
+effect of each one:
 
-* whitespace normalization (collapse repeated spaces, trim)
-* common OCR artefact fixes (e.g. ``l`` vs ``1``, ``O`` vs ``0`` heuristics
-  gated by confidence thresholds)
-* currency and date homogenization (optional, controlled via config)
+* ``whitespace_fix``   — collapse runs of whitespace and trim.
+* ``ocr_artifact_fix`` — fix common letter↔digit confusions (``O→0``, ``l→1``,
+  ``S→5``, ``B→8``, ``Z→2``) inside tokens that are clearly numeric (a digit
+  is present and every character is a digit, one of those confusable letters,
+  or a separator). Conservative by construction so it never mangles
+  alphanumeric identifiers such as ROC/GST numbers.
+* ``currency_normalize`` — homogenize monetary amounts to a canonical
+  ``<integer>.<2 decimals>`` form: drop the currency token/symbol (``RM``,
+  ``MYR``, ``$`` …), treat the last ``.``/``,`` as the decimal separator and
+  remove the thousands separators.
 
-The set of transformations applied to each segment is recorded in
-``corrections_applied`` to enable fine-grained ablation.
+This is the baseline normalizer for the ablation study (``configs/`` toggle
+these flags). An LLM-based normalizer is provided as a separate, optional
+implementation (``LlmBasedNormalizer``).
 """
 
 from __future__ import annotations
@@ -29,23 +39,46 @@ from ribermod.normalization.base import Normalizer
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "whitespace_fix": True,
+    "ocr_artifact_fix": False,
     "currency_normalize": False,
     "low_confidence_threshold": 0.50,  # warn but do not drop words below this
 }
 
 _MULTIPLE_WS = re.compile(r"\s+")
 
+# A monetary amount: an optional currency token/symbol, an integer part
+# (optionally with thousands separators), then a 2-digit decimal tail. We only
+# touch tokens with that 2-decimal tail, which in receipt text is unambiguously
+# a price — never a comma-separated list or a thousands-grouped integer.
+_MONEY_TOKEN = re.compile(
+    r"(?<![.,\d])(?:(?:RM|MYR|USD|EUR|GBP|SGD|[$€£])\s?)?"
+    r"(\d{1,3}(?:[.,]\d{3})+|\d+)[.,](\d{2})(?![.,]\d)",
+    re.IGNORECASE,
+)
+
+# Letter → digit confusions common in OCR of printed receipts.
+_DIGIT_CONFUSIONS = str.maketrans(
+    {"O": "0", "o": "0", "I": "1", "l": "1", "S": "5", "B": "8", "Z": "2"}
+)
+# Token that looks like it *should* be digits + separators: contains a digit
+# and is composed only of digits, the confusable letters above and .,:/- .
+_NUMERICISH_TOKEN = re.compile(r"^(?=[^\d]*\d)[\dOoIlSBZ.,:/\-]{2,}$")
+
+
+def _canonical_money(match: re.Match[str]) -> str:
+    integer_part = match.group(1).replace(".", "").replace(",", "")
+    return f"{integer_part}.{match.group(2)}"
+
 
 class RuleBasedNormalizer(Normalizer):
     """Deterministic, rule-based OCR text normalizer.
 
-    This is the baseline normalizer for the ablation study: by toggling its
-    configuration flags on/off, the impact of each transformation on downstream
-    quality can be measured in isolation.
+    Toggling its configuration flags on/off lets the ablation study measure the
+    impact of each transformation on downstream quality in isolation.
     """
 
     name = "rule_based_normalizer"
-    version = "0.1.0"
+    version = "0.2.0"
 
     def __init__(self, config: dict[str, Any] | None = None) -> None:
         super().__init__(config={**DEFAULT_CONFIG, **(config or {})})
@@ -53,11 +86,30 @@ class RuleBasedNormalizer(Normalizer):
     def _normalize_text(self, text: str) -> tuple[str, list[str]]:
         corrections: list[str] = []
         result = text
+
         if self.config.get("whitespace_fix", True):
-            new_result = _MULTIPLE_WS.sub(" ", result).strip()
-            if new_result != result:
+            collapsed = _MULTIPLE_WS.sub(" ", result).strip()
+            if collapsed != result:
                 corrections.append("whitespace_fix")
-            result = new_result
+            result = collapsed
+
+        if self.config.get("ocr_artifact_fix", False):
+            tokens = result.split(" ")
+            fixed_tokens = [
+                t.translate(_DIGIT_CONFUSIONS) if _NUMERICISH_TOKEN.match(t) else t
+                for t in tokens
+            ]
+            fixed = " ".join(fixed_tokens)
+            if fixed != result:
+                corrections.append("ocr_artifact_fix")
+            result = fixed
+
+        if self.config.get("currency_normalize", False):
+            normalized = _MONEY_TOKEN.sub(_canonical_money, result)
+            if normalized != result:
+                corrections.append("currency_normalize")
+            result = normalized
+
         return result, corrections
 
     def _build_segments(self, ocr_page: OcrPage) -> list[Segment]:

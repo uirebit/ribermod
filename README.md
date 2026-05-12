@@ -28,6 +28,10 @@ pip install -e .
 pip install -e ".[tesseract]"
 pip install -e ".[easyocr]"
 
+# With an NLP-based semantic extractor
+pip install -e ".[spacy]"        && python -m spacy download en_core_web_sm
+pip install -e ".[transformers]" # model downloaded on first run
+
 # With everything for development
 pip install -e ".[all]"
 ```
@@ -70,7 +74,7 @@ src/ribermod/            -- package source
   ingestion/             -- stage 1: document loading and preprocessing
   ocr/                   -- stage 2: text extraction engines (Tesseract, EasyOCR, ...)
   normalization/         -- stage 3: text cleaning and homogenization
-  semantic/              -- stage 4: field extraction (regex, NER, LLM)
+  semantic/              -- stage 4: field extraction (regex, spaCy NER, Transformers NER; LLM reserved)
   metrics/               -- CER, WER, precision, recall, F1 per field
   config/                -- YAML configuration loading
   orchestrator.py        -- end-to-end pipeline execution
