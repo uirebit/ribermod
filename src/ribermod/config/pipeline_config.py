@@ -40,6 +40,7 @@ from ribermod.normalization.llm_based import LlmBasedNormalizer
 from ribermod.normalization.rule_based import RuleBasedNormalizer
 from ribermod.ocr.base import OcrEngine
 from ribermod.ocr.easyocr_engine import EasyOcrEngine
+from ribermod.ocr.paddleocr_engine import PaddleOcrEngine
 from ribermod.ocr.tesseract_engine import TesseractEngine
 from ribermod.semantic.base import SemanticAnalyzer
 from ribermod.semantic.llm_extractor import LlmExtractor
@@ -58,6 +59,7 @@ REGISTRY: dict[str, dict[str, type]] = {
     "ocr": {
         "tesseract": TesseractEngine,
         "easyocr": EasyOcrEngine,
+        "paddleocr": PaddleOcrEngine,
     },
     "normalization": {
         "rule_based": RuleBasedNormalizer,

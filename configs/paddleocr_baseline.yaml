@@ -1,0 +1,29 @@
+# PaddleOCR + rule-based normalization + regex extractor.
+# Mirrors easyocr_baseline.yaml but with PaddleOCR as the OCR engine, so the
+# three-engine comparison (Tesseract / EasyOCR / PaddleOCR) is conducted at
+# parity of normalization and extractor. PaddleOCR uses DB for detection and
+# CRNN/SVTR for recognition, with an optional angle classifier active here
+# because some SROIE receipts have rotated headers. Requires:
+#   pip install "ribermod[paddleocr]"
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: paddleocr
+    config:
+      lang: en
+      use_angle_cls: true
+      use_gpu: false
+      det_db_box_thresh: 0.5
+      line_merge_tolerance: 0.5
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: regex_extractor
+    config: {}

@@ -1,0 +1,30 @@
+# PaddleOCR + rule-based normalization + LLM-based extractor.
+# Pairs the third OCR engine with the LLM extractor, completing the
+# 3x4 (engine x extractor) grid of the ablation study. Requires:
+#   pip install "ribermod[paddleocr,llm]"
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: paddleocr
+    config:
+      lang: en
+      use_angle_cls: true
+      use_gpu: false
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: llm_extractor
+    config:
+      provider: openai
+      model: gpt-4o-mini
+      api_key_env: RIBERMOD_LLM_API_KEY
+      temperature: 0.0
+      max_tokens: 512
+      max_retries: 3

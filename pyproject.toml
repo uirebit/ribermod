@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ribermod"
-version = "0.1.0"
+version = "0.2.0"
 description = "Modular pipeline for extraction and analysis of unstructured documentation via OCR and NLP"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -45,6 +45,9 @@ paddleocr = ["paddleocr>=2.7.0", "paddlepaddle>=2.5.0"]
 spacy = ["spacy>=3.7.0"]
 transformers = ["transformers>=4.38.0", "torch>=2.0.0"]
 
+# LLM-based semantic extractor (OpenAI / Anthropic / Mistral compatible HTTP)
+llm = ["httpx>=0.27.0"]
+
 # PDF handling
 pdf = ["pdfplumber>=0.10.0", "pypdf>=4.0.0", "pdf2image>=1.17.0"]
 
@@ -60,16 +63,16 @@ dev = [
     "pre-commit>=3.6.0",
 ]
 
-# Todo
+# Convenience: install everything for development
 all = [
-    "ribermod[tesseract,easyocr,spacy,pdf,metrics,dev]",
+    "ribermod[tesseract,easyocr,paddleocr,spacy,transformers,llm,pdf,metrics,dev]",
 ]
 
 [project.scripts]
 ribermod = "ribermod.cli:main"
 
 [project.urls]
-Repository = "https://github.com/tiberiudavid/ribermod"
+Repository = "https://github.com/uirebit/ribermod"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ribermod"]

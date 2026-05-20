@@ -1,0 +1,32 @@
+# EasyOCR + rule-based normalization + LLM-based extractor.
+# Combines the most robust OCR available locally on CPU with the most
+# capable extractor (a zero-shot LLM). This is the "strongest" configuration
+# in the ablation grid: it isolates the upper bound that the current
+# architecture can attain on SROIE without fine-tuning. Requires:
+#   pip install "ribermod[easyocr,llm]"
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: easyocr
+    config:
+      languages: ["en"]
+      gpu: false
+      line_merge_tolerance: 0.5
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: llm_extractor
+    config:
+      provider: openai
+      model: gpt-4o-mini
+      api_key_env: RIBERMOD_LLM_API_KEY
+      temperature: 0.0
+      max_tokens: 512
+      max_retries: 3

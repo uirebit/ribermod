@@ -1,0 +1,26 @@
+# PaddleOCR + rule-based normalization + spaCy NER extractor.
+# Fills out the engine x extractor grid for PaddleOCR. Requires:
+#   pip install "ribermod[paddleocr,spacy]"
+#   python -m spacy download en_core_web_sm
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: paddleocr
+    config:
+      lang: en
+      use_angle_cls: true
+      use_gpu: false
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: spacy_ner
+    config:
+      model: en_core_web_sm
+      header_lines: 10

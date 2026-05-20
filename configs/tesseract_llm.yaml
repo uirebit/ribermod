@@ -1,0 +1,36 @@
+# Tesseract OCR + rule-based normalization + LLM-based extractor.
+# Isolates the effect of substituting the semantic extractor for a zero-shot
+# Large Language Model. The OCR + normalization side is identical to
+# baseline.yaml, so the macro-F1 delta is fully attributable to the
+# extractor. Requires the [llm] extra:
+#   pip install "ribermod[llm]"
+#
+# The API key is read from the environment variable named in api_key_env;
+# the secret never appears in this YAML. Default provider is OpenAI with
+# gpt-4o-mini for cost (the ablation calls the API once per document).
+pipeline:
+  ingestion:
+    type: image_ingester
+    config: {}
+
+  ocr:
+    type: tesseract
+    config:
+      lang: eng
+      oem: 3
+      psm: 6
+
+  normalization:
+    type: rule_based
+    config:
+      whitespace_fix: true
+
+  semantic:
+    type: llm_extractor
+    config:
+      provider: openai
+      model: gpt-4o-mini
+      api_key_env: RIBERMOD_LLM_API_KEY
+      temperature: 0.0
+      max_tokens: 512
+      max_retries: 3
