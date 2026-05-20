@@ -33,21 +33,23 @@ use the pre-built CPU wheel from the PaddlePaddle website
 
 ## Step 2 — Provision the LLM API key
 
-The default LLM provider is OpenAI with `gpt-4o-mini`. The full SROIE test
-split (347 documents) costs approximately USD 0.30–0.50 at May-2026 prices.
-The key is read from an environment variable and never persisted to disk:
+The `*_llm.yaml` configs are set to the **Anthropic** provider with
+`claude-haiku-4-5-20251001`. The full SROIE test split (347 documents) costs
+approximately USD 0.40–0.70 at May-2026 prices (one call per document). The
+key is read from an environment variable and never persisted to disk:
 
 ```bash
 # Windows PowerShell
-$env:RIBERMOD_LLM_API_KEY = "sk-..."
+$env:RIBERMOD_LLM_API_KEY = "sk-ant-..."
 
 # bash
-export RIBERMOD_LLM_API_KEY="sk-..."
+export RIBERMOD_LLM_API_KEY="sk-ant-..."
 ```
 
 To use a different provider, edit `configs/*_llm.yaml` and set
-`provider: anthropic` or `provider: mistral` (and the corresponding key in
-the same env var).
+`provider: openai` (model `gpt-4o-mini`) or `provider: mistral`
+(model `mistral-small-latest`), and put the corresponding key in the same
+env var.
 
 ## Step 3 — Run the extended ablation
 
