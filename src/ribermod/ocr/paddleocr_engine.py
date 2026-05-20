@@ -39,10 +39,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "use_gpu": False,
     # Detection box score threshold. Lower => more recall, more noise.
     "det_db_box_thresh": 0.5,
+    # Explicit PaddleOCR 3.x model names. The default "server" detection model
+    # needs more RAM than an 8 GB machine has (it is OOM-killed within a few
+    # documents); the "mobile" detection model has a much smaller footprint
+    # (~1.6 GB resident). Set either to None to let PaddleOCR pick from `lang`.
+    "det_model_name": "PP-OCRv5_mobile_det",
+    "rec_model_name": "en_PP-OCRv5_mobile_rec",
     # Same vertical-line-clustering tolerance as the EasyOCR adapter.
     "line_merge_tolerance": 0.5,
-    # Suppress PaddleOCR's verbose stdout banner on first run.
-    "show_log": False,
+    # Disable the oneDNN/MKL-DNN backend. PaddleOCR 3.x on this paddlepaddle
+    # build crashes inside the oneDNN executor (ConvertPirAttribute2Runtime-
+    # Attribute NotImplementedError); the plain CPU kernels run fine.
+    "enable_mkldnn": False,
 }
 
 
@@ -78,13 +86,29 @@ class PaddleOcrEngine(OcrEngine):
                     "PaddleOcrEngine requires paddleocr. Install with: "
                     'pip install "ribermod[paddleocr]"'
                 ) from e
-            self._ocr = PaddleOCR(
-                lang=self.config["lang"],
-                use_angle_cls=self.config["use_angle_cls"],
-                use_gpu=self.config["use_gpu"],
-                det_db_box_thresh=self.config["det_db_box_thresh"],
-                show_log=self.config["show_log"],
-            )
+            # PaddleOCR 3.x renamed several constructor arguments relative to
+            # the 2.7.x API this adapter was first written against:
+            #   use_angle_cls      -> use_textline_orientation
+            #   det_db_box_thresh  -> text_det_box_thresh
+            #   use_gpu / show_log -> removed (CPU is the default device)
+            kwargs: dict[str, Any] = {
+                "use_textline_orientation": self.config["use_angle_cls"],
+                "text_det_box_thresh": self.config["det_db_box_thresh"],
+                "use_doc_orientation_classify": False,
+                "use_doc_unwarping": False,
+                "enable_mkldnn": self.config["enable_mkldnn"],
+            }
+            det = self.config.get("det_model_name")
+            rec = self.config.get("rec_model_name")
+            if det or rec:
+                # When explicit model names are given PaddleOCR ignores `lang`.
+                if det:
+                    kwargs["text_detection_model_name"] = det
+                if rec:
+                    kwargs["text_recognition_model_name"] = rec
+            else:
+                kwargs["lang"] = self.config["lang"]
+            self._ocr = PaddleOCR(**kwargs)
         return self._ocr
 
     def process(
@@ -103,29 +127,24 @@ class PaddleOcrEngine(OcrEngine):
         pages: list[OcrPage] = []
 
         for page in document.pages:
-            # PaddleOCR returns a nested list: [[ [corners, (text, conf)], ... ]]
-            # The outer list is one element per input image; we pass single
-            # paths so we unwrap [0]. Newer versions sometimes return None
-            # if no detections were found.
-            raw = ocr.ocr(str(page.image_path), cls=self.config["use_angle_cls"])
-            if not raw:
-                detections: list[Any] = []
-            else:
-                detections = raw[0] or []
+            # PaddleOCR 3.x: predict() returns one result object per input
+            # image (we pass a single path, so we take [0]). The result is a
+            # dict-like with parallel lists rec_texts / rec_scores / rec_polys,
+            # where each poly is a 4x2 array of corner coordinates.
+            results = ocr.predict(str(page.image_path))
+            result = results[0] if results else None
 
             # First pass: collect text + bbox + conf, skip empty
             collected: list[tuple[str, BBox, float]] = []
-            for det in detections:
-                corners, txt_conf = det[0], det[1]
-                text = str(txt_conf[0]) if isinstance(txt_conf, (list, tuple)) else ""
-                conf = (
-                    float(txt_conf[1])
-                    if isinstance(txt_conf, (list, tuple)) and len(txt_conf) >= 2
-                    else 0.0
-                )
-                if not text.strip():
-                    continue
-                collected.append((text, _quad_to_bbox(corners), conf))
+            if result is not None:
+                texts = result["rec_texts"] if "rec_texts" in result else []
+                scores = result["rec_scores"] if "rec_scores" in result else []
+                polys = result["rec_polys"] if "rec_polys" in result else []
+                for text, conf, corners in zip(texts, scores, polys):
+                    text = str(text)
+                    if not text.strip():
+                        continue
+                    collected.append((text, _quad_to_bbox(corners), float(conf)))
 
             # Second pass: vertical line clustering (same algorithm as EasyOCR)
             ordered = _assign_line_ids(
