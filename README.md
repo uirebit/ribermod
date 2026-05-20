@@ -27,10 +27,15 @@ pip install -e .
 # With a specific OCR engine
 pip install -e ".[tesseract]"
 pip install -e ".[easyocr]"
+pip install -e ".[paddleocr]"
 
 # With an NLP-based semantic extractor
 pip install -e ".[spacy]"        && python -m spacy download en_core_web_sm
 pip install -e ".[transformers]" # model downloaded on first run
+
+# With the LLM-based semantic extractor (OpenAI / Anthropic / Mistral)
+pip install -e ".[llm]"
+export RIBERMOD_LLM_API_KEY="sk-..."   # provider-specific key
 
 # With everything for development
 pip install -e ".[all]"
@@ -64,6 +69,27 @@ python scripts/run_ablation_study.py \
     --configs configs/baseline.yaml configs/ablation/*.yaml \
     --split test \
     --output-dir results/runs/ablation_2026_04_21/
+
+# Extended ablation including PaddleOCR and LLM-based extractor:
+export RIBERMOD_LLM_API_KEY="sk-..."   # only needed for *_llm configs
+python scripts/run_ablation_study.py \
+    --configs \
+        configs/baseline.yaml \
+        configs/paddleocr_baseline.yaml \
+        configs/easyocr_baseline.yaml \
+        configs/tesseract_spacy.yaml \
+        configs/tesseract_transformers.yaml \
+        configs/tesseract_llm.yaml \
+        configs/easyocr_spacy.yaml \
+        configs/easyocr_transformers.yaml \
+        configs/easyocr_llm.yaml \
+        configs/paddleocr_spacy.yaml \
+        configs/paddleocr_transformers.yaml \
+        configs/paddleocr_llm.yaml \
+        configs/ablation/*.yaml \
+        configs/strong.yaml \
+    --split test \
+    --output-dir results/runs/ablation_extended/
 ```
 
 ## Repository structure

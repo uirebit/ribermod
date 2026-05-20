@@ -86,5 +86,6 @@ models/
 # Pre-commit
 .pre-commit-cache/
 
-# Thesis document (kept locally, not versioned)
+# Thesis document and supporting material (kept locally, not versioned)
 *.docx
+documentos/
