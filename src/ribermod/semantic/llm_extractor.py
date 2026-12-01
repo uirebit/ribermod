@@ -89,9 +89,10 @@ _SYSTEM_PROMPT = (
     "four canonical fields in strict JSON. Do not invent values: if a field "
     "is not present or you are not confident, return null for that field. "
     "Return company and address verbatim from the receipt (preserve casing "
-    "and punctuation). Return date as it appears on the receipt (do not "
-    "normalize the format). Return total as a decimal number, without "
-    "currency symbols or thousands separators."
+    "and punctuation). Return date as the calendar date only -- the day, "
+    "month and year exactly as printed, with no time-of-day component -- "
+    "and do not otherwise normalize the format. Return total as a decimal "
+    "number, without currency symbols or thousands separators."
 )
 
 

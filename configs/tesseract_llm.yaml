@@ -6,8 +6,8 @@
 #   pip install "ribermod[llm]"
 #
 # The API key is read from the environment variable named in api_key_env;
-# the secret never appears in this YAML. Provider is Anthropic with
-# claude-haiku-4-5 for cost (the ablation calls the API once per document).
+# the secret never appears in this YAML. Provider is OpenAI with
+# gpt-4o-mini for cost (the ablation calls the API once per document).
 pipeline:
   ingestion:
     type: image_ingester
@@ -28,8 +28,8 @@ pipeline:
   semantic:
     type: llm_extractor
     config:
-      provider: anthropic
-      model: claude-haiku-4-5-20251001
+      provider: openai
+      model: gpt-4o-mini
       api_key_env: RIBERMOD_LLM_API_KEY
       temperature: 0.0
       max_tokens: 512
