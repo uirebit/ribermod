@@ -1,0 +1,12 @@
+config_name,run_id,total_documents,successful,failed,ocr_cer,ocr_wer,ocr_cer_aligned,ocr_wer_aligned,norm_cer,norm_cer_delta,company_f1,address_f1,date_f1,total_f1,macro_f1
+baseline,baseline_20260520_083822,347,347,0,0.4711,0.7066,0.3539,0.5612,0.517,0.0459,0.3655,0.2563,0.7724,0.6184,0.5031
+no_normalization,no_normalization_20260520_085117,347,347,0,0.4711,0.7066,0.3539,0.5612,0.5173,0.0462,0.3655,0.2563,0.7724,0.6184,0.5031
+normalization_full,normalization_full_20260520_090406,347,347,0,0.4711,0.7066,0.3539,0.5612,0.5175,0.0464,0.3655,0.2563,0.7724,0.6184,0.5031
+tesseract_psm3,tesseract_psm3_20260520_091654,347,347,0,0.5069,0.699,0.3807,0.5819,0.8477,0.3408,0.0176,0.0,0.7585,0.4657,0.3105
+tesseract_spacy,tesseract_spacy_20260520_093000,347,347,0,0.4711,0.7066,0.3539,0.5612,0.517,0.0459,0.0637,0.0,0.7692,0.3501,0.2958
+tesseract_transformers,tesseract_transformers_20260520_094302,347,347,0,0.4711,0.7066,0.3539,0.5612,0.517,0.0459,0.0302,0.0032,0.7692,0.5994,0.3505
+tesseract_llm,tesseract_llm_20260520_095656,347,347,0,0.4711,0.7066,0.3539,0.5612,0.517,0.0459,0.5698,0.8135,0.7827,0.8029,0.7422
+paddleocr_baseline,paddleocr_baseline_20260520_101639,347,0,347,,,,,,,,,,,
+paddleocr_spacy,paddleocr_spacy_20260520_101640,347,0,347,,,,,,,,,,,
+paddleocr_transformers,paddleocr_transformers_20260520_101640,347,0,347,,,,,,,,,,,
+paddleocr_llm,paddleocr_llm_20260520_101641,347,0,347,,,,,,,,,,,

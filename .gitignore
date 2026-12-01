@@ -66,8 +66,14 @@ data/
 **/intermediate/
 
 # Generated results (keep structure, not contents)
+# Exception: artefactos de evaluacion citados en el TFM (Tablas 13 y 14 del
+# Capitulo 4.3) se versionan para dar trazabilidad a los numeros reportados.
 results/runs/*
 !results/runs/.gitkeep
+!results/runs/ablation_100/
+!results/runs/ablation_347/
+!results/runs/ablation_extended_100/
+!results/runs/ablation_extended_347/
 results/figures/*.png
 results/figures/*.pdf
 results/figures/*.svg

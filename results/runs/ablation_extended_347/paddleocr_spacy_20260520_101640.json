@@ -1,0 +1,1405 @@
+{
+  "run_id": "paddleocr_spacy_20260520_101640",
+  "config": "configs/paddleocr_spacy.yaml",
+  "config_name": "paddleocr_spacy",
+  "split_root": "data/sroie/test",
+  "total_documents": 347,
+  "successful": 0,
+  "failed": 347,
+  "ingestion_success_rate": 0.0,
+  "failures": [
+    {
+      "image": "data/sroie/test/img/0000.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0001.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0002.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0003.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0004.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0005.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0006.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0007.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0008.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0009.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0010.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0011.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0012.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0013.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0014.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0015.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0016.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0017.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0018.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0019.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0020.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0021.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0022.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0023.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0024.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0025.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0026.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0027.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0028.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0029.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0030.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0031.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0032.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0033.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0034.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0035.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0036.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0037.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0038.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0039.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0040.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0041.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0042.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0043.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0044.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0045.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0046.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0047.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0048.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0049.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0050.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0051.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0052.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0053.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0054.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0055.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0056.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0057.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0058.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0059.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0060.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0061.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0062.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0063.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0064.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0065.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0066.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0067.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0068.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0069.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0070.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0071.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0072.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0073.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0074.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0075.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0076.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0077.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0078.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0079.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0080.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0081.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0082.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0083.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0084.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0085.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0086.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0087.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0088.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0089.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0090.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0091.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0092.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0093.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0094.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0095.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0096.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0097.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0098.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0099.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0100.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0101.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0102.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0103.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0104.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0105.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0106.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0107.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0108.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0109.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0110.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0111.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0112.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0113.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0114.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0115.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0116.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0117.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0118.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0119.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0120.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0121.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0122.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0123.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0124.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0125.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0126.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0127.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0128.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0129.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0130.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0131.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0132.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0133.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0134.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0135.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0136.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0137.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0138.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0139.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0140.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0141.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0142.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0143.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0144.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0145.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0146.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0147.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0148.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0149.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0150.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0151.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0152.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0153.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0154.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0155.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0156.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0157.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0158.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0159.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0160.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0161.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0162.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0163.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0164.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0165.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0166.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0167.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0168.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0169.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0170.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0171.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0172.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0173.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0174.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0175.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0176.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0177.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0178.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0179.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0180.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0181.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0182.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0183.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0184.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0185.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0186.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0187.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0188.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0189.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0190.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0191.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0192.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0193.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0194.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0195.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0196.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0197.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0198.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0199.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0200.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0201.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0202.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0203.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0204.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0205.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0206.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0207.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0208.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0209.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0210.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0211.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0212.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0213.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0214.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0215.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0216.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0217.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0218.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0219.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0220.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0221.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0222.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0223.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0224.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0225.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0226.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0227.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0228.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0229.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0230.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0231.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0232.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0233.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0234.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0235.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0236.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0237.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0238.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0239.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0240.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0241.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0242.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0243.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0244.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0245.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0246.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0247.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0248.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0249.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0250.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0251.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0252.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0253.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0254.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0255.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0256.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0257.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0258.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0259.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0260.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0261.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0262.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0263.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0264.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0265.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0266.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0267.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0268.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0269.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0270.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0271.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0272.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0273.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0274.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0275.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0276.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0277.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0278.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0279.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0280.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0281.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0282.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0283.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0284.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0285.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0286.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0287.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0288.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0289.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0290.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0291.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0292.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0293.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0294.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0295.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0296.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0297.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0298.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0299.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0300.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0301.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0302.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0303.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0304.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0305.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0306.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0307.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0308.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0309.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0310.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0311.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0312.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0313.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0314.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0315.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0316.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0317.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0318.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0319.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0320.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0321.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0322.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0323.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0324.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0325.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0326.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0327.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0328.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0329.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0330.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0331.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0332.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0333.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0334.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0335.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0336.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0337.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0338.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0339.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0340.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0341.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0342.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0343.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0344.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0345.jpg",
+      "error": "Unknown argument: show_log"
+    },
+    {
+      "image": "data/sroie/test/img/0346.jpg",
+      "error": "Unknown argument: show_log"
+    }
+  ],
+  "ocr_metrics": null,
+  "field_scores": [],
+  "macro_f1": null,
+  "per_document": [],
+  "finished_at": "2026-05-20T10:16:40.904064+00:00"
+}
