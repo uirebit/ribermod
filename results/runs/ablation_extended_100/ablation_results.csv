@@ -1,0 +1,6 @@
+config_name,run_id,total_documents,successful,failed,ocr_cer,ocr_wer,ocr_cer_aligned,ocr_wer_aligned,norm_cer,norm_cer_delta,company_f1,address_f1,date_f1,total_f1,macro_f1
+easyocr_baseline,easyocr_baseline_20260520_101642,100,100,0,0.4138,0.6975,0.3425,0.6547,0.4106,-0.0032,0.55,0.32,0.9101,0.3067,0.5217
+easyocr_spacy,easyocr_spacy_20260520_102721,100,100,0,0.4138,0.6975,0.3425,0.6547,0.4106,-0.0032,0.0874,0.0,0.8889,0.3684,0.3362
+easyocr_transformers,easyocr_transformers_20260520_103825,100,100,0,0.4138,0.6975,0.3425,0.6547,0.4106,-0.0032,0.0207,0.0226,0.8995,0.3067,0.3124
+easyocr_llm,easyocr_llm_20260520_104931,100,100,0,0.4138,0.6975,0.3425,0.6547,0.4106,-0.0032,0.77,0.81,0.9045,0.86,0.8361
+strong,strong_20260520_112100,100,100,0,0.4138,0.6975,0.3425,0.6547,0.4072,-0.0066,0.55,0.32,0.9101,0.3049,0.5212
